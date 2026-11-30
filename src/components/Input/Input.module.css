@@ -1,3 +1,47 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family-body);
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-22);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.label[data-disabled] {
+  color: var(--color-text-disabled);
+}
+
+.helper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.helper[data-invalid] {
+  color: var(--color-danger-text);
+}
+
+.errorIcon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-icon-danger);
+}
+
 .root {
   --_pad: calc(var(--space-3) - 1px);
   box-sizing: border-box;

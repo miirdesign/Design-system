@@ -76,11 +76,11 @@ export const Alerts: Story = {
 export const Inputs: Story = {
   render: () => (
     <>
-      <Input aria-label="Texto largo" defaultValue={WORD} />
-      <Input aria-label="Contraseña" type="password" defaultValue="secret" invalid />
-      <Input aria-label="Cantidad" type="number" stepper defaultValue="3" />
-      <Input aria-label="Teléfono" type="phone" prefix="+34" defaultValue="600000000" />
-      <Input aria-label="Importe" suffix="EUR" defaultValue="100" />
+      <Input label={LONG} helper={LONG} defaultValue={WORD} />
+      <Input label="Contraseña" type="password" defaultValue="secret" invalid helper={LONG} />
+      <Input label="Cantidad" type="number" stepper defaultValue="3" />
+      <Input label="Teléfono" type="tel" prefix="+34" defaultValue="600000000" />
+      <Input label="Importe" suffix="EUR" defaultValue="100" helper={LONG} />
     </>
   ),
   play: check,

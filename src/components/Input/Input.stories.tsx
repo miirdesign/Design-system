@@ -7,13 +7,15 @@ const meta = {
   title: 'Components/Input',
   component: Input,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Label', placeholder: 'Enter text' },
+  args: { label: 'Label', placeholder: 'Enter text' },
   argTypes: {
     type: {
       control: 'select',
       options: ['text', 'number', 'password', 'tel', 'date', 'email', 'search', 'url'],
       description: 'Native input type. Number adds a stepper, password a show/hide toggle.',
     },
+    label: { control: 'text', description: 'Visible label (associated with the input).' },
+    helper: { control: 'text', description: 'Helper text below the field; carries the error message when invalid.' },
     invalid: { control: 'boolean', description: 'Sets aria-invalid and the danger border.' },
     disabled: { control: 'boolean', description: 'Disables the field.' },
     prefix: { control: false, description: 'Content before the text, followed by a divider.' },
@@ -53,12 +55,7 @@ const Calendar = () => (
 )
 
 export const Default: Story = {
-  render: (args) => (
-    <label>
-      <span className="text-body-s-medium">Name</span>
-      <Input {...args} aria-label={undefined} />
-    </label>
-  ),
+  args: { label: 'Name', helper: 'Maximum 40 characters.' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText('Name')
     expectTouchTarget(input)
@@ -78,12 +75,26 @@ export const Focus: Story = {
 }
 
 export const Error: Story = {
-  args: { invalid: true, defaultValue: 'not-an-email', type: 'email' },
+  args: { invalid: true, defaultValue: 'not-an-email', type: 'email', helper: 'Enter a valid email address.' },
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText('Label')
     await expect(input).toHaveAttribute('aria-invalid', 'true')
+    // The error message is announced with the field.
+    await expect(input).toHaveAccessibleDescription('Enter a valid email address.')
     await userEvent.type(input, '!')
     await expect(input).toHaveValue('not-an-email!')
+  },
+}
+
+export const WithLabelAndHelper: Story = {
+  args: { label: 'Email', helper: 'We never share it.', type: 'email' },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement)
+    const input = c.getByLabelText('Email')
+    await expect(input).toHaveAccessibleDescription('We never share it.')
+    // Clicking the label focuses the field.
+    await userEvent.click(c.getByText('Email'))
+    await expect(input).toHaveFocus()
   },
 }
 
