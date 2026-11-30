@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { Checkbox } from './Checkbox'
 
 const meta = {
@@ -24,6 +25,7 @@ type Story = StoryObj<typeof meta>
 export const Unchecked: Story = {
   play: async ({ canvasElement, args }) => {
     const box = within(canvasElement).getByRole('checkbox')
+    expectTouchTarget(box.closest('label') as HTMLElement)
     await userEvent.click(box)
     await expect(box).toBeChecked()
     await userEvent.click(box)
@@ -42,6 +44,7 @@ export const Checked: Story = {
   play: async ({ canvasElement }) => {
     const box = within(canvasElement).getByRole('checkbox')
     await expect(box).toBeChecked()
+    expectTouchTarget(box.closest('label') as HTMLElement)
     await userEvent.click(within(canvasElement).getByText('Checkbox'))
     await expect(box).not.toBeChecked()
     box.focus()
@@ -83,4 +86,8 @@ export const LongLabel: Story = {
 
 export const WithoutLabel: Story = {
   args: { label: undefined, 'aria-label': 'Select row' },
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox')
+    expectTouchTarget(box.closest('label') as HTMLElement)
+  },
 }

@@ -2,7 +2,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--size-icon-lg);
+  justify-content: center;
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
   cursor: pointer;
   color: var(--color-text-primary);
 }

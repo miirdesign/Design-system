@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { Toggle } from './Toggle'
 
 const meta = {
@@ -22,6 +23,7 @@ type Story = StoryObj<typeof meta>
 export const Off: Story = {
   play: async ({ canvasElement, args }) => {
     const sw = within(canvasElement).getByRole('switch')
+    expectTouchTarget(sw.closest('label') as HTMLElement)
     await expect(sw).not.toBeChecked()
     await userEvent.click(sw)
     await expect(sw).toBeChecked()
@@ -41,6 +43,7 @@ export const On: Story = {
   play: async ({ canvasElement }) => {
     const sw = within(canvasElement).getByRole('switch')
     await expect(sw).toBeChecked()
+    expectTouchTarget(sw.closest('label') as HTMLElement)
     await userEvent.click(within(canvasElement).getByText('Toggle'))
     await expect(sw).not.toBeChecked()
     sw.focus()
@@ -71,4 +74,8 @@ export const LongLabel: Story = {
 
 export const WithoutLabel: Story = {
   args: { label: undefined, 'aria-label': 'Enable notifications' },
+  play: async ({ canvasElement }) => {
+    const sw = within(canvasElement).getByRole('switch')
+    expectTouchTarget(sw.closest('label') as HTMLElement)
+  },
 }

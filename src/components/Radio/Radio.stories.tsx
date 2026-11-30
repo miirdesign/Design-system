@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { Radio, RadioGroup } from './Radio'
 
 const meta = {
@@ -25,13 +26,20 @@ type Story = StoryObj<typeof meta>
 export const Unchecked: Story = {
   play: async ({ canvasElement, args }) => {
     const radio = within(canvasElement).getByRole('radio')
+    expectTouchTarget(radio.closest('label') as HTMLElement)
     await userEvent.click(radio)
     await expect(radio).toBeChecked()
     await expect(args.onChange).toHaveBeenCalledTimes(1)
   },
 }
 
-export const Checked: Story = { args: { defaultChecked: true } }
+export const Checked: Story = {
+  args: { defaultChecked: true },
+  play: async ({ canvasElement }) => {
+    const radio = within(canvasElement).getByRole('radio')
+    expectTouchTarget(radio.closest('label') as HTMLElement)
+  },
+}
 
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
@@ -74,6 +82,10 @@ export const LongLabel: Story = {
 
 export const WithoutLabel: Story = {
   args: { label: undefined, 'aria-label': 'Option' },
+  play: async ({ canvasElement }) => {
+    const radio = within(canvasElement).getByRole('radio')
+    expectTouchTarget(radio.closest('label') as HTMLElement)
+  },
 }
 
 export const Group: StoryObj<typeof RadioGroup> = {
@@ -88,6 +100,7 @@ export const Group: StoryObj<typeof RadioGroup> = {
   play: async ({ canvasElement, args }) => {
     const c = within(canvasElement)
     await expect(c.getByRole('group', { name: 'Choose an option' })).toBeInTheDocument()
+    for (const radio of c.getAllByRole('radio')) expectTouchTarget(radio.closest('label') as HTMLElement)
     await userEvent.click(c.getByLabelText('Option B'))
     await expect(c.getByLabelText('Option B')).toBeChecked()
     await expect(args.onChange).toHaveBeenLastCalledWith('b', expect.anything())
@@ -104,6 +117,7 @@ export const GroupDefaultValue: StoryObj<typeof RadioGroup> = {
   ...Group,
   args: { legend: 'Plan', name: 'plan', defaultValue: 'b' },
   play: async ({ canvasElement }) => {
+    for (const radio of within(canvasElement).getAllByRole('radio')) expectTouchTarget(radio.closest('label') as HTMLElement)
     await expect(within(canvasElement).getByLabelText('Option B')).toBeChecked()
   },
 }
