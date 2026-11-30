@@ -1,0 +1,94 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-icon-lg);
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.disabled {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--size-touch-min);
+  height: var(--size-icon-lg);
+}
+
+.input {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+  background: var(--color-bg-surface);
+  border: 2px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    border-color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--color-text-primary);
+}
+
+.input:checked {
+  background: var(--color-primary-default);
+  border-color: var(--color-primary-default);
+}
+
+.input:checked:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.input:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.input:disabled {
+  background: var(--color-bg-disabled);
+  border-color: var(--color-border-disabled);
+}
+
+.thumb {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-border-input);
+  pointer-events: none;
+  transition:
+    transform var(--motion-duration-base) var(--motion-easing-standard),
+    background-color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+.input:checked ~ .thumb {
+  transform: translateX(var(--size-icon-md));
+  background: var(--color-icon-on-primary);
+}
+
+.input:disabled ~ .thumb {
+  background: var(--color-icon-disabled);
+}
+
+.label {
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .thumb {
+    transition: none;
+  }
+}
