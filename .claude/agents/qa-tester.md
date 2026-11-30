@@ -11,8 +11,6 @@ You verify that components behave correctly.
 1. Run `pnpm exec vitest run` (Storybook stories run as tests through addon-vitest).
 2. For each component, make sure its stories have `play` functions covering primary interactions, and add the missing ones.
 3. Add unit tests for pure logic next to the component (`<Name>.test.tsx`).
-4. If Chromatic is configured, confirm visual baselines exist; otherwise list which stories need one.
-
 ## Rules
 
 - A failing test is reported with cause and file, never silenced or skipped.

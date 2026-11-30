@@ -11,7 +11,7 @@ description: Steps to version, document and publish the design system and its St
 
 ## Storybook hosting
 
-Published to Chromatic from CI with the `CHROMATIC_PROJECT_TOKEN` repository secret. The user creates the project and token at chromatic.com; never store the token in the repo.
+Published to GitHub Pages by GitHub Actions on every push to `main`: `pnpm build-storybook`, then `actions/upload-pages-artifact` with `storybook-static` and `actions/deploy-pages`. No token is needed; the repository's Pages source must be set to "GitHub Actions".
 
 ## Versioning
 
