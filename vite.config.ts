@@ -9,6 +9,12 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
+// Optional: run the story tests with a system Chrome (e.g. CHROMIUM_PATH=/usr/bin/google-chrome)
+// when Playwright's own browser cannot be downloaded. Without the variable nothing changes.
+const launchOptions = process.env.CHROMIUM_PATH
+  ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] }
+  : {};
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [react()],
@@ -26,7 +32,7 @@ export default defineConfig({
         browser: {
           enabled: true,
           headless: true,
-          provider: playwright({}),
+          provider: playwright({ launchOptions }),
           instances: [{
             browser: 'chromium'
           }]

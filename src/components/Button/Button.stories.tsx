@@ -1,0 +1,134 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, within } from 'storybook/test'
+import { Button } from './Button'
+
+const PlusIcon = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <path d="M8 3v10M3 8h10" />
+  </svg>
+)
+
+const ArrowIcon = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 8h10M9 4l4 4-4 4" />
+  </svg>
+)
+
+const meta = {
+  title: 'Components/Button',
+  component: Button,
+  tags: ['autodocs'],
+  args: { children: 'Button', onClick: fn() },
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: ['primary', 'secondary', 'ghost', 'danger'],
+      description: 'Visual style (Figma Type). Use a single primary per view.',
+    },
+    size: {
+      control: 'inline-radio',
+      options: ['sm', 'md', 'lg'],
+      description: 'Control height: sm 32, md 40, lg 48.',
+    },
+    loading: {
+      control: 'boolean',
+      description: 'Shows a spinner, sets aria-busy and ignores clicks. The label is kept.',
+    },
+    disabled: { control: 'boolean', description: 'Native disabled state.' },
+    fullWidth: { control: 'boolean', description: 'Fills the width of the container.' },
+    leftIcon: { control: false, description: 'Decorative icon before the label.' },
+    rightIcon: { control: false, description: 'Decorative icon after the label.' },
+    children: { control: 'text', description: 'Label. Icon-only buttons need an aria-label.' },
+    onClick: { action: 'clicked', description: 'Click handler.' },
+  },
+} satisfies Meta<typeof Button>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+export const Primary: Story = { args: { variant: 'primary' } }
+export const Secondary: Story = { args: { variant: 'secondary' } }
+export const Ghost: Story = { args: { variant: 'ghost' } }
+export const Danger: Story = { args: { variant: 'danger', children: 'Delete' } }
+
+export const Small: Story = { args: { size: 'sm' } }
+export const Medium: Story = { args: { size: 'md' } }
+export const Large: Story = { args: { size: 'lg' } }
+
+export const Disabled: Story = { args: { disabled: true } }
+export const DisabledSecondary: Story = { args: { variant: 'secondary', disabled: true } }
+export const DisabledGhost: Story = { args: { variant: 'ghost', disabled: true } }
+export const DisabledDanger: Story = { args: { variant: 'danger', disabled: true } }
+
+export const Loading: Story = { args: { loading: true } }
+export const LoadingSecondary: Story = { args: { variant: 'secondary', loading: true } }
+
+export const WithLeftIcon: Story = { args: { leftIcon: PlusIcon, children: 'Add item' } }
+export const WithRightIcon: Story = { args: { rightIcon: ArrowIcon, children: 'Continue' } }
+export const WithBothIcons: Story = {
+  args: { leftIcon: PlusIcon, rightIcon: ArrowIcon, size: 'lg', children: 'Add and continue' },
+}
+export const IconOnly: Story = {
+  args: { leftIcon: PlusIcon, children: undefined, 'aria-label': 'Add item' },
+}
+
+export const FullWidth: Story = {
+  args: { fullWidth: true },
+  decorators: [
+    (Story) => (
+      <div style={{ width: '20rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
+
+export const LongText: Story = {
+  args: { children: 'A considerably longer button label' },
+}
+
+export const Focus: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.tab()
+    await expect(within(canvasElement).getByRole('button')).toHaveFocus()
+  },
+}
+
+export const Clickable: Story = {
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button')
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const KeyboardActivation: Story = {
+  play: async ({ canvasElement, args }) => {
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(within(canvasElement).getByRole('button')).toHaveFocus()
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}
+
+export const DisabledNotClickable: Story = {
+  args: { disabled: true },
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button')
+    await userEvent.click(button)
+    await expect(button).toBeDisabled()
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
+
+export const LoadingNotClickable: Story = {
+  args: { loading: true },
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button')
+    await userEvent.click(button)
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
