@@ -1,0 +1,111 @@
+.root {
+  --avatar-size: var(--size-control-md);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-tint);
+  color: var(--color-text-accent);
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-22);
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Sizes: S 28, M 40, L 56 (composed from space tokens where no size token exists) */
+.sm {
+  --avatar-size: calc(var(--space-5) + var(--space-1));
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+}
+.md {
+  --avatar-size: var(--size-control-md);
+}
+.lg {
+  --avatar-size: calc(var(--space-8) + var(--space-2));
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-26);
+}
+
+.image {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-icon-secondary);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+}
+
+.text {
+  white-space: nowrap;
+}
+
+.icon {
+  width: 50%;
+  height: 50%;
+  color: var(--color-icon-secondary);
+}
+
+.status {
+  --dot-size: var(--space-2);
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 2px solid var(--color-bg-default);
+  border-radius: var(--radius-full);
+  background: var(--color-icon-secondary);
+  box-sizing: content-box;
+}
+.lg .status {
+  --dot-size: var(--space-3);
+}
+.online {
+  background: var(--color-success-fg);
+}
+.away {
+  background: var(--color-warning-fg);
+}
+.busy {
+  background: var(--color-danger-fg);
+}
+.offline {
+  background: var(--color-icon-secondary);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Group: avatars overlap and are separated by a ring in the page background */
+.group {
+  display: inline-flex;
+  align-items: center;
+}
+.grouped {
+  border: 2px solid var(--color-bg-default);
+}
+.grouped + .grouped {
+  margin-inline-start: calc(var(--space-2) * -1);
+}
