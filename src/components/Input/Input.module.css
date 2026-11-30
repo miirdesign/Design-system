@@ -5,6 +5,7 @@
   align-items: center;
   gap: var(--space-2);
   width: 100%;
+  min-width: 0; /* lets the field shrink inside grid/flex parents despite the native input's intrinsic width */
   height: var(--size-touch-target);
   padding: 0 var(--_pad);
   background: var(--color-bg-surface);

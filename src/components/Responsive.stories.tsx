@@ -1,0 +1,171 @@
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, within } from 'storybook/test'
+import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
+import { Alert, Avatar, AvatarGroup, Badge, Button, Checkbox, IconButton, Input, Radio, RadioGroup, Select, TextLink, Textarea, Toggle, Tooltip } from '.'
+
+const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
+const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
+
+/** Every story renders in a deliberately narrow box so overflow shows up. */
+const narrow: Decorator = (Story) => (
+  <div data-testid="narrow" style={{ width: NARROW, padding: 0, boxSizing: 'border-box', display: 'grid', gap: 16 }}>
+    <Story />
+  </div>
+)
+
+const Plus = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+
+const meta = {
+  title: 'Foundations/Responsive',
+  decorators: [narrow],
+  parameters: { layout: 'padded' },
+} satisfies Meta
+export default meta
+type Story = StoryObj<typeof meta>
+
+const check: Story['play'] = async ({ canvasElement }) => {
+  expectNoHorizontalOverflow(within(canvasElement).getByTestId('narrow'))
+}
+
+export const Buttons: Story = {
+  render: () => (
+    <>
+      <Button fullWidth>{LONG}</Button>
+      <Button size="sm">{LONG}</Button>
+      <Button size="lg" leftIcon={Plus} rightIcon={Plus}>{LONG}</Button>
+      <Button variant="secondary" loading>{LONG}</Button>
+      <Button variant="danger" fullWidth>{WORD}</Button>
+    </>
+  ),
+  play: check,
+}
+
+export const IconButtons: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {Array.from({ length: 8 }, (_, i) => <IconButton key={i} aria-label={`Acción ${i}`} icon={Plus} variant="secondary" />)}
+    </div>
+  ),
+  play: check,
+}
+
+export const Badges: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <Badge status="success">{LONG}</Badge>
+      <Badge status="danger" showIcon>{WORD}</Badge>
+    </div>
+  ),
+  play: check,
+}
+
+export const Alerts: Story = {
+  render: () => (
+    <>
+      <Alert status="info" title={LONG} dismissible>{LONG}</Alert>
+      <Alert status="danger">{WORD}</Alert>
+    </>
+  ),
+  play: check,
+}
+
+export const Inputs: Story = {
+  render: () => (
+    <>
+      <Input aria-label="Texto largo" defaultValue={WORD} />
+      <Input aria-label="Contraseña" type="password" defaultValue="secret" invalid />
+      <Input aria-label="Cantidad" type="number" stepper defaultValue="3" />
+      <Input aria-label="Teléfono" type="phone" prefix="+34" defaultValue="600000000" />
+      <Input aria-label="Importe" suffix="EUR" defaultValue="100" />
+    </>
+  ),
+  play: check,
+}
+
+export const Selects: Story = {
+  render: () => (
+    <>
+      <Select label={LONG} helper={LONG} defaultValue="b">
+        <option value="a">A</option>
+        <option value="b">{LONG}</option>
+      </Select>
+      <Select label="Error" invalid helper={LONG} defaultValue="a"><option value="a">{WORD}</option></Select>
+      <Select label="Deshabilitado" disabled helper={LONG}><option>{LONG}</option></Select>
+    </>
+  ),
+  play: check,
+}
+
+export const Textareas: Story = {
+  render: () => (
+    <>
+      <Textarea label={LONG} helper={LONG} counter maxLength={200} defaultValue={WORD} />
+      <Textarea label="Error" invalid helper={LONG} />
+    </>
+  ),
+  play: check,
+}
+
+export const Choices: Story = {
+  render: () => (
+    <>
+      <Checkbox label={LONG} />
+      <Checkbox label={WORD} error />
+      <Toggle label={LONG} />
+      <RadioGroup legend={LONG} name="r" defaultValue="a" error={LONG}>
+        <Radio value="a" label={LONG} />
+        <Radio value="b" label={WORD} />
+      </RadioGroup>
+      <RadioGroup legend="Horizontal" name="h" orientation="horizontal" defaultValue="a">
+        <Radio value="a" label={LONG} />
+        <Radio value="b" label={LONG} />
+      </RadioGroup>
+    </>
+  ),
+  play: check,
+}
+
+export const Links: Story = {
+  render: () => (
+    <>
+      <TextLink href="#">{LONG}</TextLink>
+      <TextLink href="#" leftIcon={Plus} rightIcon={Plus}>{WORD}</TextLink>
+      <p style={{ margin: 0 }}>Texto con <TextLink href="#" inline>{LONG}</TextLink> dentro.</p>
+    </>
+  ),
+  play: check,
+}
+
+export const Avatars: Story = {
+  render: () => (
+    <>
+      <AvatarGroup
+        max={6}
+        avatars={Array.from({ length: 10 }, (_, i) => ({ id: String(i), name: `Persona ${i}` }))}
+      />
+      <Avatar name="Ana García" size="lg" status="online" />
+    </>
+  ),
+  play: check,
+}
+
+export const Tooltips: Story = {
+  render: () => (
+    <div style={{ paddingTop: 80 }}>
+      <Tooltip content={LONG + ' ' + LONG}>
+        <Button variant="secondary">Ayuda</Button>
+      </Tooltip>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.hover(within(canvasElement).getByRole('button', { name: 'Ayuda' }))
+    const tip = await within(document.body).findByRole('tooltip')
+    const r = tip.getBoundingClientRect()
+    // The tooltip must never be wider than the viewport.
+    await expect(r.width).toBeLessThanOrEqual(window.innerWidth)
+  },
+}

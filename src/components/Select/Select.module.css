@@ -4,6 +4,7 @@
   align-items: stretch;
   gap: var(--space-1);
   width: 100%;
+  min-width: 0;
   font-family: var(--font-family-body);
 }
 

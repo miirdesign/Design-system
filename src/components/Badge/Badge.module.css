@@ -17,7 +17,10 @@
   font-size: var(--font-size-12);
   line-height: var(--line-height-16);
   font-weight: 500;
-  white-space: nowrap;
+  max-width: 100%;
+  padding-block: 1px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .md {

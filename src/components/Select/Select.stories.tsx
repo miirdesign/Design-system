@@ -88,3 +88,33 @@ export const LongValue: Story = {
     ),
   },
 }
+
+/** The select is identical in every state: same width and a 48px field, only colours change. */
+export const SameSizeInEveryState: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ width: 320, display: 'grid', gap: 16 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <>
+      <Select label="Default" aria-label="default" data-state="default" helper="Choose an option."><option>One</option></Select>
+      <Select label="Invalid" data-state="invalid" invalid helper="Choose an option."><option>One</option></Select>
+      <Select label="Disabled" data-state="disabled" disabled helper="Choose an option."><option>One</option></Select>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const selects = Array.from(canvasElement.querySelectorAll('select'))
+    const rects = selects.map((s) => s.getBoundingClientRect())
+    const rootRects = selects.map((s) => (s.parentElement as HTMLElement).parentElement!.getBoundingClientRect())
+    for (const r of rects) {
+      await expect([r.width, r.height]).toEqual([rects[0].width, 48])
+    }
+    for (const r of rootRects) await expect(r.height).toBe(rootRects[0].height)
+    selects[0].focus()
+    const focused = selects[0].getBoundingClientRect()
+    await expect([focused.width, focused.height]).toEqual([rects[0].width, 48])
+  },
+}

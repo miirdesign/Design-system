@@ -18,7 +18,9 @@
   color: var(--button-fg);
   font-family: var(--font-family-body);
   font-weight: 500;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere; /* long labels wrap instead of overflowing (WCAG 1.4.10 reflow) */
   cursor: pointer;
   transition:
     background-color var(--motion-duration-fast) var(--motion-easing-standard),
@@ -59,15 +61,15 @@
 
 /* Sizes */
 .sm {
-  height: var(--size-control-sm);
-  padding: 0 var(--space-3);
+  min-height: var(--size-control-sm);
+  padding: var(--space-1) var(--space-3);
   font-size: var(--font-size-14);
   line-height: var(--line-height-22);
 }
 
 .md {
-  height: var(--size-control-md);
-  padding: 0 var(--space-4);
+  min-height: var(--size-control-md);
+  padding: var(--space-1) var(--space-4);
   font-size: var(--font-size-14);
   line-height: var(--line-height-22);
 }
@@ -75,8 +77,8 @@
 .lg {
   --button-icon: var(--size-icon-md);
 
-  height: var(--size-control-lg);
-  padding: 0 var(--space-5);
+  min-height: var(--size-control-lg);
+  padding: var(--space-1) var(--space-5);
   font-size: var(--font-size-16);
   line-height: var(--line-height-24);
 }
