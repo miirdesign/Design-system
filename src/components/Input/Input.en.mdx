@@ -1,0 +1,88 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as InputStories from './Input.stories'
+import { Input } from './Input'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is Input.mdx: keep both in sync. */}
+
+<Meta of={InputStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A single-line text field with a label and helper or error text.</Subtitle>
+
+<Canvas of={InputStories.Default} />
+<Controls />
+
+## When to use
+
+- For short, single-line data: name, email, phone, password, quantity, date.
+
+### When not to use
+
+- **For long or multi-line text**: use `Textarea`.
+- **To choose between known options**: use `Select`, or `Radio` when there are few.
+
+## Anatomy
+
+1. **Label** (`label`): always visible, above the field.
+2. **Field**: with optional `prefix` (before the text, followed by a divider) and `suffix` (after it).
+3. **Helper text** (`helper`): a hint about the format; with `invalid` it becomes the error message, with an icon.
+
+## Variants
+
+Variants come from `type`, which also picks the mobile keyboard.
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'text', example: <Input aria-label="Name" placeholder="Name" />, use: 'Free single-line text.' },
+    { name: 'email', example: <Input type="email" aria-label="Email" placeholder="name@example.com" />, use: 'Email addresses.' },
+    { name: 'password', example: <Input type="password" aria-label="Password" />, use: 'Passwords; adds a show/hide button.' },
+    { name: 'number', example: <Input type="number" aria-label="Quantity" defaultValue={1} />, use: 'Small quantities; adds decrease and increase buttons.' },
+    { name: 'tel', example: <Input type="tel" aria-label="Phone" prefix="+44" />, use: 'Phone numbers; the country code goes in prefix.' },
+    { name: 'date', example: <Input type="date" aria-label="Date" />, use: "Dates, with the browser's native picker." },
+  ]}
+/>
+
+## States
+
+- **Error** (`invalid`): danger border, and the `helper` becomes the error message, with an icon.
+- **Disabled** (`disabled`) and **read-only** (`readOnly`).
+
+<Canvas of={InputStories.Error} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="A visible label, with the format in the helper text.">
+    <Input label="Phone" type="tel" helper="10 digits, no spaces." />
+  </Do>
+  <Dont lang="en" caption="Using the placeholder as the label: it disappears while typing.">
+    <Input aria-label="Phone" type="tel" placeholder="Phone" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="An error message that says how to fix it.">
+    <Input label="Email" type="email" invalid defaultValue="ana@" helper="Enter a full email, like ana@example.com." />
+  </Do>
+  <Dont lang="en" caption="An error that only says something is wrong.">
+    <Input label="Email" type="email" invalid defaultValue="ana@" helper="Error." />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Short label, as a noun: **Name**, **Email address**.
+- The `helper` explains the format or what the data is used for.
+- Error messages say what to do, without blame.
+- Localise the internal labels: `decrementLabel`, `incrementLabel`, `showPasswordLabel` and `hidePasswordLabel` default to English.
+
+## Accessibility
+
+- The label is tied to the field (`htmlFor`); without a visible `label`, pass `aria-label`.
+- The `helper` is linked with `aria-describedby`, so screen readers read it with the field, errors included.
+- `invalid` sets `aria-invalid`.
+- The field and its buttons (increase, decrease, show password) have at least a 44px touch target.

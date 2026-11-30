@@ -1,0 +1,81 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as BadgeStories from './Badge.stories'
+import { Badge } from './Badge'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Badge.en.mdx: mantén las dos iguales. */}
+
+<Meta of={BadgeStories} />
+
+<Title />
+
+<Subtitle>Una etiqueta corta, no interactiva, que indica el estado o la categoría de un elemento.</Subtitle>
+
+<Canvas of={BadgeStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para mostrar el estado de un elemento en una lista, tabla o tarjeta: **Activa**, **Pendiente**, **Error**.
+- Para destacar una categoría o novedad: **Nuevo**, **Beta**.
+
+### Cuándo no usarlo
+
+- **Para una acción**: un Badge no se puede pulsar. Usa `Button` o `TextLink`.
+- **Para un mensaje con explicación**: usa `Alert`.
+
+## Anatomía
+
+1. **Icono** (opcional, `showIcon`): refuerza el estado; es decorativo.
+2. **Texto**: una o dos palabras que llevan el significado.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'neutral', example: <Badge status="neutral">Borrador</Badge>, use: 'Estados sin carga positiva ni negativa.' },
+    { name: 'brand', example: <Badge status="brand">Nuevo</Badge>, use: 'Novedades o elementos destacados de la marca.' },
+    { name: 'success', example: <Badge status="success">Activa</Badge>, use: 'Algo está bien o completado.' },
+    { name: 'warning', example: <Badge status="warning">Pendiente</Badge>, use: 'Algo necesita atención pronto.' },
+    { name: 'danger', example: <Badge status="danger">Error</Badge>, use: 'Algo ha fallado o está bloqueado.' },
+    { name: 'info', example: <Badge status="info">En revisión</Badge>, use: 'Información neutra sobre el estado.' },
+  ]}
+/>
+
+## Tamaños
+
+`md` (24px, por defecto) y `sm` (20px) para tablas y listas densas.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una o dos palabras que se entienden sin el color.">
+    <Badge status="success">Pagado</Badge>
+    <Badge status="danger">Vencido</Badge>
+  </Do>
+  <Dont caption="Frases largas: el Badge no está hecho para explicar.">
+    <Badge status="warning">El pago todavía no se ha recibido</Badge>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="El estado que corresponde al significado.">
+    <Badge status="danger">Cancelado</Badge>
+  </Do>
+  <Dont caption="Elegir el estado por el color que queda bonito.">
+    <Badge status="danger">Destacado</Badge>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Una o dos palabras, sin punto final.
+- Usa siempre la misma palabra para el mismo estado en todo el producto.
+- Solo la primera letra en mayúscula.
+
+## Accesibilidad
+
+- Es un `<span>` de texto: el lector de pantalla lee el texto, por eso el significado tiene que estar en él y no solo en el color.
+- El icono tiene `aria-hidden`.
+- No es enfocable ni interactivo; no le añadas `onClick`.

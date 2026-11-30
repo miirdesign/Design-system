@@ -1,0 +1,69 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TextLinkStories from './TextLink.stories'
+import { TextLink } from './TextLink'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en TextLink.en.mdx: mantén las dos iguales. */}
+
+<Meta of={TextLinkStories} />
+
+<Title />
+
+<Subtitle>Un enlace de texto que lleva a otra página, sección o sitio.</Subtitle>
+
+<Canvas of={TextLinkStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para ir a otra página o URL, dentro o fuera del producto.
+- Dentro de un párrafo (`inline`) para enlazar a más información.
+
+### Cuándo no usarlo
+
+- **Para ejecutar una acción** (guardar, borrar, abrir un diálogo): usa `Button`.
+
+## Anatomía
+
+1. **Texto**: subrayado; dice adónde lleva el enlace.
+2. **Iconos** (opcionales): `leftIcon` y `rightIcon`, decorativos.
+
+<Canvas of={TextLinkStories.WithRightIcon} />
+
+## Tamaños
+
+`S` (14px), `M` (16px, por defecto) y `L` (18px). Fuera de un párrafo, el enlace tiene un área táctil de 48px; dentro de un párrafo (`inline`) se desactiva, porque WCAG lo permite para enlaces dentro de texto.
+
+<Canvas of={TextLinkStories.Sizes} />
+
+## Estados
+
+- **Visitado** (`visited` o el `:visited` del navegador).
+- **Externo** (`target="_blank"`): añade `rel="noopener noreferrer"` y anuncia que se abre en otra pestaña.
+- **Deshabilitado** (`disabled`): sin `href`, no enfocable.
+
+<Canvas of={TextLinkStories.Inline} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un texto que dice adónde lleva, aunque se lea fuera de contexto.">
+    <TextLink href="#">Ver las condiciones de envío</TextLink>
+  </Do>
+  <Dont caption="Textos como «aquí» o «más»: en una lista de enlaces no significan nada.">
+    <TextLink href="#">Haz clic aquí</TextLink>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Describe el destino: **Ver las condiciones de envío**, no **Haz clic aquí**.
+- Corto: unas pocas palabras.
+- Si abre otra pestaña, indícalo con un icono además del texto oculto.
+
+## Accesibilidad
+
+- Es un `<a>` nativo: Enter lo activa y el navegador muestra la URL.
+- Con `target="_blank"`, añade el texto oculto de `externalLabel` (por defecto en inglés, «(opens in a new tab)»: tradúcelo, por ejemplo «(se abre en otra pestaña)»).
+- `disabled` quita el `href`, lo saca del orden de tabulación y pone `aria-disabled`.
+- Los iconos se ocultan a los lectores de pantalla.

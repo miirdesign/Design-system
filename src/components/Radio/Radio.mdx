@@ -1,0 +1,82 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as RadioStories from './Radio.stories'
+import { Radio, RadioGroup } from './Radio'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en Radio.en.mdx: mantén las dos iguales. */}
+
+<Meta of={RadioStories} />
+
+<Title />
+
+<Subtitle>Permite elegir una sola opción de una lista corta. Se usa siempre dentro de un RadioGroup.</Subtitle>
+
+<Canvas of={RadioStories.Group} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para elegir exactamente una opción entre dos y unas seis, todas visibles a la vez.
+
+### Cuándo no usarlo
+
+- **Para elegir varias opciones**: usa `Checkbox`.
+- **Con muchas opciones** (más de seis o siete): usa `Select`.
+- **Para un sí/no que se aplica al momento**: usa `Toggle`.
+
+## Anatomía
+
+1. **Grupo** (`RadioGroup`): un `<fieldset>` con su `legend`, que es la pregunta.
+2. **Opción** (`Radio`): el círculo, con un área táctil de 44px, y su etiqueta.
+3. **Mensaje de error** (`error`, opcional): debajo del grupo.
+
+## Estados
+
+- **Orientación** (`orientation`): vertical por defecto; horizontal para dos o tres opciones cortas.
+- **Error** (`error` en el grupo).
+- **Deshabilitado** (`disabled` en el grupo o en una opción).
+
+<Canvas of={RadioStories.GroupHorizontal} />
+<Canvas of={RadioStories.GroupError} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una opción marcada por defecto cuando hay una razonable.">
+    <RadioGroup legend="Envío" name="do-envio" defaultValue="std">
+      <Radio value="std" label="Estándar (3–5 días)" />
+      <Radio value="exp" label="Urgente (24 h)" />
+    </RadioGroup>
+  </Do>
+  <Dont caption="Un Radio suelto: no se puede desmarcar una vez marcado.">
+    <Radio name="dont-suelto" label="Acepto las condiciones" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Una legend que plantea la pregunta.">
+    <RadioGroup legend="¿Cómo quieres que te contactemos?" name="do-contacto">
+      <Radio value="email" label="Correo electrónico" />
+      <Radio value="tel" label="Teléfono" />
+    </RadioGroup>
+  </Do>
+  <Dont caption="Opciones sin contexto: no se sabe qué se está eligiendo.">
+    <RadioGroup legend="Opciones" name="dont-contacto">
+      <Radio value="email" label="Correo electrónico" />
+      <Radio value="tel" label="Teléfono" />
+    </RadioGroup>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- `legend` como pregunta o título del grupo.
+- Opciones cortas, paralelas y que no se solapan.
+- Ordénalas de forma lógica; si hay una opción por defecto recomendada, ponla primero.
+
+## Accesibilidad
+
+- `RadioGroup` es un `<fieldset>` con `<legend>`: el lector de pantalla anuncia la pregunta al entrar en el grupo.
+- Tab entra en el grupo y las flechas cambian de opción (comportamiento nativo).
+- `error` pone `aria-invalid` en el grupo y enlaza el mensaje con `aria-describedby`.
+- Todas las opciones de un grupo comparten `name`; `RadioGroup` lo genera si no lo pasas.

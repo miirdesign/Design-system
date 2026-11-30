@@ -7,7 +7,7 @@ const photo = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 const meta = {
   title: 'Components/Avatar',
   component: Avatar,
-  tags: ['autodocs'],
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
   args: { name: 'Ana Belén', size: 'md' },
   argTypes: {
     src: { control: 'text', description: 'Image URL. Falls back to initials if it fails to load.' },
@@ -41,19 +41,19 @@ export const ImageDecorative: Story = {
 export const ImageFallback: Story = {
   args: { src: 'data:image/png;base64,broken', alt: 'Ana Belén', name: 'Ana Belén' },
 }
-export const Placeholder: Story = { args: { name: undefined, alt: 'Unknown user' } }
+export const Placeholder: Story = { args: { name: undefined, alt: 'Usuario desconocido' } }
 export const WithStatus: Story = {
-  args: { status: 'online', statusLabel: 'Online', size: 'lg' },
+  args: { status: 'online', statusLabel: 'Conectada', size: 'lg' },
 }
 export const StatusDecorative: Story = { args: { status: 'busy' } }
 export const StatusOnImage: Story = {
-  args: { src: photo, alt: 'Ana Belén', status: 'away', statusLabel: 'Away' },
+  args: { src: photo, alt: 'Ana Belén', status: 'away', statusLabel: 'Ausente' },
 }
 
 export const Group: StoryObj<typeof AvatarGroup> = {
   render: () => (
     <AvatarGroup
-      aria-label="Project members"
+      aria-label="Miembros del proyecto"
       max={3}
       avatars={[
         { name: 'Ana Belén' },

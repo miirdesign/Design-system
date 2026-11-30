@@ -1,0 +1,82 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as BadgeStories from './Badge.stories'
+import { Badge } from './Badge'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is Badge.mdx: keep both in sync. */}
+
+<Meta of={BadgeStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A short, non-interactive label that shows the status or category of an item.</Subtitle>
+
+<Canvas of={BadgeStories.Default} />
+<Controls />
+
+## When to use
+
+- To show an item's status in a list, table or card: **Active**, **Pending**, **Error**.
+- To highlight a category or something new: **New**, **Beta**.
+
+### When not to use
+
+- **For an action**: a Badge can't be clicked. Use `Button` or `TextLink`.
+- **For a message that needs explaining**: use `Alert`.
+
+## Anatomy
+
+1. **Icon** (optional, `showIcon`): reinforces the status; decorative.
+2. **Text**: one or two words that carry the meaning.
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'neutral', example: <Badge status="neutral">Draft</Badge>, use: 'Statuses with no positive or negative weight.' },
+    { name: 'brand', example: <Badge status="brand">New</Badge>, use: 'News or highlighted brand items.' },
+    { name: 'success', example: <Badge status="success">Active</Badge>, use: 'Something is fine or complete.' },
+    { name: 'warning', example: <Badge status="warning">Pending</Badge>, use: 'Something needs attention soon.' },
+    { name: 'danger', example: <Badge status="danger">Error</Badge>, use: 'Something failed or is blocked.' },
+    { name: 'info', example: <Badge status="info">In review</Badge>, use: 'Neutral information about the status.' },
+  ]}
+/>
+
+## Sizes
+
+`md` (24px, default) and `sm` (20px) for dense tables and lists.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="One or two words that make sense without the colour.">
+    <Badge status="success">Paid</Badge>
+    <Badge status="danger">Overdue</Badge>
+  </Do>
+  <Dont lang="en" caption="Long sentences: a Badge is not meant to explain.">
+    <Badge status="warning">The payment has not been received yet</Badge>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="The status that matches the meaning.">
+    <Badge status="danger">Cancelled</Badge>
+  </Do>
+  <Dont lang="en" caption="Picking the status for the colour that looks nice.">
+    <Badge status="danger">Featured</Badge>
+  </Dont>
+</DoDont>
+
+## Content
+
+- One or two words, no final punctuation.
+- Always use the same word for the same status across the product.
+- Sentence case.
+
+## Accessibility
+
+- It is a text `<span>`: screen readers read the text, so the meaning must be in it, not only in the colour.
+- The icon has `aria-hidden`.
+- It is not focusable or interactive; don't add `onClick`.

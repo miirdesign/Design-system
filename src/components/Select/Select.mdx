@@ -1,0 +1,71 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SelectStories from './Select.stories'
+import { Select } from './Select'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en Select.en.mdx: mantén las dos iguales. */}
+
+<Meta of={SelectStories} />
+
+<Title />
+
+<Subtitle>Un desplegable nativo para elegir una opción de una lista larga.</Subtitle>
+
+<Canvas of={SelectStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para elegir una opción de una lista de unas siete o más: país, provincia, categoría.
+- Cuando el espacio es limitado y las opciones no necesitan verse a la vez.
+
+### Cuándo no usarlo
+
+- **Con pocas opciones** (hasta seis): usa `Radio`, que las muestra todas sin abrir nada.
+- **Para elegir varias opciones**: usa una lista de `Checkbox`.
+- **Para navegar a otra página**: usa enlaces (`TextLink`).
+
+## Anatomía
+
+1. **Etiqueta** (`label`): siempre visible.
+2. **Campo**: un `<select>` nativo de 48px de alto con una flecha.
+3. **Texto de ayuda** (`helper`): con `invalid` es el mensaje de error, con icono.
+
+## Estados
+
+El campo mide lo mismo en todos los estados; solo cambian los colores.
+
+- **Error** (`invalid`).
+- **Deshabilitado** (`disabled`).
+
+<Canvas of={SelectStories.SameSizeInEveryState} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una primera opción vacía que invita a elegir, cuando no hay valor por defecto.">
+    <Select label="País" defaultValue="">
+      <option value="">Elige un país</option>
+      <option value="es">España</option>
+      <option value="mx">México</option>
+    </Select>
+  </Do>
+  <Dont caption="Un Select con dos opciones: un Radio las muestra sin necesidad de abrir nada.">
+    <Select label="¿Tienes cuenta?">
+      <option>Sí</option>
+      <option>No</option>
+    </Select>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Etiqueta corta, en forma de sustantivo: **País**, **Categoría**.
+- Opciones ordenadas de forma lógica (alfabética, o por frecuencia si es muy clara).
+- Agrupa listas largas con `<optgroup>`.
+
+## Accesibilidad
+
+- Es un `<select>` nativo: funciona con teclado, lectores de pantalla y el selector del sistema en móvil.
+- La etiqueta está asociada al campo; sin `label` visible, pasa `aria-label`.
+- El `helper` está enlazado con `aria-describedby`; `invalid` pone `aria-invalid`.

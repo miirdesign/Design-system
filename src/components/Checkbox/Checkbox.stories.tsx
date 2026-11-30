@@ -6,8 +6,8 @@ import { Checkbox } from './Checkbox'
 const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
-  tags: ['autodocs'],
-  args: { label: 'Checkbox', onChange: fn() },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { label: 'Casilla', onChange: fn() },
   argTypes: {
     label: { control: 'text', description: 'Visible label rendered in a real <label>.' },
     checked: { control: 'boolean', description: 'Controlled checked state.' },
@@ -45,7 +45,7 @@ export const Checked: Story = {
     const box = within(canvasElement).getByRole('checkbox')
     await expect(box).toBeChecked()
     expectTouchTarget(box.closest('label') as HTMLElement)
-    await userEvent.click(within(canvasElement).getByText('Checkbox'))
+    await userEvent.click(within(canvasElement).getByText('Casilla'))
     await expect(box).not.toBeChecked()
     box.focus()
     await userEvent.keyboard(' ')
@@ -79,13 +79,13 @@ export const Focus: Story = {
 export const LongLabel: Story = {
   args: {
     label:
-      'I agree to the terms and conditions and I understand that this long label wraps onto several lines when space is limited',
+      'Acepto los términos y condiciones y entiendo que esta etiqueta larga ocupa varias líneas cuando falta espacio',
   },
   decorators: [(Story) => <div style={{ maxWidth: '20rem' }}><Story /></div>],
 }
 
 export const WithoutLabel: Story = {
-  args: { label: undefined, 'aria-label': 'Select row' },
+  args: { label: undefined, 'aria-label': 'Seleccionar fila' },
   play: async ({ canvasElement }) => {
     const box = within(canvasElement).getByRole('checkbox')
     expectTouchTarget(box.closest('label') as HTMLElement)

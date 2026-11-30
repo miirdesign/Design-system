@@ -19,8 +19,8 @@ const withRoom: Decorator = (Story) => (
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
-  tags: ['autodocs'],
-  args: { icon: PlusIcon, 'aria-label': 'Add item', onClick: fn() },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { icon: PlusIcon, 'aria-label': 'Añadir elemento', onClick: fn() },
   argTypes: {
     'aria-label': { description: 'Required accessible name (the button has no visible text).', control: 'text' },
     icon: { description: 'Icon node (decorative, hidden from assistive tech).', control: false },
@@ -46,13 +46,13 @@ export const Ghost: Story = { args: { variant: 'ghost' } }
 export const SizeSmall: Story = {
   decorators: [withRoom],
   args: { size: 'sm' },
-  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Add item' })),
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Añadir elemento' })),
 }
 export const IconIs24px: Story = {
   decorators: [withRoom],
   play: async ({ canvasElement }) => {
     // Icon is 24px in both sizes, hit area is 48px.
-    const btn = within(canvasElement).getByRole('button', { name: 'Add item' })
+    const btn = within(canvasElement).getByRole('button', { name: 'Añadir elemento' })
     const svg = btn.querySelector('svg') as SVGElement
     const r = svg.getBoundingClientRect()
     await expect(r.width).toBe(24)
@@ -64,7 +64,7 @@ export const IconIs24pxMedium: Story = {
   decorators: [withRoom],
   args: { size: 'md' },
   play: async ({ canvasElement }) => {
-    const btn = within(canvasElement).getByRole('button', { name: 'Add item' })
+    const btn = within(canvasElement).getByRole('button', { name: 'Añadir elemento' })
     const r = (btn.querySelector('svg') as SVGElement).getBoundingClientRect()
     await expect([r.width, r.height]).toEqual([24, 24])
   },
@@ -72,20 +72,20 @@ export const IconIs24pxMedium: Story = {
 export const SizeMedium: Story = {
   decorators: [withRoom],
   args: { size: 'md' },
-  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Add item' })),
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Añadir elemento' })),
 }
 export const Disabled: Story = { args: { disabled: true } }
 export const SecondaryDisabled: Story = {
   args: { variant: 'secondary', disabled: true },
   play: async ({ canvasElement }) => {
     // Outline variant: no fill when disabled.
-    await expect(getComputedStyle(within(canvasElement).getByRole('button', { name: 'Add item' })).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    await expect(getComputedStyle(within(canvasElement).getByRole('button', { name: 'Añadir elemento' })).backgroundColor).toBe('rgba(0, 0, 0, 0)')
   },
 }
 export const GhostDisabled: Story = {
   args: { variant: 'ghost', disabled: true },
   play: async ({ canvasElement }) => {
-    const cs = getComputedStyle(within(canvasElement).getByRole('button', { name: 'Add item' }))
+    const cs = getComputedStyle(within(canvasElement).getByRole('button', { name: 'Añadir elemento' }))
     await expect(cs.backgroundColor).toBe('rgba(0, 0, 0, 0)')
     await expect(cs.borderTopColor).toBe('rgba(0, 0, 0, 0)')
   },
@@ -94,13 +94,13 @@ export const GhostDisabled: Story = {
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.tab()
-    await expect(within(canvasElement).getByRole('button', { name: 'Add item' })).toHaveFocus()
+    await expect(within(canvasElement).getByRole('button', { name: 'Añadir elemento' })).toHaveFocus()
   },
 }
 
 export const Clickable: Story = {
   play: async ({ canvasElement, args }) => {
-    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Add item' }))
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Añadir elemento' }))
     await expect(args.onClick).toHaveBeenCalledTimes(1)
   },
 }
@@ -108,7 +108,7 @@ export const Clickable: Story = {
 export const DisabledNotClickable: Story = {
   args: { disabled: true },
   play: async ({ canvasElement, args }) => {
-    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Add item' }))
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Añadir elemento' }))
     await expect(args.onClick).not.toHaveBeenCalled()
   },
 }

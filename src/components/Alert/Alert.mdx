@@ -1,0 +1,86 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as AlertStories from './Alert.stories'
+import { Alert } from './Alert'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Alert.en.mdx: mantén las dos iguales. */}
+
+<Meta of={AlertStories} />
+
+<Title />
+
+<Subtitle>Un mensaje destacado dentro de la página que informa del resultado de una acción o de algo que requiere atención.</Subtitle>
+
+<Canvas of={AlertStories.Info} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para confirmar que algo ha salido bien o mal después de una acción (guardar, enviar, pagar).
+- Para avisar de algo que afecta a toda la página o sección: una suscripción a punto de caducar, datos incompletos.
+
+### Cuándo no usarlo
+
+- **Para el error de un campo concreto**: usa el `helper` con `invalid` del propio campo (`Input`, `Select`, `Textarea`).
+- **Para una etiqueta de estado corta en una lista o tabla**: usa `Badge`.
+- **Para una pista sobre un control**: usa `Tooltip`.
+
+## Anatomía
+
+1. **Icono**: indica el estado; es decorativo, el texto lleva el significado.
+2. **Título** (`title`): qué ha pasado, en negrita.
+3. **Descripción** (`children`, opcional): qué significa y qué hacer.
+4. **Botón de cerrar** (opcional, `dismissible`): oculta el aviso.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'info', example: <Alert status="info" title="Información" />, use: 'Información neutra o novedades que conviene saber.' },
+    { name: 'success', example: <Alert status="success" title="Guardado" />, use: 'Una acción ha terminado bien.' },
+    { name: 'warning', example: <Alert status="warning" title="Atención" />, use: 'Algo puede dar problemas si no se actúa.' },
+    { name: 'danger', example: <Alert status="danger" title="Error" />, use: 'Algo ha fallado y hay que actuar.' },
+  ]}
+/>
+
+## Estados
+
+- **Con botón de cerrar**: para mensajes que la persona ya ha leído y puede descartar. Cerrar oculta el aviso y llama a `onDismiss`.
+- **Sin botón de cerrar**: para avisos que siguen siendo ciertos mientras no se resuelvan (por ejemplo, un error que bloquea).
+
+<Canvas of={AlertStories.WithoutClose} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un título que dice qué ha pasado y una descripción que dice qué hacer.">
+    <Alert status="danger" title="No se ha podido guardar">Revisa la conexión e inténtalo de nuevo.</Alert>
+  </Do>
+  <Dont caption="Títulos genéricos que no explican nada.">
+    <Alert status="danger" title="Error">Ha ocurrido un error.</Alert>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Un solo aviso por mensaje, con el estado que le corresponde.">
+    <Alert status="success" title="Cambios guardados" />
+  </Do>
+  <Dont caption="Danger o warning para mensajes que no son urgentes: los lectores de pantalla los anuncian de inmediato.">
+    <Alert status="warning" title="Hay una versión nueva del boletín" />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Título corto que resume lo que ha pasado: **Cambios guardados**, **No se ha podido enviar el formulario**.
+- La descripción explica la causa o el siguiente paso, en una o dos frases.
+- No culpes a la persona: «No se ha podido guardar», no «Has cometido un error».
+- Traduce `dismissLabel` (por defecto «Dismiss»), por ejemplo a «Cerrar».
+
+## Accesibilidad
+
+- `danger` y `warning` usan `role="alert"`: el lector de pantalla los anuncia en cuanto aparecen. `info` y `success` usan `role="status"`, que se anuncia sin interrumpir.
+- Para que el anuncio funcione, el aviso debe insertarse en la página cuando ocurre, no estar oculto desde el principio.
+- El icono es decorativo; el estado tiene que entenderse por el texto.
+- El botón de cerrar es un `IconButton` con `aria-label` igual a `dismissLabel`.

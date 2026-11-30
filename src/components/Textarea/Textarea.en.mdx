@@ -1,0 +1,69 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TextareaStories from './Textarea.stories'
+import { Textarea } from './Textarea'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is Textarea.mdx: keep both in sync. */}
+
+<Meta of={TextareaStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A multi-line text field with a label, helper text and an optional character counter.</Subtitle>
+
+<Canvas of={TextareaStories.Default} />
+<Controls />
+
+## When to use
+
+- For long or multi-line text: comments, descriptions, messages.
+
+### When not to use
+
+- **For short, single-line data** (name, email): use `Input`.
+
+## Anatomy
+
+1. **Label** (`label`): always visible, above the field.
+2. **Field**: resizable by dragging the corner; `rows` sets the starting height.
+3. **Helper text** (`helper`): with `invalid` it is the error message, with an icon.
+4. **Counter** (`counter` with `maxLength`): characters typed out of the maximum.
+
+## States
+
+- **Error** (`invalid`).
+- **Disabled** (`disabled`).
+
+<Canvas of={TextareaStories.Error} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="The counter when there is a limit, so it shows before it is reached.">
+    <Textarea label="Description" counter maxLength={200} defaultValue="Handmade leather bag." />
+  </Do>
+  <Dont lang="en" caption="A limit without a counter: typing just stops with no warning.">
+    <Textarea label="Description" maxLength={200} defaultValue="Handmade leather bag." />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="A starting height that matches what people are expected to write.">
+    <Textarea label="Tell us what happened" rows={5} />
+  </Do>
+  <Dont lang="en" caption="A Textarea for single-line data.">
+    <Textarea label="Postcode" rows={3} />
+  </Dont>
+</DoDont>
+
+## Content
+
+- A label that says what to write: **Comment**, **Tell us what happened**.
+- The `helper` gives context (what it is used for, who will see it).
+- The placeholder can give an example, but never replaces the label.
+
+## Accessibility
+
+- The label is tied to the field; without a visible `label`, pass `aria-label`.
+- The `helper` is linked with `aria-describedby`; `invalid` sets `aria-invalid`.
+- The counter uses `aria-live="polite"`: changes are announced without interrupting.

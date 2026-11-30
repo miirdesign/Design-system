@@ -6,11 +6,11 @@ import { Tooltip } from './Tooltip'
 const meta = {
   title: 'Components/Tooltip',
   component: Tooltip,
-  tags: ['autodocs'],
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
   args: {
-    content: 'Tooltip text',
+    content: 'Texto de ayuda',
     placement: 'top',
-    children: <Button variant="secondary">Hover or focus me</Button>,
+    children: <Button variant="secondary">Pasa el ratón o enfoca</Button>,
   },
   argTypes: {
     content: { description: 'Short, non-essential text. No interactive content.', control: 'text' },
@@ -47,7 +47,7 @@ export const Dark: Story = {
 export const LongText: Story = {
   args: {
     content:
-      'A longer hint that wraps onto several lines because the tooltip has a maximum width, keeping it readable.',
+      'Una pista más larga que ocupa varias líneas porque el tooltip tiene un ancho máximo, para que siga siendo legible.',
   },
 }
 

@@ -1,0 +1,87 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as AlertStories from './Alert.stories'
+import { Alert } from './Alert'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is Alert.mdx: keep both in sync. */}
+
+<Meta of={AlertStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A prominent in-page message about the result of an action or something that needs attention.</Subtitle>
+
+<Canvas of={AlertStories.Info} />
+<Controls />
+
+## When to use
+
+- To confirm that something succeeded or failed after an action (save, send, pay).
+- To flag something that affects the whole page or section: a subscription about to expire, incomplete data.
+
+### When not to use
+
+- **For an error on a specific field**: use the field's own `helper` with `invalid` (`Input`, `Select`, `Textarea`).
+- **For a short status label in a list or table**: use `Badge`.
+- **For a hint about a control**: use `Tooltip`.
+
+## Anatomy
+
+1. **Icon**: shows the status; decorative, the text carries the meaning.
+2. **Title** (`title`): what happened, in bold.
+3. **Description** (`children`, optional): what it means and what to do.
+4. **Close button** (optional, `dismissible`): hides the alert.
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'info', example: <Alert status="info" title="Information" />, use: 'Neutral information or news worth knowing.' },
+    { name: 'success', example: <Alert status="success" title="Saved" />, use: 'An action finished successfully.' },
+    { name: 'warning', example: <Alert status="warning" title="Attention" />, use: 'Something may cause problems unless acted on.' },
+    { name: 'danger', example: <Alert status="danger" title="Error" />, use: 'Something failed and needs action.' },
+  ]}
+/>
+
+## States
+
+- **With a close button**: for messages people have read and can dismiss. Closing hides the alert and calls `onDismiss`.
+- **Without a close button**: for alerts that stay true until resolved (for example, a blocking error).
+
+<Canvas of={AlertStories.WithoutClose} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="A title that says what happened and a description that says what to do.">
+    <Alert status="danger" title="Couldn't save">Check your connection and try again.</Alert>
+  </Do>
+  <Dont lang="en" caption="Generic titles that explain nothing.">
+    <Alert status="danger" title="Error">An error occurred.</Alert>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="One alert per message, with the matching status.">
+    <Alert status="success" title="Changes saved" />
+  </Do>
+  <Dont lang="en" caption="Danger or warning for messages that are not urgent: screen readers announce them at once.">
+    <Alert status="warning" title="A new newsletter issue is out" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- A short title that sums up what happened: **Changes saved**, **Couldn't send the form**.
+- The description gives the cause or the next step, in one or two sentences.
+- Don't blame people: "Couldn't save", not "You made an error".
+- Localise `dismissLabel` (default "Dismiss").
+
+## Accessibility
+
+- `danger` and `warning` use `role="alert"`: screen readers announce them as soon as they appear. `info` and `success` use `role="status"`, announced without interrupting.
+- For the announcement to work, insert the alert when the event happens; don't keep it hidden on the page from the start.
+- The icon is decorative; the status must be clear from the text.
+- The close button is an `IconButton` whose `aria-label` is `dismissLabel`.

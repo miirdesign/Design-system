@@ -1,0 +1,66 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TooltipStories from './Tooltip.stories'
+import { Tooltip } from './Tooltip'
+import { Button } from '../Button'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en Tooltip.en.mdx: mantén las dos iguales. */}
+
+<Meta of={TooltipStories} />
+
+<Title />
+
+<Subtitle>Una pista breve que aparece al pasar el ratón por un control o al enfocarlo con el teclado.</Subtitle>
+
+<Canvas of={TooltipStories.Top} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para nombrar un `IconButton` o aclarar un control cuyo propósito no es obvio.
+- Para información complementaria que no es imprescindible para completar la tarea.
+
+### Cuándo no usarlo
+
+- **Para información necesaria** (requisitos, errores): ponla en la página, por ejemplo en el `helper` de un campo.
+- **Para contenido interactivo** (enlaces, botones): el tooltip desaparece al moverse y no se puede alcanzar con el teclado.
+- **En pantallas táctiles como única vía**: no hay ratón que pase por encima.
+
+## Anatomía
+
+1. **Disparador** (`children`): el control al que se refiere; recibe `aria-describedby` mientras se ve el tooltip.
+2. **Burbuja**: texto corto, ancho máximo de 320px.
+3. **Flecha**: apunta al disparador.
+
+## Posición
+
+`placement`: `top` (por defecto), `bottom`, `left` o `right`. Elige el lado con más espacio libre y que no tape lo que la persona necesita ver.
+
+<Canvas of={TooltipStories.Bottom} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un texto corto que añade contexto.">
+    <Tooltip content="Se guarda automáticamente cada minuto">
+      <Button variant="secondary">Guardar</Button>
+    </Tooltip>
+  </Do>
+  <Dont caption="Repetir la etiqueta visible: no aporta nada.">
+    <Tooltip content="Guardar">
+      <Button variant="secondary">Guardar</Button>
+    </Tooltip>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Una frase corta, sin punto final si es solo un fragmento.
+- No repitas lo que ya dice el control.
+
+## Accesibilidad
+
+- Se abre al pasar el ratón (con un retraso de 200 ms) y al enfocar con el teclado (al instante).
+- Se cierra con Escape sin mover el foco, y se puede pasar el ratón por encima sin que desaparezca (WCAG 1.4.13).
+- La burbuja tiene `role="tooltip"` y el disparador la referencia con `aria-describedby` mientras está abierta.
+- El disparador tiene que ser enfocable (un botón o un enlace), o el teclado nunca lo abrirá.

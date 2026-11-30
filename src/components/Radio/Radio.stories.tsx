@@ -7,8 +7,8 @@ import { Radio, RadioGroup } from './Radio'
 const meta = {
   title: 'Components/Radio',
   component: Radio,
-  tags: ['autodocs'],
-  args: { label: 'Radio', name: 'single', onChange: fn() },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { label: 'Opción', name: 'single', onChange: fn() },
   argTypes: {
     label: { control: 'text', description: 'Visible label rendered in a real <label>.' },
     checked: { control: 'boolean', description: 'Controlled checked state.' },
@@ -75,13 +75,13 @@ export const DisabledChecked: Story = { args: { disabled: true, defaultChecked: 
 export const LongLabel: Story = {
   args: {
     label:
-      'I would like to receive the weekly summary by email, and I understand this long label wraps onto several lines',
+      'Quiero recibir el resumen semanal por correo y entiendo que esta etiqueta larga ocupa varias líneas',
   },
   decorators: [(Story) => <div style={{ maxWidth: '20rem' }}><Story /></div>],
 }
 
 export const WithoutLabel: Story = {
-  args: { label: undefined, 'aria-label': 'Option' },
+  args: { label: undefined, 'aria-label': 'Opción' },
   play: async ({ canvasElement }) => {
     const radio = within(canvasElement).getByRole('radio')
     expectTouchTarget(radio.closest('label') as HTMLElement)
@@ -91,25 +91,25 @@ export const WithoutLabel: Story = {
 export const Group: StoryObj<typeof RadioGroup> = {
   render: (args) => (
     <RadioGroup {...args}>
-      <Radio value="a" label="Option A" />
-      <Radio value="b" label="Option B" />
-      <Radio value="c" label="Option C" />
+      <Radio value="a" label="Opción A" />
+      <Radio value="b" label="Opción B" />
+      <Radio value="c" label="Opción C" />
     </RadioGroup>
   ),
-  args: { legend: 'Choose an option', name: 'group', onChange: fn() },
+  args: { legend: 'Elige una opción', name: 'group', onChange: fn() },
   play: async ({ canvasElement, args }) => {
     const c = within(canvasElement)
-    await expect(c.getByRole('group', { name: 'Choose an option' })).toBeInTheDocument()
+    await expect(c.getByRole('group', { name: 'Elige una opción' })).toBeInTheDocument()
     for (const radio of c.getAllByRole('radio')) expectTouchTarget(radio.closest('label') as HTMLElement)
-    await userEvent.click(c.getByLabelText('Option B'))
-    await expect(c.getByLabelText('Option B')).toBeChecked()
+    await userEvent.click(c.getByLabelText('Opción B'))
+    await expect(c.getByLabelText('Opción B')).toBeChecked()
     await expect(args.onChange).toHaveBeenLastCalledWith('b', expect.anything())
     await userEvent.keyboard('{ArrowDown}')
-    await expect(c.getByLabelText('Option C')).toBeChecked()
-    await expect(c.getByLabelText('Option C')).toHaveFocus()
+    await expect(c.getByLabelText('Opción C')).toBeChecked()
+    await expect(c.getByLabelText('Opción C')).toHaveFocus()
     await userEvent.keyboard('{ArrowUp}{ArrowUp}')
-    await expect(c.getByLabelText('Option A')).toBeChecked()
-    await expect(c.getByLabelText('Option B')).not.toBeChecked()
+    await expect(c.getByLabelText('Opción A')).toBeChecked()
+    await expect(c.getByLabelText('Opción B')).not.toBeChecked()
   },
 }
 
@@ -118,25 +118,25 @@ export const GroupDefaultValue: StoryObj<typeof RadioGroup> = {
   args: { legend: 'Plan', name: 'plan', defaultValue: 'b' },
   play: async ({ canvasElement }) => {
     for (const radio of within(canvasElement).getAllByRole('radio')) expectTouchTarget(radio.closest('label') as HTMLElement)
-    await expect(within(canvasElement).getByLabelText('Option B')).toBeChecked()
+    await expect(within(canvasElement).getByLabelText('Opción B')).toBeChecked()
   },
 }
 
 export const GroupHorizontal: StoryObj<typeof RadioGroup> = {
   ...Group,
-  args: { legend: 'Layout', name: 'layout', orientation: 'horizontal', defaultValue: 'a' },
+  args: { legend: 'Disposición', name: 'layout', orientation: 'horizontal', defaultValue: 'a' },
   play: undefined,
 }
 
 export const GroupDisabled: StoryObj<typeof RadioGroup> = {
   ...Group,
-  args: { legend: 'Disabled group', name: 'dis', disabled: true, defaultValue: 'a' },
+  args: { legend: 'Grupo deshabilitado', name: 'dis', disabled: true, defaultValue: 'a' },
   play: undefined,
 }
 
 export const GroupError: StoryObj<typeof RadioGroup> = {
   ...Group,
-  args: { legend: 'Required choice', name: 'err', error: 'Select one option to continue.' },
+  args: { legend: 'Elección obligatoria', name: 'err', error: 'Elige una opción para continuar.' },
   play: undefined,
 }
 
@@ -144,11 +144,11 @@ function ControlledExample() {
   const [value, setValue] = useState('a')
   return (
     <>
-      <RadioGroup legend="Controlled" name="ctrl" value={value} onChange={setValue}>
-        <Radio value="a" label="Option A" />
-        <Radio value="b" label="Option B" />
+      <RadioGroup legend="Controlado" name="ctrl" value={value} onChange={setValue}>
+        <Radio value="a" label="Opción A" />
+        <Radio value="b" label="Opción B" />
       </RadioGroup>
-      <p>Selected: {value}</p>
+      <p>Seleccionada: {value}</p>
     </>
   )
 }
@@ -157,7 +157,7 @@ export const GroupControlled: StoryObj<typeof RadioGroup> = {
   render: () => <ControlledExample />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
-    await userEvent.click(c.getByLabelText('Option B'))
-    await expect(c.getByText('Selected: b')).toBeInTheDocument()
+    await userEvent.click(c.getByLabelText('Opción B'))
+    await expect(c.getByText('Seleccionada: b')).toBeInTheDocument()
   },
 }
