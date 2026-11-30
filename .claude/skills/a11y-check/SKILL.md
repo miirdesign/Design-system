@@ -19,7 +19,7 @@ description: Accessibility checklist (WCAG 2.2 AA) for design system components.
 **Visual**
 - [ ] Text contrast at least 4.5:1 (3:1 for large text and UI boundaries)
 - [ ] Information is not conveyed by color alone
-- [ ] Touch target at least 24x24 CSS px
+- [ ] Touch target at least 48x48 CSS px (project rule; WCAG 2.2 AA minimum is 24px, AAA 44px), verified with `expectTouchTarget`
 - [ ] Respects `prefers-reduced-motion`
 
 **States**

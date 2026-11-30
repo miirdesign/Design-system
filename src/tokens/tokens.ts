@@ -186,7 +186,8 @@ export const size = {
   "iconSm": 16,
   "iconMd": 20,
   "iconLg": 24,
-  "touchMin": 44
+  "touchMin": 44,
+  "touchTarget": 48
 } as const
 
 export const motion = {
