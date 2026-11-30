@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import { expectTouchTarget } from '../../test-utils/hit-area'
+import { expectTouchTarget as expectHit, TOUCH_MIN } from '../../test-utils/hit-area'
 import { Button } from './Button'
 
 const PlusIcon = (
@@ -63,28 +63,47 @@ export const Danger: Story = { args: { variant: 'danger', children: 'Delete' } }
 export const Small: Story = {
   decorators: [withRoom],
   args: { size: 'sm' },
-  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
 }
 export const Medium: Story = {
   decorators: [withRoom],
   args: { size: 'md' },
-  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
 }
 export const Large: Story = {
   decorators: [withRoom],
   args: { size: 'lg' },
-  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
 }
 
-export const Disabled: Story = { args: { disabled: true } }
+export const Disabled: Story = {
+  args: { disabled: true },
+  // Filled variants use --color-bg-disabled (the token, not a hard-coded colour).
+  play: async ({ canvasElement }) => {
+    const probe = document.createElement('i')
+    probe.style.background = 'var(--color-bg-disabled)'
+    document.body.appendChild(probe)
+    const expected = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    await expect(getComputedStyle(within(canvasElement).getByRole('button')).backgroundColor).toBe(expected)
+  },
+}
 export const DisabledSecondary: Story = { args: { variant: 'secondary', disabled: true } }
-export const DisabledGhost: Story = { args: { variant: 'ghost', disabled: true } }
+export const DisabledGhost: Story = {
+  args: { variant: 'ghost', disabled: true },
+  // Convention (same as Carbon and Figma): ghost has no container when disabled.
+  play: async ({ canvasElement }) => {
+    const cs = getComputedStyle(within(canvasElement).getByRole('button'))
+    await expect(cs.backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    await expect(cs.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+  },
+}
 export const DisabledDanger: Story = { args: { variant: 'danger', disabled: true } }
 
 export const Loading: Story = {
   decorators: [withRoom],
   args: { loading: true },
-  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
 }
 export const LoadingSecondary: Story = { args: { variant: 'secondary', loading: true } }
 

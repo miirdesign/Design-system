@@ -22,9 +22,17 @@
 
 .root:disabled {
   cursor: not-allowed;
-  background: var(--color-bg-disabled);
-  border-color: var(--color-border-disabled);
+  background: transparent;
+  border-color: transparent;
   color: var(--color-icon-disabled);
+}
+
+/* Same convention as Button: filled = bg-disabled, outline = border-disabled, ghost = nothing */
+.primary:disabled {
+  background: var(--color-bg-disabled);
+}
+.secondary:disabled {
+  border-color: var(--color-border-disabled);
 }
 
 .sm {
@@ -37,7 +45,8 @@
   height: var(--size-control-md);
 }
 
-/* Touch target: both sizes are drawn smaller than 48px, only the clickable area grows.
+/* Touch target: containers are 32/40px, only the clickable area grows to 48px (--size-touch-target).
+   The icon is always 24px (--size-icon-lg).
    The pseudo-element is absolute, so it does not affect layout; the focus ring stays on .root. */
 .root {
   position: relative;
@@ -64,14 +73,9 @@
   height: 100%;
 }
 
-.sm .icon {
-  width: var(--size-icon-sm);
-  height: var(--size-icon-sm);
-}
-
-.md .icon {
-  width: var(--size-icon-md);
-  height: var(--size-icon-md);
+.icon {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
 }
 
 /* Primary */

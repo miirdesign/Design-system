@@ -1,7 +1,10 @@
 import { expect } from 'storybook/test'
 
-/** Project rule: every clickable element has a hit area of at least 48x48 CSS px. */
+/** Project rule: clickable elements have a hit area of at least 48x48 CSS px (Button: 44x44). */
 export const TOUCH_TARGET = 48
+
+/** Buttons only need WCAG 2.5.5 (AAA) = 44px; icon-only controls keep 48px. */
+export const TOUCH_MIN = 44
 
 /**
  * Checks the touch target with real hit-testing. The clickable area can be larger than

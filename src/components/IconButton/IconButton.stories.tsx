@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import { expectTouchTarget } from '../../test-utils/hit-area'
+import { expectTouchTarget, TOUCH_TARGET } from '../../test-utils/hit-area'
 import { IconButton } from './IconButton'
 
 const PlusIcon = (
@@ -48,14 +48,48 @@ export const SizeSmall: Story = {
   args: { size: 'sm' },
   play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Add item' })),
 }
+export const IconIs24px: Story = {
+  decorators: [withRoom],
+  play: async ({ canvasElement }) => {
+    // Icon is 24px in both sizes, hit area is 48px.
+    const btn = within(canvasElement).getByRole('button', { name: 'Add item' })
+    const svg = btn.querySelector('svg') as SVGElement
+    const r = svg.getBoundingClientRect()
+    await expect(r.width).toBe(24)
+    await expect(r.height).toBe(24)
+    expectTouchTarget(btn, TOUCH_TARGET)
+  },
+}
+export const IconIs24pxMedium: Story = {
+  decorators: [withRoom],
+  args: { size: 'md' },
+  play: async ({ canvasElement }) => {
+    const btn = within(canvasElement).getByRole('button', { name: 'Add item' })
+    const r = (btn.querySelector('svg') as SVGElement).getBoundingClientRect()
+    await expect([r.width, r.height]).toEqual([24, 24])
+  },
+}
 export const SizeMedium: Story = {
   decorators: [withRoom],
   args: { size: 'md' },
   play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Add item' })),
 }
 export const Disabled: Story = { args: { disabled: true } }
-export const SecondaryDisabled: Story = { args: { variant: 'secondary', disabled: true } }
-export const GhostDisabled: Story = { args: { variant: 'ghost', disabled: true } }
+export const SecondaryDisabled: Story = {
+  args: { variant: 'secondary', disabled: true },
+  play: async ({ canvasElement }) => {
+    // Outline variant: no fill when disabled.
+    await expect(getComputedStyle(within(canvasElement).getByRole('button', { name: 'Add item' })).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  },
+}
+export const GhostDisabled: Story = {
+  args: { variant: 'ghost', disabled: true },
+  play: async ({ canvasElement }) => {
+    const cs = getComputedStyle(within(canvasElement).getByRole('button', { name: 'Add item' }))
+    await expect(cs.backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    await expect(cs.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+  },
+}
 
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
