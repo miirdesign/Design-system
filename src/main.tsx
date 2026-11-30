@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './tokens/tokens.css'
+import './tokens/index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

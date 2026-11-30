@@ -8,13 +8,10 @@ description: Procedure to sync design tokens from Figma variables into src/token
 ## Steps
 
 1. Read the Figma file URL from `figma/FILE.md`; extract the `fileKey`.
-2. With the Figma MCP: `create_session`, then `get_variable_defs`. Use `search_design_system` for text, effect and grid styles not covered by variables.
-3. Save the raw result in `figma/tokens.raw.json`.
-4. Regenerate `src/tokens/tokens.css`:
-   - Group by prefix: `--color-*`, `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`.
-   - Modes go in `[data-theme="<mode>"]` blocks.
-5. Regenerate `src/tokens/tokens.ts` with the same values, typed.
-6. Diff against the previous version and write the report.
+2. With the Figma MCP: `create_session`, then read local data with read-only `use_figma` scripts (load the `figma-use` skill first via `get_figma_skill`). `get_variable_defs` needs a layer selected in the desktop app and fails in headless sessions. Read, one call per inventory: `figma.variables.getLocalVariableCollectionsAsync()` (then each collection, resolving aliases to variable names), `getLocalTextStylesAsync()`, `getLocalEffectStylesAsync()`.
+3. Update `figma/tokens.raw.json` (same shape as the existing file).
+4. Run `pnpm tokens`. It regenerates `src/tokens/tokens.css` (primitives, semantic colors with Light in `:root` and Dark in `[data-theme='dark']`, spacing, radius, size, motion, layout, typography, shadows), `typography.css` (`.text-*` classes) and `tokens.ts`.
+5. Diff against the previous version (`git diff`) and write the report.
 
 ## Naming
 

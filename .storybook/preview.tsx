@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite'
-import '../src/tokens/tokens.css'
+import '../src/tokens/index.css'
 
 const preview: Preview = {
   parameters: {
@@ -8,6 +8,27 @@ const preview: Preview = {
     },
     a11y: { test: 'todo' },
   },
+  globalTypes: {
+    theme: {
+      description: 'Color mode',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: 'light' },
+  decorators: [
+    (Story, context) => {
+      document.documentElement.setAttribute('data-theme', context.globals.theme ?? 'light')
+      return Story()
+    },
+  ],
 }
 
 export default preview
