@@ -1,0 +1,113 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './Button.stories'
+import { Button } from './Button'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Button.en.mdx: mantén las dos iguales. */}
+
+<Meta of={ButtonStories} />
+
+<Title />
+
+<Subtitle>Ejecuta una acción en la vista actual: enviar un formulario, abrir un diálogo, guardar, eliminar.</Subtitle>
+
+<Canvas of={ButtonStories.Primary} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para ejecutar una acción en la página actual: guardar, confirmar, añadir, eliminar.
+- Para enviar un formulario (`type="submit"`).
+
+### Cuándo no usarlo
+
+- **Para ir a otra página o URL**: usa `TextLink`. Un enlace se puede abrir en otra pestaña, muestra la URL al pasar el ratón y se anuncia como enlace.
+- **Para una acción sin texto visible**: usa `IconButton`.
+- **Para activar o desactivar una opción**: usa `Toggle` (se aplica al momento) o `Checkbox` (se aplica al enviar un formulario).
+
+## Anatomía
+
+1. **Contenedor**: fondo y borde, según la variante.
+2. **Etiqueta**: siempre presente en `Button`; dice qué va a pasar.
+3. **Iconos** (opcionales): `leftIcon` o `rightIcon`, decorativos. Mientras está en `loading`, el spinner ocupa el lugar de `leftIcon`.
+
+<Canvas of={ButtonStories.WithBothIcons} />
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'primary', example: <Button variant="primary">Guardar</Button>, use: 'La acción principal de la vista. Solo una por vista.' },
+    { name: 'secondary', example: <Button variant="secondary">Cancelar</Button>, use: 'Acciones alternativas junto a una principal (Cancelar, Volver).' },
+    { name: 'ghost', example: <Button variant="ghost">Editar</Button>, use: 'Acciones de poco énfasis en barras de herramientas, tarjetas o vistas densas.' },
+    { name: 'danger', example: <Button variant="danger">Eliminar</Button>, use: 'Acciones destructivas que no se pueden deshacer (Eliminar, Quitar).' },
+  ]}
+/>
+
+## Tamaños
+
+`sm` (32px), `md` (40px, por defecto) y `lg` (48px). Todos mantienen un área táctil de 44px, aunque el botón visible sea más pequeño. Usa el mismo tamaño para los botones de un mismo grupo.
+
+## Estados
+
+- **Deshabilitado**: la acción no está disponible ahora. Explica por qué cerca del botón; un botón deshabilitado no le dice a nadie qué hacer.
+- **Cargando**: la acción está en curso. La etiqueta se mantiene para que el ancho no salte, se ignoran los clics y los lectores de pantalla lo anuncian como ocupado.
+
+<Canvas of={ButtonStories.Loading} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una sola acción principal, con la alternativa como secundaria.">
+    <Button variant="secondary">Cancelar</Button>
+    <Button variant="primary">Guardar cambios</Button>
+  </Do>
+  <Dont caption="Varios botones principales juntos: ninguno destaca como la acción principal.">
+    <Button variant="primary">Cancelar</Button>
+    <Button variant="primary">Guardar cambios</Button>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Un verbo que dice qué va a pasar.">
+    <Button>Guardar cambios</Button>
+  </Do>
+  <Dont caption="Etiquetas vagas como Aceptar, Sí o Haz clic aquí.">
+    <Button>Aceptar</Button>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Danger solo para acciones destructivas, nombrando lo que se elimina.">
+    <Button variant="secondary">Conservar proyecto</Button>
+    <Button variant="danger">Eliminar proyecto</Button>
+  </Do>
+  <Dont caption="Danger en acciones que no destruyen nada, solo para llamar la atención.">
+    <Button variant="danger">Mejorar plan</Button>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Etiquetas cortas, de una a tres palabras.">
+    <Button>Añadir elemento</Button>
+  </Do>
+  <Dont caption="Frases dentro del botón: la explicación va en el texto de alrededor.">
+    <Button>Haz clic aquí para añadir un elemento nuevo a tu lista</Button>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Empieza con un verbo en infinitivo y nombra el objeto cuando ayude: **Guardar cambios**, **Eliminar proyecto**, **Añadir elemento**.
+- Solo la primera letra en mayúscula: **Guardar cambios**, no **Guardar Cambios** ni **GUARDAR CAMBIOS**.
+- Sin punto final.
+- En un diálogo, repite la acción del título («¿Eliminar proyecto?» → **Eliminar proyecto**) en lugar de **Sí**/**No**.
+
+## Accesibilidad
+
+- Se renderiza como un `<button>` nativo: Enter y Espacio lo activan y está en el orden de tabulación.
+- El `type` por defecto es `button`. Pon `type="submit"` de forma explícita para enviar un formulario.
+- Los iconos se ocultan a los lectores de pantalla. Un botón solo con icono necesita `aria-label`; mejor usa `IconButton`.
+- `loading` pone `aria-busy` e ignora los clics sin sacar el botón del orden de tabulación, así no se pierde el foco.
+- El anillo de foco (`--shadow-focus-ring`) aparece con el foco de teclado y debe seguir visible; no lo sobrescribas. Un outline transparente lo mantiene visible en el modo de alto contraste de Windows.

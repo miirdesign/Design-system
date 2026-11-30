@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { Alert } from './Alert'
 
-const description = 'Short description explaining what happened and what to do.'
+const description = 'Descripción breve que explica qué ha pasado y qué hacer.'
 
 const meta = {
   title: 'Components/Alert',
   component: Alert,
-  tags: ['autodocs'],
-  args: { title: 'Alert title', children: description, status: 'info' },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { title: 'Título del aviso', children: description, status: 'info', dismissLabel: 'Cerrar' },
   argTypes: {
     status: {
       control: 'select',
@@ -42,7 +42,7 @@ export const TitleOnly: Story = { args: { status: 'success', children: undefined
 export const LongText: Story = {
   args: {
     status: 'warning',
-    title: 'Your subscription expires soon and some features will stop working',
+    title: 'Tu suscripción caduca pronto y algunas funciones dejarán de funcionar',
     children: `${description} ${description} ${description}`,
     dismissible: true,
   },
@@ -53,7 +53,7 @@ export const Dismissible: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('alert')).toBeInTheDocument()
-    await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Cerrar' }))
     await expect(args.onDismiss).toHaveBeenCalledTimes(1)
     await expect(canvas.queryByRole('alert')).not.toBeInTheDocument()
   },

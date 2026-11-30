@@ -26,5 +26,5 @@ dist-ssr
 *storybook.log
 storybook-static
 
-# Local secrets (Chromatic token)
+# Local secrets
 .env.local

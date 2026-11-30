@@ -1,0 +1,114 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './Button.stories'
+import { Button } from './Button'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is Button.mdx: keep both in sync. */}
+
+<Meta of={ButtonStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Triggers an action in the current view: submit a form, open a dialog, save, delete.</Subtitle>
+
+<Canvas of={ButtonStories.Primary} />
+<Controls />
+
+## When to use
+
+- To run an action on the current page: save, confirm, add, delete.
+- To submit a form (`type="submit"`).
+
+### When not to use
+
+- **To go to another page or URL**: use `TextLink`. A link can open in a new tab, shows the URL on hover and is announced as a link.
+- **For an action with no visible label**: use `IconButton`.
+- **To switch a setting on or off**: use `Toggle` (applies at once) or `Checkbox` (applies when a form is submitted).
+
+## Anatomy
+
+1. **Container**: background and border, set by the variant.
+2. **Label**: always present on `Button`; it says what happens.
+3. **Icons** (optional): `leftIcon` or `rightIcon`, decorative. While `loading`, the spinner takes the place of `leftIcon`.
+
+<Canvas of={ButtonStories.WithBothIcons} />
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'primary', example: <Button variant="primary">Save</Button>, use: 'The main action of the view. One per view.' },
+    { name: 'secondary', example: <Button variant="secondary">Cancel</Button>, use: 'Alternative actions next to a primary one (Cancel, Back).' },
+    { name: 'ghost', example: <Button variant="ghost">Edit</Button>, use: 'Low-emphasis actions in toolbars, cards or dense layouts.' },
+    { name: 'danger', example: <Button variant="danger">Delete</Button>, use: 'Destructive actions that cannot be undone (Delete, Remove).' },
+  ]}
+/>
+
+## Sizes
+
+`sm` (32px), `md` (40px, default) and `lg` (48px). All sizes keep a 44px touch target, even when the visible button is smaller. Use the same size for buttons in the same group.
+
+## States
+
+- **Disabled**: the action is not available right now. Explain why near the button; a disabled button alone does not tell people what to do.
+- **Loading**: the action is running. The label stays so the width does not jump, clicks are ignored and screen readers hear it as busy.
+
+<Canvas of={ButtonStories.Loading} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="One primary action, with the alternative as secondary.">
+    <Button variant="secondary">Cancel</Button>
+    <Button variant="primary">Save changes</Button>
+  </Do>
+  <Dont lang="en" caption="Several primary buttons together: nothing stands out as the main action.">
+    <Button variant="primary">Cancel</Button>
+    <Button variant="primary">Save changes</Button>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="A verb that says what will happen.">
+    <Button>Save changes</Button>
+  </Do>
+  <Dont lang="en" caption="Vague labels like OK, Yes or Click here.">
+    <Button>OK</Button>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="Danger only for destructive actions, named for what they destroy.">
+    <Button variant="secondary">Keep project</Button>
+    <Button variant="danger">Delete project</Button>
+  </Do>
+  <Dont lang="en" caption="Danger for actions that are not destructive, just to draw attention.">
+    <Button variant="danger">Upgrade plan</Button>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="Short labels, ideally one to three words.">
+    <Button>Add item</Button>
+  </Do>
+  <Dont lang="en" caption="Sentences in a button: put the explanation in the text around it.">
+    <Button>Click here to add a new item to your list</Button>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Start with a verb and name the object when it helps: **Save changes**, **Delete project**, **Add item**.
+- Use sentence case: **Save changes**, not **Save Changes** or **SAVE CHANGES**.
+- No final punctuation.
+- In a dialog, repeat the action from the title ("Delete project?" → **Delete project**) instead of **Yes**/**No**.
+
+## Accessibility
+
+- It renders a native `<button>`, so Enter and Space activate it and it is in the tab order.
+- The default `type` is `button`. Set `type="submit"` explicitly to submit a form.
+- Icons are hidden from screen readers. A button with only an icon needs an `aria-label`; prefer `IconButton`.
+- `loading` sets `aria-busy` and ignores clicks without removing the button from the tab order, so focus is not lost.
+- The focus ring (`--shadow-focus-ring`) shows on keyboard focus and must stay visible; do not override it. A transparent outline keeps it visible in Windows high-contrast mode.

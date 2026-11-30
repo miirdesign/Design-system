@@ -5,8 +5,8 @@ import { Badge } from './Badge'
 const meta = {
   title: 'Components/Badge',
   component: Badge,
-  tags: ['autodocs'],
-  args: { children: 'Badge' },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { children: 'Etiqueta' },
   argTypes: {
     status: {
       control: 'select',
@@ -29,21 +29,21 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   play: async ({ canvasElement }) => {
-    const badge = within(canvasElement).getByText('Badge')
+    const badge = within(canvasElement).getByText('Etiqueta')
     await expect(badge.tagName).toBe('SPAN')
     await expect(badge.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
   },
 }
-export const Neutral: Story = { args: { status: 'neutral', children: 'Neutral' } }
-export const Brand: Story = { args: { status: 'brand', children: 'Brand' } }
-export const Success: Story = { args: { status: 'success', children: 'Active' } }
-export const Warning: Story = { args: { status: 'warning', children: 'Pending' } }
+export const Neutral: Story = { args: { status: 'neutral', children: 'Neutra' } }
+export const Brand: Story = { args: { status: 'brand', children: 'Marca' } }
+export const Success: Story = { args: { status: 'success', children: 'Activa' } }
+export const Warning: Story = { args: { status: 'warning', children: 'Pendiente' } }
 export const Danger: Story = { args: { status: 'danger', children: 'Error' } }
-export const Info: Story = { args: { status: 'info', children: 'Info' } }
-export const Small: Story = { args: { size: 'sm', status: 'success', children: 'Small' } }
-export const WithoutIcon: Story = { args: { showIcon: false, status: 'info', children: 'No icon' } }
+export const Info: Story = { args: { status: 'info', children: 'Información' } }
+export const Small: Story = { args: { size: 'sm', status: 'success', children: 'Pequeña' } }
+export const WithoutIcon: Story = { args: { showIcon: false, status: 'info', children: 'Sin icono' } }
 export const LongText: Story = {
-  args: { status: 'warning', children: 'Pending manual review by the team' },
+  args: { status: 'warning', children: 'Pendiente de revisión manual por el equipo' },
 }
 
 export const AllStatuses: Story = {

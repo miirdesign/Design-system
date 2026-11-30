@@ -1,0 +1,66 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TooltipStories from './Tooltip.stories'
+import { Tooltip } from './Tooltip'
+import { Button } from '../Button'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is Tooltip.mdx: keep both in sync. */}
+
+<Meta of={TooltipStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A short hint that appears when hovering over a control or focusing it with the keyboard.</Subtitle>
+
+<Canvas of={TooltipStories.Top} />
+<Controls />
+
+## When to use
+
+- To name an `IconButton` or clarify a control whose purpose isn't obvious.
+- For supplementary information that isn't needed to complete the task.
+
+### When not to use
+
+- **For essential information** (requirements, errors): put it on the page, for example in a field's `helper`.
+- **For interactive content** (links, buttons): the tooltip disappears on move and can't be reached by keyboard.
+- **As the only way on touch screens**: there is no mouse to hover.
+
+## Anatomy
+
+1. **Trigger** (`children`): the control it refers to; it gets `aria-describedby` while the tooltip shows.
+2. **Bubble**: short text, 320px maximum width.
+3. **Arrow**: points to the trigger.
+
+## Placement
+
+`placement`: `top` (default), `bottom`, `left` or `right`. Pick the side with the most free space that doesn't cover what people need to see.
+
+<Canvas of={TooltipStories.Bottom} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="Short text that adds context.">
+    <Tooltip content="Saves automatically every minute">
+      <Button variant="secondary">Save</Button>
+    </Tooltip>
+  </Do>
+  <Dont lang="en" caption="Repeating the visible label: it adds nothing.">
+    <Tooltip content="Save">
+      <Button variant="secondary">Save</Button>
+    </Tooltip>
+  </Dont>
+</DoDont>
+
+## Content
+
+- One short phrase, no final punctuation for a fragment.
+- Don't repeat what the control already says.
+
+## Accessibility
+
+- It opens on hover (after a 200 ms delay) and on keyboard focus (immediately).
+- Escape closes it without moving focus, and the pointer can move onto it without it disappearing (WCAG 1.4.13).
+- The bubble has `role="tooltip"` and the trigger references it with `aria-describedby` while open.
+- The trigger must be focusable (a button or link), or keyboards will never open it.

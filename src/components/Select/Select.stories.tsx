@@ -5,20 +5,20 @@ import { Select } from './Select'
 
 const options = (
   <>
-    <option value="">Choose an option</option>
-    <option value="one">Option one</option>
-    <option value="two">Option two</option>
-    <option value="three">Option three</option>
-    <option value="four">Option four</option>
-    <option value="five">Option five</option>
+    <option value="">Elige una opción</option>
+    <option value="one">Opción uno</option>
+    <option value="two">Opción dos</option>
+    <option value="three">Opción tres</option>
+    <option value="four">Opción cuatro</option>
+    <option value="five">Opción cinco</option>
   </>
 )
 
 const meta = {
   title: 'Components/Select',
   component: Select,
-  tags: ['autodocs'],
-  args: { label: 'Label', helper: 'Choose an option.', defaultValue: 'one', children: options },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { label: 'Etiqueta', helper: 'Elige una opción.', defaultValue: 'one', children: options },
   argTypes: {
     label: { control: 'text', description: 'Visible label, associated with the native select.' },
     helper: { control: 'text', description: 'Helper text. With `invalid` it is the error message, shown with an icon.' },
@@ -41,17 +41,17 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   play: async ({ canvasElement }) => {
-    const select = within(canvasElement).getByLabelText('Label')
+    const select = within(canvasElement).getByLabelText('Etiqueta')
     expectTouchTarget(select)
     await userEvent.selectOptions(select, 'three')
     await expect(select).toHaveValue('three')
-    await expect(select).toHaveAccessibleDescription('Choose an option.')
+    await expect(select).toHaveAccessibleDescription('Elige una opción.')
   },
 }
 
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
-    const select = within(canvasElement).getByLabelText('Label')
+    const select = within(canvasElement).getByLabelText('Etiqueta')
     await userEvent.tab()
     await expect(select).toHaveFocus()
     await userEvent.selectOptions(select, 'two')
@@ -60,9 +60,9 @@ export const Focus: Story = {
 }
 
 export const Error: Story = {
-  args: { invalid: true, defaultValue: '', helper: 'Choose an option.' },
+  args: { invalid: true, defaultValue: '', helper: 'Elige una opción.' },
   play: async ({ canvasElement }) => {
-    const select = within(canvasElement).getByLabelText('Label')
+    const select = within(canvasElement).getByLabelText('Etiqueta')
     await expect(select).toHaveAttribute('aria-invalid', 'true')
     await userEvent.selectOptions(select, 'two')
     await expect(select).toHaveValue('two')
@@ -72,7 +72,7 @@ export const Error: Story = {
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText('Label')).toBeDisabled()
+    await expect(within(canvasElement).getByLabelText('Etiqueta')).toBeDisabled()
   },
 }
 
@@ -83,7 +83,7 @@ export const LongValue: Story = {
     defaultValue: 'long',
     children: (
       <option value="long">
-        A very long option text that does not fit inside the field and must be truncated gracefully
+        Un texto de opción muy largo que no cabe dentro del campo y debe recortarse sin romper el diseño
       </option>
     ),
   },
@@ -100,9 +100,9 @@ export const SameSizeInEveryState: Story = {
   ],
   render: () => (
     <>
-      <Select label="Default" aria-label="default" data-state="default" helper="Choose an option."><option>One</option></Select>
-      <Select label="Invalid" data-state="invalid" invalid helper="Choose an option."><option>One</option></Select>
-      <Select label="Disabled" data-state="disabled" disabled helper="Choose an option."><option>One</option></Select>
+      <Select label="Por defecto" aria-label="default" data-state="default" helper="Elige una opción."><option>Uno</option></Select>
+      <Select label="No válido" data-state="invalid" invalid helper="Elige una opción."><option>Uno</option></Select>
+      <Select label="Deshabilitado" data-state="disabled" disabled helper="Elige una opción."><option>Uno</option></Select>
     </>
   ),
   play: async ({ canvasElement }) => {

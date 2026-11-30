@@ -6,8 +6,8 @@ import { Toggle } from './Toggle'
 const meta = {
   title: 'Components/Toggle',
   component: Toggle,
-  tags: ['autodocs'],
-  args: { label: 'Toggle', onChange: fn() },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { label: 'Notificaciones', onChange: fn() },
   argTypes: {
     label: { control: 'text', description: 'Visible label rendered in a real <label>. Say what it controls, not its state.' },
     checked: { control: 'boolean', description: 'Controlled checked state.' },
@@ -44,7 +44,7 @@ export const On: Story = {
     const sw = within(canvasElement).getByRole('switch')
     await expect(sw).toBeChecked()
     expectTouchTarget(sw.closest('label') as HTMLElement)
-    await userEvent.click(within(canvasElement).getByText('Toggle'))
+    await userEvent.click(within(canvasElement).getByText('Notificaciones'))
     await expect(sw).not.toBeChecked()
     sw.focus()
     await userEvent.keyboard(' ')
@@ -68,12 +68,12 @@ export const Disabled: Story = { args: { disabled: true } }
 export const DisabledOn: Story = { args: { disabled: true, defaultChecked: true } }
 
 export const LongLabel: Story = {
-  args: { label: 'Send me email notifications about activity on the projects I follow, including mentions and replies' },
+  args: { label: 'Enviarme notificaciones por correo sobre la actividad de los proyectos que sigo, incluidas menciones y respuestas' },
   decorators: [(Story) => <div style={{ maxWidth: '20rem' }}><Story /></div>],
 }
 
 export const WithoutLabel: Story = {
-  args: { label: undefined, 'aria-label': 'Enable notifications' },
+  args: { label: undefined, 'aria-label': 'Activar notificaciones' },
   play: async ({ canvasElement }) => {
     const sw = within(canvasElement).getByRole('switch')
     expectTouchTarget(sw.closest('label') as HTMLElement)

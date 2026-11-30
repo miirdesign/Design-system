@@ -6,8 +6,8 @@ import { Input } from './Input'
 const meta = {
   title: 'Components/Input',
   component: Input,
-  tags: ['autodocs'],
-  args: { label: 'Label', placeholder: 'Enter text' },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { label: 'Etiqueta', placeholder: 'Escribe aquí' },
   argTypes: {
     type: {
       control: 'select',
@@ -55,9 +55,9 @@ const Calendar = () => (
 )
 
 export const Default: Story = {
-  args: { label: 'Name', helper: 'Maximum 40 characters.' },
+  args: { label: 'Nombre', helper: 'Máximo 40 caracteres.' },
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText('Name')
+    const input = within(canvasElement).getByLabelText('Nombre')
     expectTouchTarget(input)
     await userEvent.type(input, 'Ada Lovelace')
     await expect(input).toHaveValue('Ada Lovelace')
@@ -66,34 +66,34 @@ export const Default: Story = {
 
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText('Label')
+    const input = within(canvasElement).getByLabelText('Etiqueta')
     await userEvent.click(input)
     await expect(input).toHaveFocus()
-    await userEvent.keyboard('Hello')
-    await expect(input).toHaveValue('Hello')
+    await userEvent.keyboard('Hola')
+    await expect(input).toHaveValue('Hola')
   },
 }
 
 export const Error: Story = {
-  args: { invalid: true, defaultValue: 'not-an-email', type: 'email', helper: 'Enter a valid email address.' },
+  args: { invalid: true, defaultValue: 'no-es-un-email', type: 'email', helper: 'Escribe un email válido.' },
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText('Label')
+    const input = within(canvasElement).getByLabelText('Etiqueta')
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     // The error message is announced with the field.
-    await expect(input).toHaveAccessibleDescription('Enter a valid email address.')
+    await expect(input).toHaveAccessibleDescription('Escribe un email válido.')
     await userEvent.type(input, '!')
-    await expect(input).toHaveValue('not-an-email!')
+    await expect(input).toHaveValue('no-es-un-email!')
   },
 }
 
 export const WithLabelAndHelper: Story = {
-  args: { label: 'Email', helper: 'We never share it.', type: 'email' },
+  args: { label: 'Correo electrónico', helper: 'Nunca lo compartimos.', type: 'email' },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
-    const input = c.getByLabelText('Email')
-    await expect(input).toHaveAccessibleDescription('We never share it.')
+    const input = c.getByLabelText('Correo electrónico')
+    await expect(input).toHaveAccessibleDescription('Nunca lo compartimos.')
     // Clicking the label focuses the field.
-    await userEvent.click(c.getByText('Email'))
+    await userEvent.click(c.getByText('Correo electrónico'))
     await expect(input).toHaveFocus()
   },
 }
@@ -101,7 +101,7 @@ export const WithLabelAndHelper: Story = {
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText('Label')
+    const input = within(canvasElement).getByLabelText('Etiqueta')
     await expect(input).toBeDisabled()
   },
 }
@@ -110,7 +110,7 @@ export const Number: Story = {
   args: { type: 'number', defaultValue: 1, min: 0, max: 10 },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
-    const input = c.getByLabelText('Label')
+    const input = c.getByLabelText('Etiqueta')
     expectTouchTarget(input)
     expectTouchTarget(c.getByRole('button', { name: 'Decrease' }))
     expectTouchTarget(c.getByRole('button', { name: 'Increase' }))
@@ -132,7 +132,7 @@ export const Password: Story = {
   args: { type: 'password' },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
-    const input = c.getByLabelText('Label')
+    const input = c.getByLabelText('Etiqueta')
     expectTouchTarget(input)
     expectTouchTarget(c.getByRole('button', { name: 'Show password' }))
     await userEvent.type(input, 'secret')
@@ -159,7 +159,7 @@ export const Phone: Story = {
     ),
   },
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText('Label')
+    const input = within(canvasElement).getByLabelText('Etiqueta')
     await userEvent.type(input, '600123456')
     await expect(input).toHaveValue('600123456')
   },
@@ -181,7 +181,7 @@ export const DateField: Story = {
   name: 'Date',
   args: { type: 'date', suffix: <Calendar /> },
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText('Label')
+    const input = within(canvasElement).getByLabelText('Etiqueta')
     await userEvent.type(input, '2026-03-14')
     await expect(input).toHaveValue('2026-03-14')
   },
@@ -192,6 +192,6 @@ export const DateDisabled: Story = { args: { type: 'date', suffix: <Calendar />,
 
 export const LongValue: Story = {
   args: {
-    defaultValue: 'A very long value that does not fit inside the field and must be truncated gracefully',
+    defaultValue: 'Un valor muy largo que no cabe dentro del campo y debe recortarse sin romper el diseño',
   },
 }

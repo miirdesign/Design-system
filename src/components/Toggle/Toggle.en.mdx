@@ -1,0 +1,59 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ToggleStories from './Toggle.stories'
+import { Toggle } from './Toggle'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is Toggle.mdx: keep both in sync. */}
+
+<Meta of={ToggleStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A switch that turns a setting on or off, taking effect immediately.</Subtitle>
+
+<Canvas of={ToggleStories.Off} />
+<Controls />
+
+## When to use
+
+- For settings that apply at once, with no save button: notifications, dark mode, visibility.
+
+### When not to use
+
+- **In a form that is submitted later**: use `Checkbox`.
+- **To choose between more than two options**: use `Radio`.
+
+## Anatomy
+
+1. **Switch**: with a 44px touch target; the thumb slides when turned on.
+2. **Label** (`label`): a real `<label>`; clicking it also changes the state.
+
+## States
+
+- **On / off** (`checked` or `defaultChecked`).
+- **Disabled** (`disabled`).
+
+<Canvas of={ToggleStories.On} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="A label that says what it controls.">
+    <Toggle label="Email notifications" defaultChecked />
+  </Do>
+  <Dont lang="en" caption="A label that describes the state: its meaning flips when toggled.">
+    <Toggle label="Notifications are on" defaultChecked />
+  </Dont>
+</DoDont>
+
+## Content
+
+- The label names the setting, not the state: **Dark mode**, not **Turn on dark mode** or **Dark mode on**.
+- Short, no final punctuation.
+
+## Accessibility
+
+- It is an `<input type="checkbox" role="switch">`: screen readers announce it as a switch, on or off.
+- Space toggles it; so does clicking the label.
+- Without a visible `label`, pass `aria-label` or `aria-labelledby`.
+- If the change takes time or can fail, confirm the result in text (an `Alert`, for example).

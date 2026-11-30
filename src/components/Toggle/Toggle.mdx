@@ -1,0 +1,59 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ToggleStories from './Toggle.stories'
+import { Toggle } from './Toggle'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en Toggle.en.mdx: mantén las dos iguales. */}
+
+<Meta of={ToggleStories} />
+
+<Title />
+
+<Subtitle>Un interruptor que activa o desactiva un ajuste, con efecto inmediato.</Subtitle>
+
+<Canvas of={ToggleStories.Off} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para ajustes que se aplican en el momento, sin botón de guardar: notificaciones, modo oscuro, visibilidad.
+
+### Cuándo no usarlo
+
+- **En un formulario que se envía después**: usa `Checkbox`.
+- **Para elegir entre más de dos opciones**: usa `Radio`.
+
+## Anatomía
+
+1. **Interruptor**: con un área táctil de 44px; el círculo se desplaza al activarlo.
+2. **Etiqueta** (`label`): un `<label>` real; pulsarla también cambia el estado.
+
+## Estados
+
+- **Activado / desactivado** (`checked` o `defaultChecked`).
+- **Deshabilitado** (`disabled`).
+
+<Canvas of={ToggleStories.On} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una etiqueta que dice qué controla.">
+    <Toggle label="Notificaciones por correo" defaultChecked />
+  </Do>
+  <Dont caption="Una etiqueta que describe el estado: cambia de sentido al pulsarlo.">
+    <Toggle label="Notificaciones activadas" defaultChecked />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- La etiqueta nombra el ajuste, no el estado: **Modo oscuro**, no **Activar modo oscuro** ni **Modo oscuro activado**.
+- Corta, sin punto final.
+
+## Accesibilidad
+
+- Es un `<input type="checkbox" role="switch">`: los lectores de pantalla lo anuncian como interruptor activado o desactivado.
+- Espacio lo cambia; el clic en la etiqueta también.
+- Sin `label` visible, pasa `aria-label` o `aria-labelledby`.
+- Si el cambio tarda o puede fallar, confirma el resultado con texto (por ejemplo, un `Alert`).

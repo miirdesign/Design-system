@@ -1,0 +1,73 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as CheckboxStories from './Checkbox.stories'
+import { Checkbox } from './Checkbox'
+import { Toggle } from '../Toggle'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en Checkbox.en.mdx: mantén las dos iguales. */}
+
+<Meta of={CheckboxStories} />
+
+<Title />
+
+<Subtitle>Permite marcar o desmarcar una opción, sola o dentro de una lista en la que se pueden elegir varias.</Subtitle>
+
+<Canvas of={CheckboxStories.Unchecked} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para elegir varias opciones de una lista (ninguna, una o todas).
+- Para una sola opción que se confirma al enviar un formulario: aceptar condiciones, recordar sesión.
+
+### Cuándo no usarlo
+
+- **Para elegir una sola opción entre varias**: usa `Radio` dentro de `RadioGroup`.
+- **Para un ajuste que se aplica al momento**: usa `Toggle`.
+
+## Anatomía
+
+1. **Casilla**: el control, con un área táctil de 44px.
+2. **Etiqueta** (`label`): un `<label>` real; pulsarla también marca la casilla.
+
+## Estados
+
+- **Marcada / desmarcada** (`checked` o `defaultChecked`).
+- **Indeterminada** (`indeterminate`): en una casilla «Seleccionar todo» cuando solo hay algunas opciones hijas marcadas.
+- **Error** (`error`): la casilla es obligatoria y no se ha marcado.
+- **Deshabilitada** (`disabled`).
+
+<Canvas of={CheckboxStories.Indeterminate} />
+<Canvas of={CheckboxStories.Error} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Etiquetas en positivo que dicen qué pasa al marcarla.">
+    <Checkbox label="Recibir el boletín semanal" />
+  </Do>
+  <Dont caption="Etiquetas en negativo que obligan a pensar dos veces.">
+    <Checkbox label="No quiero no recibir el boletín" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Toggle para un ajuste que se aplica en el momento.">
+    <Toggle label="Modo oscuro" />
+  </Do>
+  <Dont caption="Checkbox para un ajuste inmediato: parece que falta un botón de guardar.">
+    <Checkbox label="Modo oscuro" />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Etiqueta corta y en positivo, sin punto final si es una sola frase.
+- En una lista, ordena las opciones de forma lógica (alfabética, por frecuencia…).
+
+## Accesibilidad
+
+- Es un `<input type="checkbox">` nativo dentro de un `<label>`: Espacio lo marca y el clic en la etiqueta también.
+- Sin `label` visible, pasa `aria-label` o `aria-labelledby`.
+- `error` pone `aria-invalid`; explica el error con texto cerca de la casilla.
+- `indeterminate` se aplica con la propiedad del DOM, así que los lectores de pantalla lo anuncian como «mixto».

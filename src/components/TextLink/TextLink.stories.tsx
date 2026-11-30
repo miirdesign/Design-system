@@ -19,8 +19,8 @@ const withRoom: Decorator = (Story) => (
 const meta = {
   title: 'Components/TextLink',
   component: TextLink,
-  tags: ['autodocs'],
-  args: { children: 'Text link', href: '#' },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { children: 'Enlace de texto', href: '#' },
   argTypes: {
     size: { description: 'Size of text and icons.', control: 'inline-radio', options: ['S', 'M', 'L'] },
     disabled: { description: 'Disabled link: no href, not focusable, aria-disabled.', control: 'boolean' },
@@ -57,14 +57,14 @@ export const VisitedWithIcon: Story = { args: { visited: true, rightIcon: <Chevr
 export const DisabledWithIcon: Story = { args: { disabled: true, rightIcon: <Chevron /> } }
 export const External: Story = { args: { href: 'https://example.com', target: '_blank', rightIcon: <Chevron /> } }
 export const LongText: Story = {
-  args: { children: 'A considerably longer link text that remains understandable out of context' },
+  args: { children: 'Un texto de enlace bastante más largo que se entiende fuera de contexto' },
 }
 
 export const Inline: Story = {
-  args: { inline: true, children: 'read the guidelines' },
+  args: { inline: true, children: 'lee las pautas' },
   render: (args) => (
     <p style={{ maxWidth: '30rem', fontFamily: 'var(--font-family-body)', color: 'var(--color-text-primary)' }}>
-      Before you start, <TextLink {...args} /> carefully and then continue with the setup.
+      Antes de empezar, <TextLink {...args} /> con atención y después continúa con la configuración.
     </p>
   ),
 }

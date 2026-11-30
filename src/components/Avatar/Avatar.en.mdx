@@ -1,0 +1,76 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as AvatarStories from './Avatar.stories'
+import { Avatar, AvatarGroup } from './Avatar'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is Avatar.mdx: keep both in sync. */}
+
+<Meta of={AvatarStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Represents a person with their photo or initials, and optionally their presence status.</Subtitle>
+
+<Canvas of={AvatarStories.Default} />
+<Controls />
+
+## When to use
+
+- To identify a person in comments, member lists, profile headers or assignments.
+- `AvatarGroup` to show several people in little space (project members).
+
+### When not to use
+
+- **For company or product logos**: use a plain image.
+- **As the only information in a list of people**: show the name next to it.
+
+## Anatomy
+
+1. **Content**: the photo (`src`) or, with no photo or when it fails to load, the initials derived from `name`. With neither it shows a generic icon.
+2. **Status dot** (optional, `status`): `online`, `away`, `busy` or `offline`.
+
+<Canvas of={AvatarStories.StatusOnImage} />
+
+## Sizes
+
+`sm` (28px), `md` (40px, default) and `lg` (56px). Use `sm` in dense lists and comments, `md` in most cases and `lg` in profile headers.
+
+## States
+
+- **Image fails to load**: falls back to initials automatically.
+- **Group**: `AvatarGroup` shows up to `max` avatars (3 by default) and collapses the rest into "+N".
+
+<Canvas of={AvatarStories.Group} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="The person's name in name, so the initials and accessible name are right.">
+    <Avatar name="Carlos Díaz" />
+  </Do>
+  <Dont lang="en" caption="Bare initials without name: screen readers can't tell who it is.">
+    <Avatar initials="CD" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="statusLabel when the status matters, so it is announced too.">
+    <Avatar name="Ana Belén" status="online" statusLabel="Online" />
+  </Do>
+  <Dont lang="en" caption="Relying on the dot's colour alone to convey the status.">
+    <Avatar name="Ana Belén" status="busy" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- `name` with the full name; initials come from the first and last words.
+- `alt=""` only when the name is written right next to the avatar, so it isn't read twice.
+- Localise `statusLabel` ("Online", "Away", "Busy"…).
+
+## Accessibility
+
+- With a photo, the `<img>` uses `alt` (or `name`) as alternative text.
+- With initials, the avatar has `role="img"` and an `aria-label` with the name (plus the status when `statusLabel` is set). Without a name it is hidden from screen readers.
+- The status dot is decorative unless you pass `statusLabel`.
+- `AvatarGroup` is a `role="group"`: give it an `aria-label` ("Project members").

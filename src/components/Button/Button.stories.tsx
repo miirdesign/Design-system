@@ -25,8 +25,8 @@ const withRoom: Decorator = (Story) => (
 const meta = {
   title: 'Components/Button',
   component: Button,
-  tags: ['autodocs'],
-  args: { children: 'Button', onClick: fn() },
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
+  args: { children: 'Botón', onClick: fn() },
   argTypes: {
     variant: {
       control: 'select',
@@ -58,7 +58,7 @@ export const Default: Story = {}
 export const Primary: Story = { args: { variant: 'primary' } }
 export const Secondary: Story = { args: { variant: 'secondary' } }
 export const Ghost: Story = { args: { variant: 'ghost' } }
-export const Danger: Story = { args: { variant: 'danger', children: 'Delete' } }
+export const Danger: Story = { args: { variant: 'danger', children: 'Eliminar' } }
 
 export const Small: Story = {
   decorators: [withRoom],
@@ -107,13 +107,13 @@ export const Loading: Story = {
 }
 export const LoadingSecondary: Story = { args: { variant: 'secondary', loading: true } }
 
-export const WithLeftIcon: Story = { args: { leftIcon: PlusIcon, children: 'Add item' } }
-export const WithRightIcon: Story = { args: { rightIcon: ArrowIcon, children: 'Continue' } }
+export const WithLeftIcon: Story = { args: { leftIcon: PlusIcon, children: 'Añadir elemento' } }
+export const WithRightIcon: Story = { args: { rightIcon: ArrowIcon, children: 'Continuar' } }
 export const WithBothIcons: Story = {
-  args: { leftIcon: PlusIcon, rightIcon: ArrowIcon, size: 'lg', children: 'Add and continue' },
+  args: { leftIcon: PlusIcon, rightIcon: ArrowIcon, size: 'lg', children: 'Añadir y continuar' },
 }
 export const IconOnly: Story = {
-  args: { leftIcon: PlusIcon, children: undefined, 'aria-label': 'Add item' },
+  args: { leftIcon: PlusIcon, children: undefined, 'aria-label': 'Añadir elemento' },
 }
 
 export const FullWidth: Story = {
@@ -128,7 +128,7 @@ export const FullWidth: Story = {
 }
 
 export const LongText: Story = {
-  args: { children: 'A considerably longer button label' },
+  args: { children: 'Una etiqueta de botón bastante más larga' },
 }
 
 export const Focus: Story = {

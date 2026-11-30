@@ -1,0 +1,87 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as InputStories from './Input.stories'
+import { Input } from './Input'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Input.en.mdx: mantén las dos iguales. */}
+
+<Meta of={InputStories} />
+
+<Title />
+
+<Subtitle>Un campo de texto de una línea, con etiqueta y texto de ayuda o error.</Subtitle>
+
+<Canvas of={InputStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para datos cortos de una línea: nombre, email, teléfono, contraseña, cantidad, fecha.
+
+### Cuándo no usarlo
+
+- **Para textos largos o de varias líneas**: usa `Textarea`.
+- **Para elegir entre opciones conocidas**: usa `Select`, o `Radio` si son pocas.
+
+## Anatomía
+
+1. **Etiqueta** (`label`): siempre visible, encima del campo.
+2. **Campo**: con `prefix` (antes del texto, seguido de un divisor) y `suffix` (después) opcionales.
+3. **Texto de ayuda** (`helper`): pista sobre el formato; con `invalid` se convierte en el mensaje de error, con icono.
+
+## Variantes
+
+Las variantes salen de `type`, que también decide el teclado en móvil.
+
+<VariantTable
+  rows={[
+    { name: 'text', example: <Input aria-label="Nombre" placeholder="Nombre" />, use: 'Texto libre de una línea.' },
+    { name: 'email', example: <Input type="email" aria-label="Email" placeholder="nombre@ejemplo.com" />, use: 'Direcciones de correo.' },
+    { name: 'password', example: <Input type="password" aria-label="Contraseña" showPasswordLabel="Mostrar contraseña" hidePasswordLabel="Ocultar contraseña" />, use: 'Contraseñas; añade un botón para mostrarla u ocultarla.' },
+    { name: 'number', example: <Input type="number" aria-label="Cantidad" defaultValue={1} decrementLabel="Restar" incrementLabel="Sumar" />, use: 'Cantidades pequeñas; añade botones de restar y sumar.' },
+    { name: 'tel', example: <Input type="tel" aria-label="Teléfono" prefix="+34" />, use: 'Teléfonos; el prefijo del país va en prefix.' },
+    { name: 'date', example: <Input type="date" aria-label="Fecha" />, use: 'Fechas, con el selector nativo del navegador.' },
+  ]}
+/>
+
+## Estados
+
+- **Error** (`invalid`): borde de peligro y el `helper` pasa a ser el mensaje de error, con icono.
+- **Deshabilitado** (`disabled`) y **solo lectura** (`readOnly`).
+
+<Canvas of={InputStories.Error} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una etiqueta visible y el formato en el texto de ayuda.">
+    <Input label="Teléfono" type="tel" helper="9 dígitos, sin espacios." />
+  </Do>
+  <Dont caption="Usar el placeholder como etiqueta: desaparece al escribir.">
+    <Input aria-label="Teléfono" type="tel" placeholder="Teléfono" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Un mensaje de error que dice cómo arreglarlo.">
+    <Input label="Email" type="email" invalid defaultValue="ana@" helper="Escribe un email completo, como ana@ejemplo.com." />
+  </Do>
+  <Dont caption="Un error que solo dice que algo está mal.">
+    <Input label="Email" type="email" invalid defaultValue="ana@" helper="Error." />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Etiqueta corta, en forma de sustantivo: **Nombre**, **Correo electrónico**.
+- El `helper` explica el formato o para qué se usa el dato.
+- Los mensajes de error dicen qué hacer, sin culpar.
+- Traduce las etiquetas internas: `decrementLabel`, `incrementLabel`, `showPasswordLabel` y `hidePasswordLabel` vienen en inglés por defecto.
+
+## Accesibilidad
+
+- La etiqueta está asociada al campo (`htmlFor`); sin `label` visible, pasa `aria-label`.
+- El `helper` está enlazado con `aria-describedby`, así que el lector de pantalla lo lee con el campo, también el error.
+- `invalid` pone `aria-invalid`.
+- El campo y sus botones (sumar, restar, mostrar contraseña) tienen un área táctil de 44px como mínimo.

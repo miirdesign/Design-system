@@ -1,0 +1,73 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as CheckboxStories from './Checkbox.stories'
+import { Checkbox } from './Checkbox'
+import { Toggle } from '../Toggle'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is Checkbox.mdx: keep both in sync. */}
+
+<Meta of={CheckboxStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Lets people check or uncheck an option, on its own or in a list where several can be chosen.</Subtitle>
+
+<Canvas of={CheckboxStories.Unchecked} />
+<Controls />
+
+## When to use
+
+- To choose several options from a list (none, one or all).
+- For a single option confirmed when a form is submitted: accept terms, remember me.
+
+### When not to use
+
+- **To choose one option out of several**: use `Radio` inside `RadioGroup`.
+- **For a setting that applies at once**: use `Toggle`.
+
+## Anatomy
+
+1. **Box**: the control, with a 44px touch target.
+2. **Label** (`label`): a real `<label>`; clicking it also toggles the box.
+
+## States
+
+- **Checked / unchecked** (`checked` or `defaultChecked`).
+- **Indeterminate** (`indeterminate`): on a "Select all" box when only some child options are checked.
+- **Error** (`error`): the box is required and hasn't been checked.
+- **Disabled** (`disabled`).
+
+<Canvas of={CheckboxStories.Indeterminate} />
+<Canvas of={CheckboxStories.Error} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="Positive labels that say what checking it does.">
+    <Checkbox label="Get the weekly newsletter" />
+  </Do>
+  <Dont lang="en" caption="Negative labels that make people think twice.">
+    <Checkbox label="Don't stop sending me the newsletter" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do lang="en" caption="Toggle for a setting that applies at once.">
+    <Toggle label="Dark mode" />
+  </Do>
+  <Dont lang="en" caption="Checkbox for an instant setting: it looks like a save button is missing.">
+    <Checkbox label="Dark mode" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Short, positive label, no final punctuation for a single phrase.
+- In a list, order options logically (alphabetical, by frequency…).
+
+## Accessibility
+
+- It is a native `<input type="checkbox">` inside a `<label>`: Space toggles it and so does clicking the label.
+- Without a visible `label`, pass `aria-label` or `aria-labelledby`.
+- `error` sets `aria-invalid`; explain the error in text near the box.
+- `indeterminate` is set through the DOM property, so screen readers announce it as "mixed".

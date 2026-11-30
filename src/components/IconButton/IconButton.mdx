@@ -1,0 +1,82 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as IconButtonStories from './IconButton.stories'
+import { IconButton } from './IconButton'
+import { Tooltip } from '../Tooltip'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en IconButton.en.mdx: mantén las dos iguales. */}
+
+export const Plus = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+export const Dots = (
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
+  </svg>
+)
+
+<Meta of={IconButtonStories} />
+
+<Title />
+
+<Subtitle>Un botón que solo muestra un icono, para acciones conocidas en espacios reducidos.</Subtitle>
+
+<Canvas of={IconButtonStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para acciones universales que se reconocen por el icono: cerrar, añadir, más opciones, editar.
+- En barras de herramientas, cabeceras de tarjetas o filas de tabla donde no cabe texto.
+
+### Cuándo no usarlo
+
+- **Si el icono no es obvio**: usa `Button` con texto (y el icono en `leftIcon`).
+- **Para la acción principal de una vista**: usa `Button` `primary`; el texto la hace inequívoca.
+
+## Anatomía
+
+1. **Contenedor**: según la variante; el área táctil siempre es de 48px.
+2. **Icono** (`icon`): 24px en todos los tamaños; decorativo.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'primary', example: <IconButton variant="primary" icon={Plus} aria-label="Añadir" />, use: 'Una acción de icono importante, sin otra principal cerca.' },
+    { name: 'secondary', example: <IconButton variant="secondary" icon={Plus} aria-label="Añadir" />, use: 'Acciones de apoyo junto a otros controles.' },
+    { name: 'ghost', example: <IconButton variant="ghost" icon={Dots} aria-label="Más opciones" />, use: 'Acciones discretas en barras, tarjetas y tablas.' },
+  ]}
+/>
+
+## Tamaños
+
+`sm` (32px, por defecto) y `md` (40px). En los dos el icono mide 24px y el área táctil 48px.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un aria-label que dice la acción, y un Tooltip con el mismo texto.">
+    <Tooltip content="Más opciones">
+      <IconButton variant="ghost" icon={Dots} aria-label="Más opciones" />
+    </Tooltip>
+  </Do>
+  <Dont caption="Un aria-label que describe el dibujo en vez de la acción.">
+    <IconButton variant="ghost" icon={Dots} aria-label="Tres puntos" />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- `aria-label` con un verbo y el objeto si hace falta: «Cerrar», «Añadir elemento», «Más opciones».
+- Si el icono puede no entenderse, añade un `Tooltip` con el mismo texto.
+
+## Accesibilidad
+
+- `aria-label` es obligatorio: el botón no tiene texto visible.
+- El icono se oculta a los lectores de pantalla.
+- Es un `<button>` nativo con `type="button"` por defecto; Enter y Espacio lo activan.
+- El área táctil de 48px cumple el mínimo aunque el botón visible mida 32px.

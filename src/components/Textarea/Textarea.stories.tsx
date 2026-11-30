@@ -5,11 +5,11 @@ import { Textarea } from './Textarea'
 const meta = {
   title: 'Components/Textarea',
   component: Textarea,
-  tags: ['autodocs'],
+  // Docs: <Name>.mdx (español) y <Name>.en.mdx (inglés); autodocs duplicaría la página.
   args: {
-    label: 'Label',
-    placeholder: 'Write a comment',
-    helper: 'Drag the corner to resize the field.',
+    label: 'Etiqueta',
+    placeholder: 'Escribe un comentario',
+    helper: 'Arrastra la esquina para cambiar el tamaño del campo.',
     counter: true,
     maxLength: 200,
   },
@@ -37,53 +37,53 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   play: async ({ canvasElement }) => {
-    const field = within(canvasElement).getByLabelText('Label')
-    await userEvent.type(field, 'Great work')
-    await expect(field).toHaveValue('Great work')
-    await expect(within(canvasElement).getByText('10/200')).toBeInTheDocument()
+    const field = within(canvasElement).getByLabelText('Etiqueta')
+    await userEvent.type(field, 'Buen trabajo')
+    await expect(field).toHaveValue('Buen trabajo')
+    await expect(within(canvasElement).getByText('12/200')).toBeInTheDocument()
   },
 }
 
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
-    const field = within(canvasElement).getByLabelText('Label')
+    const field = within(canvasElement).getByLabelText('Etiqueta')
     await userEvent.click(field)
     await expect(field).toHaveFocus()
-    await userEvent.keyboard('Hello{Enter}World')
-    await expect(field).toHaveValue('Hello\nWorld')
+    await userEvent.keyboard('Hola{Enter}Mundo')
+    await expect(field).toHaveValue('Hola\nMundo')
   },
 }
 
 export const Error: Story = {
-  args: { invalid: true, helper: 'This field is required.', defaultValue: 'Too short' },
+  args: { invalid: true, helper: 'Este campo es obligatorio.', defaultValue: 'Muy corto' },
   play: async ({ canvasElement }) => {
-    const field = within(canvasElement).getByLabelText('Label')
+    const field = within(canvasElement).getByLabelText('Etiqueta')
     await expect(field).toHaveAttribute('aria-invalid', 'true')
-    await expect(field).toHaveAccessibleDescription('This field is required.')
+    await expect(field).toHaveAccessibleDescription('Este campo es obligatorio.')
     await userEvent.type(field, '!')
-    await expect(field).toHaveValue('Too short!')
+    await expect(field).toHaveValue('Muy corto!')
   },
 }
 
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByLabelText('Label')).toBeDisabled()
+    await expect(within(canvasElement).getByLabelText('Etiqueta')).toBeDisabled()
   },
 }
 
 export const WithoutCounter: Story = {
   args: { counter: false, maxLength: undefined },
   play: async ({ canvasElement }) => {
-    const field = within(canvasElement).getByLabelText('Label')
-    await userEvent.type(field, 'No limit here')
-    await expect(field).toHaveValue('No limit here')
+    const field = within(canvasElement).getByLabelText('Etiqueta')
+    await userEvent.type(field, 'Sin límite aquí')
+    await expect(field).toHaveValue('Sin límite aquí')
   },
 }
 
 export const LongText: Story = {
   args: {
     defaultValue:
-      'A long comment that wraps over several lines so the field shows how the text flows inside the box and keeps its padding.',
+      'Un comentario largo que ocupa varias líneas para ver cómo fluye el texto dentro del campo y mantiene su relleno.',
   },
 }

@@ -1,0 +1,69 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TextLinkStories from './TextLink.stories'
+import { TextLink } from './TextLink'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is TextLink.mdx: keep both in sync. */}
+
+<Meta of={TextLinkStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A text link that takes people to another page, section or site.</Subtitle>
+
+<Canvas of={TextLinkStories.Default} />
+<Controls />
+
+## When to use
+
+- To go to another page or URL, inside or outside the product.
+- Inside a paragraph (`inline`) to link to more information.
+
+### When not to use
+
+- **To run an action** (save, delete, open a dialog): use `Button`.
+
+## Anatomy
+
+1. **Text**: underlined; says where the link goes.
+2. **Icons** (optional): `leftIcon` and `rightIcon`, decorative.
+
+<Canvas of={TextLinkStories.WithRightIcon} />
+
+## Sizes
+
+`S` (14px), `M` (16px, default) and `L` (18px). Outside a paragraph the link has a 48px touch target; inside one (`inline`) it is turned off, as WCAG allows for links in running text.
+
+<Canvas of={TextLinkStories.Sizes} />
+
+## States
+
+- **Visited** (`visited` or the browser's `:visited`).
+- **External** (`target="_blank"`): adds `rel="noopener noreferrer"` and announces that it opens a new tab.
+- **Disabled** (`disabled`): no `href`, not focusable.
+
+<Canvas of={TextLinkStories.Inline} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="Text that says where it goes, even read out of context.">
+    <TextLink href="#">See the delivery terms</TextLink>
+  </Do>
+  <Dont lang="en" caption={'Text like "here" or "more": in a list of links it means nothing.'}>
+    <TextLink href="#">Click here</TextLink>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Describe the destination: **See the delivery terms**, not **Click here**.
+- Short: a few words.
+- If it opens a new tab, show an icon as well as the hidden text.
+
+## Accessibility
+
+- It is a native `<a>`: Enter activates it and the browser shows the URL.
+- With `target="_blank"`, it adds the hidden `externalLabel` text (default "(opens in a new tab)").
+- `disabled` removes the `href`, takes it out of the tab order and sets `aria-disabled`.
+- Icons are hidden from screen readers.

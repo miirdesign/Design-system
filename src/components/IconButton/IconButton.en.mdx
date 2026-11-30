@@ -1,0 +1,83 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as IconButtonStories from './IconButton.stories'
+import { IconButton } from './IconButton'
+import { Tooltip } from '../Tooltip'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is IconButton.mdx: keep both in sync. */}
+
+export const Plus = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+export const Dots = (
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
+  </svg>
+)
+
+<Meta of={IconButtonStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A button that only shows an icon, for well-known actions in tight spaces.</Subtitle>
+
+<Canvas of={IconButtonStories.Default} />
+<Controls />
+
+## When to use
+
+- For universal actions recognised by their icon: close, add, more options, edit.
+- In toolbars, card headers or table rows where text doesn't fit.
+
+### When not to use
+
+- **If the icon isn't obvious**: use `Button` with text (and the icon in `leftIcon`).
+- **For the main action of a view**: use a `primary` `Button`; the text makes it unambiguous.
+
+## Anatomy
+
+1. **Container**: set by the variant; the touch target is always 48px.
+2. **Icon** (`icon`): 24px in every size; decorative.
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'primary', example: <IconButton variant="primary" icon={Plus} aria-label="Add" />, use: 'An important icon action with no other primary nearby.' },
+    { name: 'secondary', example: <IconButton variant="secondary" icon={Plus} aria-label="Add" />, use: 'Supporting actions next to other controls.' },
+    { name: 'ghost', example: <IconButton variant="ghost" icon={Dots} aria-label="More options" />, use: 'Low-key actions in toolbars, cards and tables.' },
+  ]}
+/>
+
+## Sizes
+
+`sm` (32px, default) and `md` (40px). In both the icon is 24px and the touch target 48px.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="An aria-label that names the action, and a Tooltip with the same text.">
+    <Tooltip content="More options">
+      <IconButton variant="ghost" icon={Dots} aria-label="More options" />
+    </Tooltip>
+  </Do>
+  <Dont lang="en" caption="An aria-label that describes the drawing instead of the action.">
+    <IconButton variant="ghost" icon={Dots} aria-label="Three dots" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- `aria-label` with a verb, plus the object when needed: "Close", "Add item", "More options".
+- If the icon might not be understood, add a `Tooltip` with the same text.
+
+## Accessibility
+
+- `aria-label` is required: the button has no visible text.
+- The icon is hidden from screen readers.
+- It is a native `<button>` with `type="button"` by default; Enter and Space activate it.
+- The 48px touch target meets the minimum even when the visible button is 32px.
