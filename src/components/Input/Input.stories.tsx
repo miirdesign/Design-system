@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { Input } from './Input'
 
 const meta = {
@@ -13,7 +14,6 @@ const meta = {
       options: ['text', 'number', 'password', 'tel', 'date', 'email', 'search', 'url'],
       description: 'Native input type. Number adds a stepper, password a show/hide toggle.',
     },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Control height.' },
     invalid: { control: 'boolean', description: 'Sets aria-invalid and the danger border.' },
     disabled: { control: 'boolean', description: 'Disables the field.' },
     prefix: { control: false, description: 'Content before the text, followed by a divider.' },
@@ -61,6 +61,7 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText('Name')
+    expectTouchTarget(input)
     await userEvent.type(input, 'Ada Lovelace')
     await expect(input).toHaveValue('Ada Lovelace')
   },
@@ -99,6 +100,9 @@ export const Number: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
     const input = c.getByLabelText('Label')
+    expectTouchTarget(input)
+    expectTouchTarget(c.getByRole('button', { name: 'Decrease' }))
+    expectTouchTarget(c.getByRole('button', { name: 'Increase' }))
     await userEvent.click(c.getByRole('button', { name: 'Increase' }))
     await expect(input).toHaveValue(2)
     await userEvent.click(c.getByRole('button', { name: 'Decrease' }))
@@ -118,6 +122,8 @@ export const Password: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
     const input = c.getByLabelText('Label')
+    expectTouchTarget(input)
+    expectTouchTarget(c.getByRole('button', { name: 'Show password' }))
     await userEvent.type(input, 'secret')
     await expect(input).toHaveAttribute('type', 'password')
     const toggle = c.getByRole('button', { name: 'Show password' })
@@ -172,9 +178,6 @@ export const DateField: Story = {
 
 export const DateError: Story = { args: { type: 'date', suffix: <Calendar />, invalid: true } }
 export const DateDisabled: Story = { args: { type: 'date', suffix: <Calendar />, disabled: true } }
-
-export const Small: Story = { args: { size: 'sm' } }
-export const Large: Story = { args: { size: 'lg' } }
 
 export const LongValue: Story = {
   args: {

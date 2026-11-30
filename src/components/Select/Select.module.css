@@ -22,17 +22,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: var(--size-control-md);
-}
-
-.sm {
-  height: var(--size-control-sm);
-}
-.md {
-  height: var(--size-control-md);
-}
-.lg {
-  height: var(--size-control-lg);
+  height: var(--size-touch-target);
 }
 
 .select {

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { Select } from './Select'
 
 const options = (
@@ -21,7 +22,6 @@ const meta = {
   argTypes: {
     label: { control: 'text', description: 'Visible label, associated with the native select.' },
     helper: { control: 'text', description: 'Helper text. With `invalid` it is the error message, shown with an icon.' },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Control height.' },
     invalid: { control: 'boolean', description: 'Sets aria-invalid and the danger border.' },
     disabled: { control: 'boolean', description: 'Disables the field.' },
     children: { control: false, description: 'option and optgroup elements.' },
@@ -42,6 +42,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const select = within(canvasElement).getByLabelText('Label')
+    expectTouchTarget(select)
     await userEvent.selectOptions(select, 'three')
     await expect(select).toHaveValue('three')
     await expect(select).toHaveAccessibleDescription('Choose an option.')
@@ -74,9 +75,6 @@ export const Disabled: Story = {
     await expect(within(canvasElement).getByLabelText('Label')).toBeDisabled()
   },
 }
-
-export const Small: Story = { args: { size: 'sm' } }
-export const Large: Story = { args: { size: 'lg' } }
 
 export const WithoutHelper: Story = { args: { helper: undefined } }
 

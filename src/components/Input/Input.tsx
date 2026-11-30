@@ -8,14 +8,11 @@ import {
 } from 'react'
 import styles from './Input.module.css'
 
-export type InputSize = 'sm' | 'md' | 'lg'
 export type InputType = 'text' | 'number' | 'password' | 'tel' | 'date' | 'email' | 'search' | 'url'
 
 export interface InputProps extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'type' | 'prefix'> {
   /** Native input type. `number` adds stepper buttons, `password` adds a show/hide toggle. */
   type?: InputType
-  /** Control height: sm 32px, md 40px, lg 48px. */
-  size?: InputSize
   /** Marks the field as invalid (`aria-invalid`) and shows the danger border. */
   invalid?: boolean
   /** Content before the text, e.g. a country code selector for phone numbers. Followed by a divider. */
@@ -46,7 +43,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
       type = 'text',
-      size = 'md',
       invalid = false,
       prefix,
       suffix,
@@ -90,7 +86,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       el.focus()
     }
 
-    const rootClass = [styles.root, styles[size], className].filter(Boolean).join(' ')
+    const rootClass = [styles.root, className].filter(Boolean).join(' ')
     const inputClass = [styles.input, hasStepper ? styles.centered : ''].filter(Boolean).join(' ')
     const blocked = disabled || readOnly
 

@@ -5,7 +5,7 @@
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  height: var(--size-control-md);
+  height: var(--size-touch-target);
   padding: 0 var(--_pad);
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-input);
@@ -18,16 +18,6 @@
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
     box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-.sm {
-  height: var(--size-control-sm);
-}
-.md {
-  height: var(--size-control-md);
-}
-.lg {
-  height: var(--size-control-lg);
 }
 
 .root:focus-within {
@@ -54,7 +44,7 @@
 .input {
   flex: 1 1 0;
   min-width: 0;
-  height: 100%;
+  height: var(--size-touch-target);
   padding: 0;
   margin: 0;
   border: 0;
@@ -116,9 +106,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--size-icon-lg);
-  min-height: var(--size-icon-lg);
-  padding: 0 var(--space-1);
+  position: relative;
+  min-width: var(--size-touch-target);
+  height: 100%;
+  padding: 0;
   margin: 0;
   border: 0;
   border-radius: var(--radius-sm);
@@ -126,6 +117,22 @@
   color: var(--color-icon-primary);
   font: inherit;
   cursor: pointer;
+}
+
+/* Hit area: the button fills the field's content box; the pseudo-element covers the 1px borders
+   so the full 48px height is clickable. The outer buttons sit flush with the field edge. */
+.action::after {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+}
+
+.action:first-child {
+  margin-inline-start: calc(-1 * var(--_pad));
+}
+
+.action:last-child {
+  margin-inline-end: calc(-1 * var(--_pad));
 }
 
 .action:hover:not(:disabled) {

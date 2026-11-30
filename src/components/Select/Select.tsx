@@ -1,15 +1,11 @@
 import { forwardRef, useId, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import styles from './Select.module.css'
 
-export type SelectSize = 'sm' | 'md' | 'lg'
-
 export interface SelectProps extends Omit<ComponentPropsWithoutRef<'select'>, 'size'> {
   /** Visible label. Without it, pass `aria-label` or `aria-labelledby`. */
   label?: ReactNode
   /** Helper text below the field. In the invalid state it carries the error message and an icon. */
   helper?: ReactNode
-  /** Control height: sm 32px, md 40px, lg 48px. */
-  size?: SelectSize
   /** Marks the field as invalid (`aria-invalid`) and shows the danger border and helper. */
   invalid?: boolean
   /** `<option>` and `<optgroup>` elements. */
@@ -32,7 +28,7 @@ const ErrorIcon = () => (
 )
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, helper, size = 'md', invalid = false, disabled, id, className, children, ...rest }, ref) => {
+  ({ label, helper, invalid = false, disabled, id, className, children, ...rest }, ref) => {
     const autoId = useId()
     const selectId = id ?? autoId
     const helperId = `${selectId}-helper`
@@ -50,7 +46,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             {label}
           </label>
         )}
-        <div className={[styles.field, styles[size]].join(' ')}>
+        <div className={styles.field}>
           <select
             {...rest}
             ref={ref}
