@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { Button } from './Button'
 
 const PlusIcon = (
@@ -12,6 +13,13 @@ const ArrowIcon = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M3 8h10M9 4l4 4-4 4" />
   </svg>
+)
+
+// The expanded hit area extends past the control, so give it room inside the viewport.
+const withRoom: Decorator = (Story) => (
+  <div style={{ padding: 'var(--space-4)' }}>
+    <Story />
+  </div>
 )
 
 const meta = {
@@ -52,16 +60,32 @@ export const Secondary: Story = { args: { variant: 'secondary' } }
 export const Ghost: Story = { args: { variant: 'ghost' } }
 export const Danger: Story = { args: { variant: 'danger', children: 'Delete' } }
 
-export const Small: Story = { args: { size: 'sm' } }
-export const Medium: Story = { args: { size: 'md' } }
-export const Large: Story = { args: { size: 'lg' } }
+export const Small: Story = {
+  decorators: [withRoom],
+  args: { size: 'sm' },
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+}
+export const Medium: Story = {
+  decorators: [withRoom],
+  args: { size: 'md' },
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+}
+export const Large: Story = {
+  decorators: [withRoom],
+  args: { size: 'lg' },
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+}
 
 export const Disabled: Story = { args: { disabled: true } }
 export const DisabledSecondary: Story = { args: { variant: 'secondary', disabled: true } }
 export const DisabledGhost: Story = { args: { variant: 'ghost', disabled: true } }
 export const DisabledDanger: Story = { args: { variant: 'danger', disabled: true } }
 
-export const Loading: Story = { args: { loading: true } }
+export const Loading: Story = {
+  decorators: [withRoom],
+  args: { loading: true },
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button')),
+}
 export const LoadingSecondary: Story = { args: { variant: 'secondary', loading: true } }
 
 export const WithLeftIcon: Story = { args: { leftIcon: PlusIcon, children: 'Add item' } }

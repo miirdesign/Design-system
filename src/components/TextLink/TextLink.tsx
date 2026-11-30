@@ -14,6 +14,8 @@ export interface TextLinkProps extends ComponentPropsWithoutRef<'a'> {
   leftIcon?: ReactNode
   /** Decorative icon shown after the label. */
   rightIcon?: ReactNode
+  /** Link inside running text: turns off the 48px touch target (WCAG exempts inline links). */
+  inline?: boolean
   /** Text announced to screen readers when the link opens a new tab. */
   externalLabel?: string
 }
@@ -24,6 +26,7 @@ export const TextLink = forwardRef<HTMLAnchorElement, TextLinkProps>(
       size = 'M',
       disabled = false,
       visited = false,
+      inline = false,
       leftIcon,
       rightIcon,
       externalLabel = '(opens in a new tab)',
@@ -48,6 +51,7 @@ export const TextLink = forwardRef<HTMLAnchorElement, TextLinkProps>(
       styles[`size${size}`],
       visited && styles.visited,
       disabled && styles.disabled,
+      !inline && !disabled && styles.target,
       className,
     ]
       .filter(Boolean)

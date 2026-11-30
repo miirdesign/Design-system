@@ -1,11 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { IconButton } from './IconButton'
 
 const PlusIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
     <path d="M12 5v14M5 12h14" />
   </svg>
+)
+
+// The expanded hit area extends past the control, so give it room inside the viewport.
+const withRoom: Decorator = (Story) => (
+  <div style={{ padding: 'var(--space-4)' }}>
+    <Story />
+  </div>
 )
 
 const meta = {
@@ -35,8 +43,16 @@ export const Default: Story = {}
 export const Primary: Story = { args: { variant: 'primary' } }
 export const Secondary: Story = { args: { variant: 'secondary' } }
 export const Ghost: Story = { args: { variant: 'ghost' } }
-export const SizeSmall: Story = { args: { size: 'sm' } }
-export const SizeMedium: Story = { args: { size: 'md' } }
+export const SizeSmall: Story = {
+  decorators: [withRoom],
+  args: { size: 'sm' },
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Add item' })),
+}
+export const SizeMedium: Story = {
+  decorators: [withRoom],
+  args: { size: 'md' },
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('button', { name: 'Add item' })),
+}
 export const Disabled: Story = { args: { disabled: true } }
 export const SecondaryDisabled: Story = { args: { variant: 'secondary', disabled: true } }
 export const GhostDisabled: Story = { args: { variant: 'ghost', disabled: true } }

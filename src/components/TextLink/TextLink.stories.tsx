@@ -1,11 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
+import { expectTouchTarget } from '../../test-utils/hit-area'
 import { TextLink } from './TextLink'
 
 const Chevron = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path d="M6 3l5 5-5 5" />
   </svg>
+)
+
+// The expanded hit area extends past the control, so give it room inside the viewport.
+const withRoom: Decorator = (Story) => (
+  <div style={{ padding: 'var(--space-4)' }}>
+    <Story />
+  </div>
 )
 
 const meta = {
@@ -16,6 +24,10 @@ const meta = {
   argTypes: {
     size: { description: 'Size of text and icons.', control: 'inline-radio', options: ['S', 'M', 'L'] },
     disabled: { description: 'Disabled link: no href, not focusable, aria-disabled.', control: 'boolean' },
+    inline: {
+      description: 'Link inside running text: disables the 48px touch target (WCAG exempts inline links). Default false.',
+      control: 'boolean',
+    },
     visited: { description: 'Forces the visited appearance.', control: 'boolean' },
     leftIcon: { description: 'Decorative icon before the label.', control: false },
     rightIcon: { description: 'Decorative icon after the label.', control: false },
@@ -29,7 +41,10 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  decorators: [withRoom],
+  play: async ({ canvasElement }) => expectTouchTarget(within(canvasElement).getByRole('link')),
+}
 export const SizeS: Story = { args: { size: 'S' } }
 export const SizeM: Story = { args: { size: 'M' } }
 export const SizeL: Story = { args: { size: 'L' } }
@@ -43,6 +58,15 @@ export const DisabledWithIcon: Story = { args: { disabled: true, rightIcon: <Che
 export const External: Story = { args: { href: 'https://example.com', target: '_blank', rightIcon: <Chevron /> } }
 export const LongText: Story = {
   args: { children: 'A considerably longer link text that remains understandable out of context' },
+}
+
+export const Inline: Story = {
+  args: { inline: true, children: 'read the guidelines' },
+  render: (args) => (
+    <p style={{ maxWidth: '30rem', fontFamily: 'var(--font-family-body)', color: 'var(--color-text-primary)' }}>
+      Before you start, <TextLink {...args} /> carefully and then continue with the setup.
+    </p>
+  ),
 }
 
 export const Sizes: Story = {

@@ -12,6 +12,22 @@
   transition: color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
+/* Touch target for standalone links. Not applied to inline links (WCAG exempts links in
+   running text) nor to disabled links (not interactive). */
+.target {
+  position: relative;
+}
+
+.target::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--size-touch-target));
+  height: max(100%, var(--size-touch-target));
+  transform: translate(-50%, -50%);
+}
+
 .label {
   text-decoration: underline;
   text-decoration-thickness: from-font;
