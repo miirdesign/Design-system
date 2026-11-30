@@ -1,0 +1,134 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-icon-lg);
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.disabled {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+.input {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+  background: var(--color-bg-surface);
+  border: 2px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--color-text-primary);
+}
+
+.input:checked {
+  border-color: var(--color-primary-default);
+}
+
+.input:checked:hover:not(:disabled) {
+  border-color: var(--color-primary-hover);
+}
+
+.input:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.input:disabled {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border-default);
+}
+
+.dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-default);
+  pointer-events: none;
+}
+
+.input:checked ~ .dot {
+  display: block;
+}
+
+.input:checked:hover:not(:disabled) ~ .dot {
+  background: var(--color-primary-hover);
+}
+
+.input:disabled ~ .dot {
+  background: var(--color-icon-disabled);
+}
+
+.label {
+  user-select: none;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.group:disabled .legend {
+  color: var(--color-text-disabled);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.errorText {
+  margin: 0;
+  color: var(--color-danger-text);
+}
+
+.group[aria-invalid='true'] .input:not(:checked):not(:disabled) {
+  border-color: var(--color-danger-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}
