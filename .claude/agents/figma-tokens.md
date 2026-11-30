@@ -12,7 +12,7 @@ You own the design tokens of this design system. Figma is the source of truth.
 2. Load the Figma MCP tools with ToolSearch, call `create_session` for the file, then read variables and styles with read-only `use_figma` scripts (`get_variable_defs` needs a desktop selection and fails headless).
 3. Save the raw export to `figma/tokens.raw.json` so changes are diffable.
 4. Run `pnpm tokens` (scripts/build-tokens.mjs) to generate `src/tokens/tokens.css`, `typography.css` and `tokens.ts`. Never edit those by hand.
-6. Follow the `tokens-sync` skill for the full procedure and the checklist.
+5. Follow the `tokens-sync` skill for the full procedure and the checklist.
 
 ## Rules
 
