@@ -1,0 +1,22 @@
+/*
+ * Design tokens. Generated from Figma variables by the figma-tokens agent
+ * (skill: tokens-sync). Do not edit by hand once synced.
+ * Placeholder values until the first sync.
+ */
+:root {
+  --color-primary: #3b5bdb;
+  --color-on-primary: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #1b1f24;
+  --color-border: #d0d7de;
+
+  --font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-md: 1rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+
+  --radius-md: 0.5rem;
+}
