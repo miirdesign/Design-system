@@ -103,10 +103,10 @@
 
 .primary:disabled,
 .danger:disabled {
-  --button-bg: var(--color-bg-subtle);
-  --button-bg-hover: var(--color-bg-subtle);
-  --button-bg-active: var(--color-bg-subtle);
-  --button-border: var(--color-border-default);
+  --button-bg: var(--color-bg-disabled);
+  --button-bg-hover: var(--color-bg-disabled);
+  --button-bg-active: var(--color-bg-disabled);
+  --button-border: var(--color-border-disabled);
 }
 
 /* Loading: keeps its colors, ignores interaction */

@@ -22,8 +22,8 @@
 
 .root:disabled {
   cursor: not-allowed;
-  background: var(--color-bg-subtle);
-  border-color: var(--color-border-default);
+  background: var(--color-bg-disabled);
+  border-color: var(--color-border-disabled);
   color: var(--color-icon-disabled);
 }
 
