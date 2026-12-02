@@ -8,7 +8,7 @@ const meta = {
   title: 'Components/Search',
   component: Search,
   // Docs: Search.mdx (español) y Search.en.mdx (inglés); autodocs duplicaría la página.
-  args: { 'aria-label': 'Buscar productos', placeholder: 'Buscar', clearLabel: 'Borrar búsqueda', onClear: fn(), onChange: fn() },
+  args: { 'aria-label': 'Buscar', placeholder: 'Buscar', clearLabel: 'Borrar búsqueda', onClear: fn(), onChange: fn() },
   argTypes: {
     label: { control: 'text', description: 'Visible label. Without it, pass aria-label.' },
     placeholder: { control: 'text', description: 'Placeholder text.' },
@@ -31,19 +31,19 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
-export const Filled: Story = { args: { defaultValue: 'Sérum hidratante' } }
+export const Filled: Story = { args: { defaultValue: 'Término de búsqueda' } }
 
-export const WithLabel: Story = { args: { label: 'Buscar productos', 'aria-label': undefined } }
+export const WithLabel: Story = { args: { label: 'Buscar', 'aria-label': undefined } }
 
-export const Disabled: Story = { args: { disabled: true, defaultValue: 'Sérum hidratante' } }
+export const Disabled: Story = { args: { disabled: true, defaultValue: 'Término de búsqueda' } }
 
 export const ClearButton: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('search')).toBeInTheDocument()
-    const input = canvas.getByRole('searchbox', { name: 'Buscar productos' })
+    const input = canvas.getByRole('searchbox', { name: 'Buscar' })
     await expect(canvas.queryByRole('button', { name: 'Borrar búsqueda' })).not.toBeInTheDocument()
-    await userEvent.type(input, 'crema')
+    await userEvent.type(input, 'informe')
     const clear = canvas.getByRole('button', { name: 'Borrar búsqueda' })
     expectTouchTarget(clear)
     await userEvent.click(clear)
@@ -55,7 +55,7 @@ export const ClearButton: Story = {
 }
 
 export const EscapeClears: Story = {
-  args: { defaultValue: 'tónico' },
+  args: { defaultValue: 'factura' },
   play: async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole('searchbox')
     await userEvent.click(input)
@@ -66,10 +66,10 @@ export const EscapeClears: Story = {
 }
 
 function ControlledSearch() {
-  const [query, setQuery] = useState('protector solar')
+  const [query, setQuery] = useState('informe anual')
   return (
     <>
-      <Search aria-label="Buscar productos" clearLabel="Borrar búsqueda" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <Search aria-label="Buscar" clearLabel="Borrar búsqueda" value={query} onChange={(e) => setQuery(e.target.value)} />
       <p data-testid="query">Buscando: {query || '—'}</p>
     </>
   )

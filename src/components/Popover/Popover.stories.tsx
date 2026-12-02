@@ -10,8 +10,8 @@ const meta = {
   parameters: { layout: 'padded' },
   args: {
     trigger: <Button variant="secondary">¿Cómo se usa?</Button>,
-    title: 'Rutina diaria',
-    children: 'Aplica el sérum después de limpiar la piel y antes de la crema, por la mañana y por la noche.',
+    title: 'Título del popover',
+    children: 'Texto breve de ayuda que explica cómo funciona esta opción y cuándo usarla.',
     closeLabel: 'Cerrar',
     onOpenChange: fn(),
   },
@@ -72,7 +72,7 @@ export const OpenAndClose: Story = {
     const trigger = canvas.getByRole('button', { name: '¿Cómo se usa?' })
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await userEvent.click(trigger)
-    const dialog = canvas.getByRole('dialog', { name: 'Rutina diaria' })
+    const dialog = canvas.getByRole('dialog', { name: 'Título del popover' })
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(trigger).toHaveAttribute('aria-controls', dialog.id)
     await expect(dialog).toHaveFocus()

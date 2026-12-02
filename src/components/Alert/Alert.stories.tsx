@@ -43,7 +43,7 @@ export const WithLink: Story = {
   args: {
     status: 'warning',
     title: 'Tu suscripción caduca en 3 días',
-    children: 'Renuévala para no perder tus rutinas guardadas.',
+    children: 'Renuévala para no perder el acceso a tus datos.',
     action: <TextLink size="S" href="#">Renovar suscripción</TextLink>,
     dismissible: true,
   },

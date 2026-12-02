@@ -8,7 +8,7 @@ const meta = {
   component: FileUploader,
   // Docs: FileUploader.mdx (español) y FileUploader.en.mdx (inglés); autodocs duplicaría la página.
   args: {
-    label: 'Fotos del producto',
+    label: 'Archivos adjuntos',
     hint: 'PNG o JPG, hasta 5 MB',
     dropText: 'Arrastra archivos aquí o',
     browseText: 'examina',
@@ -45,8 +45,8 @@ export const Disabled: Story = { args: { disabled: true } }
 export const WithFiles: Story = {
   render: (args) => (
     <FileUploader {...args}>
-      <FileUploaderItem name="rutina-manana.jpg" status="uploading" progress={60} uploadingLabel="Subiendo…" onRemove={fn()} removeLabel="Quitar" />
-      <FileUploaderItem name="crema-noche.png" status="complete" size={1258291} onRemove={fn()} removeLabel="Quitar" />
+      <FileUploaderItem name="documento.pdf" status="uploading" progress={60} uploadingLabel="Subiendo…" onRemove={fn()} removeLabel="Quitar" />
+      <FileUploaderItem name="imagen.png" status="complete" size={1258291} onRemove={fn()} removeLabel="Quitar" />
       <FileUploaderItem name="foto-grande.jpg" status="error" error="El archivo supera los 5 MB" onRemove={fn()} removeLabel="Quitar" />
     </FileUploader>
   ),
@@ -62,7 +62,7 @@ function UploaderDemo(props: Partial<React.ComponentProps<typeof FileUploader>>)
   const [files, setFiles] = useState<File[]>([])
   return (
     <FileUploader
-      label="Fotos del producto"
+      label="Archivos adjuntos"
       hint="PNG o JPG, hasta 5 MB"
       dropText="Arrastra archivos aquí o"
       browseText="examina"
@@ -88,12 +88,12 @@ export const ChooseAndRemove: Story = {
   render: () => <UploaderDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const input = canvas.getByLabelText('Fotos del producto')
+    const input = canvas.getByLabelText('Archivos adjuntos')
     await expect(input).toHaveAccessibleDescription('PNG o JPG, hasta 5 MB')
-    await userEvent.upload(input, new File(['x'.repeat(2048)], 'serum.png', { type: 'image/png' }))
-    await expect(canvas.getByText('serum.png')).toBeInTheDocument()
+    await userEvent.upload(input, new File(['x'.repeat(2048)], 'archivo.png', { type: 'image/png' }))
+    await expect(canvas.getByText('archivo.png')).toBeInTheDocument()
     await expect(canvas.getByText('2.0 KB')).toBeInTheDocument()
-    await userEvent.click(canvas.getByRole('button', { name: 'Quitar serum.png' }))
-    await expect(canvas.queryByText('serum.png')).not.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole('button', { name: 'Quitar archivo.png' }))
+    await expect(canvas.queryByText('archivo.png')).not.toBeInTheDocument()
   },
 }

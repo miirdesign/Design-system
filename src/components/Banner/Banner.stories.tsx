@@ -51,7 +51,7 @@ export const Danger: Story = {
 }
 
 export const Brand: Story = {
-  args: { status: 'brand', children: 'Nueva rutina de noche disponible.', action: <TextLink size="S" href="#">Probarla</TextLink> },
+  args: { status: 'brand', children: 'Hay una nueva función disponible.', action: <TextLink size="S" href="#">Descubrirla</TextLink> },
 }
 
 export const WithoutAction: Story = { args: { action: undefined } }
@@ -60,6 +60,6 @@ export const LongText: Story = {
   args: {
     status: 'warning',
     children:
-      'Estamos actualizando el servicio y durante las próximas horas algunas funciones, como guardar rutinas o sincronizar el progreso, pueden ir más lentas de lo normal.',
+      'Estamos actualizando el servicio y durante las próximas horas algunas funciones, como guardar cambios o sincronizar datos, pueden ir más lentas de lo normal.',
   },
 }

@@ -33,11 +33,11 @@ function DrawerDemo({ initiallyOpen = false, actions, ...props }: DemoProps) {
 
 const content = (
   <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
-    <p style={{ margin: 0 }}>Elige el tipo de piel para filtrar los productos.</p>
-    <Checkbox label="Piel seca" />
-    <Checkbox label="Piel grasa" />
-    <Checkbox label="Piel mixta" />
-    <Checkbox label="Piel sensible" />
+    <p style={{ margin: 0 }}>Elige una o varias opciones para filtrar los resultados.</p>
+    <Checkbox label="Opción 1" />
+    <Checkbox label="Opción 2" />
+    <Checkbox label="Opción 3" />
+    <Checkbox label="Opción 4" />
   </div>
 )
 
