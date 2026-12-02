@@ -183,7 +183,7 @@
   --shadow-sm: 0px 1px 2px 0px rgba(20, 16, 31, 0.08);
   --shadow-md: 0px 4px 12px 0px rgba(20, 16, 31, 0.12);
   --shadow-lg: 0px 12px 32px 0px rgba(20, 16, 31, 0.18);
-  --shadow-focus-ring: 0 0 0 1px var(--color-bg-default), 0 0 0 3px var(--color-focus-ring);
+  --shadow-focus-ring: 0 0 0 2px var(--color-bg-default), 0 0 0 4px var(--color-focus-ring);
   --shadow-focus-border: inset 0 0 0 1px var(--color-focus-ring);
 }
 

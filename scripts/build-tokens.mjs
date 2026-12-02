@@ -52,7 +52,7 @@ const shadows = Object.entries(raw.shadows).map(([n, layers]) => [
   `--${slug(n)}`,
   layers.map((s) => `${s.x}px ${s.y}px ${s.blur}px ${s.spread}px ${s.color}`).join(', '),
 ])
-// Focus: 1px gap in the page background, then a 2px ring (blue). Fields instead turn their own
+// Focus: 2px gap in the page background, then a 2px ring (blue). Fields instead turn their own
 // 1px border into 2px with an inset shadow (--shadow-focus-border), matching Figma.
 const { gap, width } = raw.focusRing
 shadows.push(['--shadow-focus-ring', `0 0 0 ${gap}px var(--color-bg-default), 0 0 0 ${gap + width}px var(--color-focus-ring)`])
