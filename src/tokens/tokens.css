@@ -63,6 +63,8 @@
   --primitive-info-900: #112a44;
   --primitive-purple-300: #c9a6f0;
   --primitive-purple-700: #5b2d91;
+  --primitive-blue-400: #4da3ff;
+  --primitive-blue-500: #1a73e8;
   --primitive-alpha-ink-900-50: #14101f80;
   --primitive-alpha-black-65: #000000a6;
   --color-bg-default: var(--primitive-neutral-0);
@@ -86,7 +88,7 @@
   --color-primary-hover: var(--primitive-lila-700);
   --color-primary-active: var(--primitive-lila-800);
   --color-primary-tint: var(--primitive-lila-50);
-  --color-focus-ring: var(--primitive-info-600);
+  --color-focus-ring: var(--primitive-blue-500);
   --color-success-fg: var(--primitive-success-600);
   --color-success-bg: var(--primitive-success-50);
   --color-success-text: var(--primitive-success-800);
@@ -181,7 +183,7 @@
   --shadow-sm: 0px 1px 2px 0px rgba(20, 16, 31, 0.08);
   --shadow-md: 0px 4px 12px 0px rgba(20, 16, 31, 0.12);
   --shadow-lg: 0px 12px 32px 0px rgba(20, 16, 31, 0.18);
-  --shadow-focus-ring: 0 0 0 2px var(--color-focus-ring);
+  --shadow-focus-ring: 0 0 0 1px var(--color-bg-default), 0 0 0 3px var(--color-focus-ring);
   --shadow-focus-border: inset 0 0 0 1px var(--color-focus-ring);
 }
 
@@ -207,7 +209,7 @@
   --color-primary-hover: var(--primitive-lila-400);
   --color-primary-active: var(--primitive-lila-300);
   --color-primary-tint: var(--primitive-lila-900);
-  --color-focus-ring: var(--primitive-info-400);
+  --color-focus-ring: var(--primitive-blue-400);
   --color-success-fg: var(--primitive-success-400);
   --color-success-bg: var(--primitive-success-900);
   --color-success-text: var(--primitive-success-200);
@@ -248,7 +250,7 @@
     --color-primary-hover: var(--primitive-lila-400);
     --color-primary-active: var(--primitive-lila-300);
     --color-primary-tint: var(--primitive-lila-900);
-    --color-focus-ring: var(--primitive-info-400);
+    --color-focus-ring: var(--primitive-blue-400);
     --color-success-fg: var(--primitive-success-400);
     --color-success-bg: var(--primitive-success-900);
     --color-success-text: var(--primitive-success-200);

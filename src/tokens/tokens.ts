@@ -62,6 +62,8 @@ export const primitives = {
   "info900": "#112a44",
   "purple300": "#c9a6f0",
   "purple700": "#5b2d91",
+  "blue400": "#4da3ff",
+  "blue500": "#1a73e8",
   "alphaInk90050": "#14101f80",
   "alphaBlack65": "#000000a6"
 } as const
@@ -89,7 +91,7 @@ export const colors = {
     "primaryHover": "#5b30b0",
     "primaryActive": "#4a2599",
     "primaryTint": "#f3eefd",
-    "focusRing": "#0b63b5",
+    "focusRing": "#1a73e8",
     "successFg": "#1b7a43",
     "successBg": "#e6f6ec",
     "successText": "#14633a",
@@ -140,7 +142,7 @@ export const colors = {
     "primaryHover": "#c5aef8",
     "primaryActive": "#d3c0fa",
     "primaryTint": "#2a2147",
-    "focusRing": "#6db4f5",
+    "focusRing": "#4da3ff",
     "successFg": "#5fd08a",
     "successBg": "#12301f",
     "successText": "#8ee0ac",

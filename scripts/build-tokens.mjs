@@ -52,10 +52,11 @@ const shadows = Object.entries(raw.shadows).map(([n, layers]) => [
   `--${slug(n)}`,
   layers.map((s) => `${s.x}px ${s.y}px ${s.blur}px ${s.spread}px ${s.color}`).join(', '),
 ])
-// Focus: a 2px ring outside the element (acts as a 2px stroke). Fields instead turn their own
+// Focus: 1px gap in the page background, then a 2px ring (blue). Fields instead turn their own
 // 1px border into 2px with an inset shadow (--shadow-focus-border), matching Figma.
-shadows.push(['--shadow-focus-ring', `0 0 0 ${raw.focusRing.width}px var(--color-focus-ring)`])
-shadows.push(['--shadow-focus-border', `inset 0 0 0 ${raw.focusRing.width - 1}px var(--color-focus-ring)`])
+const { gap, width } = raw.focusRing
+shadows.push(['--shadow-focus-ring', `0 0 0 ${gap}px var(--color-bg-default), 0 0 0 ${gap + width}px var(--color-focus-ring)`])
+shadows.push(['--shadow-focus-border', `inset 0 0 0 ${width - 1}px var(--color-focus-ring)`])
 
 const rootBlock = [
   ...primitives,
