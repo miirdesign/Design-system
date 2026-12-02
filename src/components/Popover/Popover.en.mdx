@@ -1,0 +1,59 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as PopoverStories from './Popover.stories'
+
+{/* English guidelines. The Spanish version (main) is Popover.mdx: keep both in sync. */}
+
+<Meta of={PopoverStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A small layer anchored to a button, with brief information or actions. Based on Carbon's Popover and Toggletip and Atlassian's Inline dialog.</Subtitle>
+
+<Canvas of={PopoverStories.WithActions} />
+<Controls />
+
+## When to use
+
+- For contextual help people ask for by pressing a button ("How does it work?").
+- For an onboarding step or a quick action that does not deserve a `Modal`.
+
+### When not to use
+
+- **For a short hint on hover or focus**: use `Tooltip`.
+- **For a multi-step task or a form**: use `Drawer` or `Modal`.
+- **For a list of actions**: use `Dropdown menu`.
+
+## Anatomy
+
+1. **Trigger** (`trigger`): a single button; the popover adds `aria-expanded`, `aria-controls` and `aria-haspopup` to it.
+2. **Title** (`title`): names the dialog.
+3. **Close button** (`showClose`, on by default).
+4. **Body** (`children`).
+5. **Actions** (`actions`, optional): `sm` buttons aligned to the right.
+
+## Position
+
+- `placement="bottom"` (default) opens it below the trigger; `top`, above it.
+- `align="start"` lines it up with the trigger's start edge; `end`, with its end edge. Use `end` when the trigger sits near the right edge.
+- It is 296px wide and never wider than the screen.
+
+<Canvas of={PopoverStories.Top} />
+
+## Behaviour
+
+- Pressing the trigger opens and closes it.
+- When it opens, focus moves into the popover.
+- Escape or the close button close it and return focus to the trigger.
+- Clicking outside closes it without moving focus.
+- It can be controlled (`open` + `onOpenChange`) or uncontrolled (`defaultOpen`).
+
+## Content
+
+- A short title and a body of one or two sentences. If you need more, use a page or a `Drawer`.
+- Localise `closeLabel` (default "Close").
+
+## Accessibility
+
+- The popover has `role="dialog"` (non-modal) and `aria-labelledby` pointing at the title.
+- The trigger announces whether it is open with `aria-expanded`.
+- It does not open on hover, so it works the same with keyboard, touch and screen readers.

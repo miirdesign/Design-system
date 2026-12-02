@@ -1,0 +1,65 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SearchStories from './Search.stories'
+import { Search } from './Search'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is Search.mdx: keep both in sync. */}
+
+<Meta of={SearchStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A field to search or filter content, with a magnifier icon and a clear button. Based on Carbon's Search.</Subtitle>
+
+<Canvas of={SearchStories.Filled} />
+<Controls />
+
+## When to use
+
+- To search a catalogue, a list or the help centre.
+- To filter a long list while typing.
+
+### When not to use
+
+- **For form data** (name, email…): use `Input`.
+- **To choose between a few known options**: use `Select`, `Radio` or `Chip`.
+
+## Anatomy
+
+1. **Label** (`label`, optional): when it is not shown, pass `aria-label`.
+2. **Magnifier icon**: decorative.
+3. **Field** (`type="search"`) with a placeholder.
+4. **Clear button**: only shown when there is text.
+
+## States
+
+- **Empty**: shows the placeholder and no clear button.
+- **With text**: the clear button appears. Pressing it, or pressing Escape in the field, empties the search, returns focus to the field and calls `onClear`; `onChange` also receives the empty value.
+- **Focus**: border and focus ring.
+- **Disabled** (`disabled`): no clear button.
+
+<Canvas of={SearchStories.Default} />
+<Canvas of={SearchStories.Disabled} />
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="A placeholder that says what can be searched.">
+    <Search aria-label="Search products" placeholder="Search products or ingredients" clearLabel="Clear search" />
+  </Do>
+  <Dont lang="en" caption="A placeholder that repeats the icon and does not help.">
+    <Search aria-label="Search" placeholder="Search…" clearLabel="Clear search" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- The placeholder says what is searched: **Search products**, **Search help**.
+- Localise `clearLabel` (default "Clear search") and `placeholder` (default "Search").
+
+## Accessibility
+
+- By default the component is wrapped in `role="search"`, a landmark screen reader users can jump to, named like the field so several search regions on a page stay distinguishable. Turn it off with `landmark={false}` when it already sits inside another `role="search"`.
+- The field is a native `input type="search"` with an accessible name (`label` or `aria-label`).
+- The clear button is an `IconButton` whose `aria-label` is `clearLabel`, with a 48px touch target.
+- Escape clears the text, like native search fields.

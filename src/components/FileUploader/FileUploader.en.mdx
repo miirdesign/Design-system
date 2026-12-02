@@ -1,0 +1,71 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as FileUploaderStories from './FileUploader.stories'
+import { FileUploader, FileUploaderItem } from './FileUploader'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is FileUploader.mdx: keep both in sync. */}
+
+<Meta of={FileUploaderStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A zone to choose or drop files, with one row per file that shows its progress. Based on Carbon's File uploader.</Subtitle>
+
+<Canvas of={FileUploaderStories.WithFiles} />
+<Controls />
+
+## When to use
+
+- To attach photos or documents in a form.
+
+### When not to use
+
+- **To change a single profile picture**, a `Button` that opens the picker may be enough.
+
+## Anatomy
+
+1. **Label** (`label`): names the field.
+2. **Zone** (all of it is clickable): icon, text with the browse word (`dropText`, `browseText`) and a hint with formats and size (`hint`).
+3. **Rows** (`FileUploaderItem`, as children): name, status and remove button.
+
+## Zone states
+
+- **Default**, **drag over** (lilac background and 2px border) and **disabled** (`disabled`).
+
+<Canvas of={FileUploaderStories.Disabled} />
+
+## Row states
+
+- `uploading`: progress bar with `progress` (0–100) and the `uploadingLabel` text.
+- `complete`: check mark and file size (`size`, in bytes).
+- `error`: border and message (`error`) in the danger colour.
+
+## Behaviour
+
+- `onFilesChange` receives the files chosen in the dialog or dropped on the zone. The component uploads nothing: you handle the upload and render the rows.
+- `accept` and `multiple` are the native `input` attributes.
+- The same file can be chosen again after removing it.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="The hint states formats and maximum size.">
+    <FileUploader label="Photos" hint="PNG or JPG, up to 5 MB" />
+  </Do>
+  <Dont lang="en" caption="Without a hint, people find out the limits through an error.">
+    <FileUploader label="Photos" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Errors say what is wrong and how to fix it: **File is larger than 5 MB**.
+- Localise `dropText`, `browseText`, `uploadingLabel` and `removeLabel` (English by default).
+
+## Accessibility
+
+- The zone is the `label` of a native `input type="file"`, visually hidden but focusable: Tab reaches it and Enter or Space opens the picker. The focus ring is drawn on the zone.
+- The field's accessible name is `label` and its description is `hint`.
+- The list of rows uses `aria-live="polite"` to announce new files, errors and status changes.
+- The progress bar has `role="progressbar"` with its value.
+- The remove button includes the file name ("Remove photo.jpg") and has a 48px touch target.

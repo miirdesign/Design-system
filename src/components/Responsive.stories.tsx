@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
-import { Alert, Avatar, AvatarGroup, Badge, Button, Checkbox, IconButton, Input, Radio, RadioGroup, Select, TextLink, Textarea, Toggle, Tooltip } from '.'
+import { Alert, Avatar, AvatarGroup, Badge, Banner, Button, Checkbox, FileUploader, FileUploaderItem, IconButton, Input, Radio, RadioGroup, Search, Select, TextLink, Textarea, Toggle, Tooltip } from '.'
 
 const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
 const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
@@ -168,4 +168,34 @@ export const Tooltips: Story = {
     // The tooltip must never be wider than the viewport.
     await expect(r.width).toBeLessThanOrEqual(window.innerWidth)
   },
+}
+
+export const SearchFields: Story = {
+  render: () => (
+    <>
+      <Search label={LONG} defaultValue={WORD} clearLabel="Borrar búsqueda" />
+      <Search aria-label="Buscar" placeholder={LONG} />
+    </>
+  ),
+  play: check,
+}
+
+export const Banners: Story = {
+  render: () => (
+    <>
+      <Banner status="warning" action={<TextLink size="S" href="#">{LONG}</TextLink>}>{LONG}</Banner>
+      <Banner status="brand">{WORD}</Banner>
+    </>
+  ),
+  play: check,
+}
+
+export const FileUploaders: Story = {
+  render: () => (
+    <FileUploader label={LONG} hint={LONG} dropText={LONG} browseText={WORD}>
+      <FileUploaderItem name={`${WORD}.jpg`} status="uploading" progress={40} onRemove={() => {}} />
+      <FileUploaderItem name={`${WORD}.png`} status="error" error={LONG} onRemove={() => {}} />
+    </FileUploader>
+  ),
+  play: check,
 }

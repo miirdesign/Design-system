@@ -1,0 +1,56 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as DrawerStories from './Drawer.stories'
+
+{/* Guía en español. La versión en inglés está en Drawer.en.mdx: mantén las dos iguales. */}
+
+<Meta of={DrawerStories} />
+
+<Title />
+
+<Subtitle>Un panel que entra desde un lateral sobre la página, para filtros, detalles o formularios cortos. Basado en Drawer de Atlassian.</Subtitle>
+
+<Canvas of={DrawerStories.OpenAndClose} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para filtros de una lista sin salir de ella.
+- Para ver o editar el detalle de un elemento manteniendo el contexto.
+
+### Cuándo no usarlo
+
+- **Para pedir una decisión inmediata** (confirmar, borrar): usa `Modal`.
+- **En móvil, para acciones desde abajo**: usa `Bottom Sheet`.
+- **Para tareas largas**: usa una página.
+
+## Anatomía
+
+1. **Cabecera**: título (`title`) y botón de cerrar.
+2. **Cuerpo** (`children`): hace scroll si el contenido no cabe.
+3. **Pie** (`actions`, opcional): botones a la derecha, normalmente uno secundario y uno principal.
+4. **Fondo** (`overlay/scrim`): oscurece la página.
+
+## Variantes
+
+- `side="right"` (por defecto) o `side="left"`.
+- Mide 400px de ancho y ocupa toda la altura; en pantallas más estrechas, todo el ancho.
+
+<Canvas of={DrawerStories.Left} />
+
+## Comportamiento
+
+- Es controlado: tú decides `open` y lo cierras en `onClose`.
+- `onClose` se llama con el botón de cerrar, con Esc y al hacer clic en el fondo. Si cerrar puede perder datos, pasa `closeOnBackdrop={false}`.
+- Entra deslizándose; sin animación si la persona ha pedido reducir el movimiento.
+
+## Contenido
+
+- Título corto que dice qué hay dentro: **Filtros**, **Detalle del pedido**.
+- Traduce `closeLabel` (por defecto «Close»).
+
+## Accesibilidad
+
+- Usa el `<dialog>` nativo con `showModal()`: el resto de la página queda inerte y el foco no puede salir del panel.
+- `aria-labelledby` apunta al título, que es un `h2`.
+- Al cerrarse, el foco vuelve al elemento que lo abrió.
+- El botón de cerrar tiene un área táctil de 48px.

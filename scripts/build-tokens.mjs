@@ -65,7 +65,7 @@ const rootBlock = [
   ...scalar('radius', 'radius', px).map(([k, v]) => [k.replace('--radius-radius-', '--radius-'), v]),
   ...scalar('size', 'size', px),
   ...scalar('motion', 'motion', ms),
-  ...scalar('layout', 'layout', px),
+  ...scalar('layout', 'layout', (v) => v).map(([k, v]) => [k, k.includes('-columns-') ? String(v) : px(v)]),
   ...typography,
   ...shadows,
 ]

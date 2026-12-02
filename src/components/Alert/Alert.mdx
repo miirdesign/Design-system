@@ -31,7 +31,8 @@ import { VariantTable } from '../../docs/VariantTable'
 1. **Icono**: indica el estado; es decorativo, el texto lleva el significado.
 2. **Título** (`title`): qué ha pasado, en negrita.
 3. **Descripción** (`children`, opcional): qué significa y qué hacer.
-4. **Botón de cerrar** (opcional, `dismissible`): oculta el aviso.
+4. **Enlace** (`action`, opcional): un `TextLink` de tamaño S que lleva a los detalles o a la acción que resuelve el aviso.
+5. **Botón de cerrar** (opcional, `dismissible`): oculta el aviso.
 
 ## Variantes
 
@@ -50,6 +51,10 @@ import { VariantTable } from '../../docs/VariantTable'
 - **Sin botón de cerrar**: para avisos que siguen siendo ciertos mientras no se resuelvan (por ejemplo, un error que bloquea).
 
 <Canvas of={AlertStories.WithoutClose} />
+
+- **Con enlace**: cuando hay una acción clara para resolver el aviso o más información. Un solo enlace por aviso.
+
+<Canvas of={AlertStories.WithLink} />
 
 ## Sí y no
 
@@ -76,6 +81,7 @@ import { VariantTable } from '../../docs/VariantTable'
 - Título corto que resume lo que ha pasado: **Cambios guardados**, **No se ha podido enviar el formulario**.
 - La descripción explica la causa o el siguiente paso, en una o dos frases.
 - No culpes a la persona: «No se ha podido guardar», no «Has cometido un error».
+- El texto del enlace dice adónde lleva: **Renovar suscripción**, no «Haz clic aquí».
 - Traduce `dismissLabel` (por defecto «Dismiss»), por ejemplo a «Cerrar».
 
 ## Accesibilidad

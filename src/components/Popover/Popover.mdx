@@ -1,0 +1,59 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as PopoverStories from './Popover.stories'
+
+{/* Guía en español. La versión en inglés está en Popover.en.mdx: mantén las dos iguales. */}
+
+<Meta of={PopoverStories} />
+
+<Title />
+
+<Subtitle>Una capa pequeña anclada a un botón, con información o acciones breves. Basado en Popover y Toggletip de Carbon e Inline dialog de Atlassian.</Subtitle>
+
+<Canvas of={PopoverStories.WithActions} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para ayuda contextual que la persona pide pulsando un botón («¿Cómo se usa?»).
+- Para un paso de onboarding o una acción rápida que no merece un `Modal`.
+
+### Cuándo no usarlo
+
+- **Para una pista corta al pasar el ratón o con el foco**: usa `Tooltip`.
+- **Para una tarea con varios pasos o un formulario**: usa `Drawer` o `Modal`.
+- **Para una lista de acciones**: usa `Dropdown menu`.
+
+## Anatomía
+
+1. **Disparador** (`trigger`): un único botón; el popover le añade `aria-expanded`, `aria-controls` y `aria-haspopup`.
+2. **Título** (`title`): nombra el diálogo.
+3. **Botón de cerrar** (`showClose`, activado por defecto).
+4. **Cuerpo** (`children`).
+5. **Acciones** (`actions`, opcional): botones de tamaño `sm`, alineados a la derecha.
+
+## Posición
+
+- `placement="bottom"` (por defecto) lo abre debajo del disparador; `top`, encima.
+- `align="start"` lo alinea con el borde inicial del disparador; `end`, con el final. Usa `end` si el disparador está cerca del borde derecho.
+- Mide 296px de ancho y nunca más que la pantalla.
+
+<Canvas of={PopoverStories.Top} />
+
+## Comportamiento
+
+- Pulsar el disparador lo abre y lo cierra.
+- Al abrirse, el foco pasa al popover.
+- Esc o el botón de cerrar lo cierran y devuelven el foco al disparador.
+- Hacer clic fuera lo cierra sin mover el foco.
+- Puede ser controlado (`open` + `onOpenChange`) o no controlado (`defaultOpen`).
+
+## Contenido
+
+- Título corto y cuerpo de una o dos frases. Si necesitas más, usa una página o un `Drawer`.
+- Traduce `closeLabel` (por defecto «Close»).
+
+## Accesibilidad
+
+- El popover tiene `role="dialog"` (no modal) y `aria-labelledby` apuntando al título.
+- El disparador anuncia si está abierto con `aria-expanded`.
+- No se abre al pasar el ratón: así funciona igual con teclado, táctil y lector de pantalla.

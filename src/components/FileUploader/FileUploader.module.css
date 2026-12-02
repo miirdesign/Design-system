@@ -1,0 +1,223 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family-body);
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-22);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.label[data-disabled] {
+  color: var(--color-text-disabled);
+}
+
+/* Figma: File uploader. The whole zone is the label of the file input, so a click anywhere opens the dialog. */
+.dropzone {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-bg-surface);
+  border: 1px dashed var(--color-border-input);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.dropzone:hover:not([data-disabled]) {
+  background: var(--color-bg-hover);
+}
+
+.dropzone:focus-within {
+  border-color: var(--color-focus-ring);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.dropzone[data-dragover] {
+  background: var(--color-primary-tint);
+  border: 2px dashed var(--color-primary-default);
+  padding: calc(var(--space-5) - 1px);
+}
+
+.dropzone[data-disabled] {
+  background: var(--color-bg-disabled);
+  border-color: var(--color-border-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Visually hidden but focusable: keyboard users reach it with Tab and open it with Enter or Space. */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  display: inline-flex;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  color: var(--color-icon-brand);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dropzone[data-disabled] .icon {
+  color: var(--color-icon-disabled);
+}
+
+.instruction {
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-22);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.browse {
+  color: var(--color-text-accent);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+.dropzone[data-disabled] .browse {
+  color: inherit;
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  overflow-wrap: anywhere;
+}
+
+.dropzone[data-disabled] .hint {
+  color: var(--color-text-disabled);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Figma: File uploader/Item */
+.item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  min-height: calc(var(--size-touch-target) + var(--space-2));
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-body);
+}
+
+.error {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-fg);
+}
+
+.fileIcon,
+.statusIcon {
+  display: inline-flex;
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--color-icon-secondary);
+}
+
+.fileIcon > svg,
+.statusIcon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.error .fileIcon,
+.error .statusIcon {
+  color: var(--color-icon-danger);
+}
+
+.complete .statusIcon {
+  color: var(--color-icon-success);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.name {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-22);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  overflow-wrap: anywhere;
+}
+
+.error .meta {
+  color: var(--color-danger-text);
+}
+
+.track {
+  display: block;
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-border-default);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary-default);
+  transition: inline-size var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone,
+  .bar {
+    transition: none;
+  }
+}

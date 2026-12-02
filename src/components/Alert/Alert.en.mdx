@@ -31,7 +31,8 @@ import { VariantTable } from '../../docs/VariantTable'
 1. **Icon**: shows the status; decorative, the text carries the meaning.
 2. **Title** (`title`): what happened, in bold.
 3. **Description** (`children`, optional): what it means and what to do.
-4. **Close button** (optional, `dismissible`): hides the alert.
+4. **Link** (`action`, optional): a size S `TextLink` to the details or to the action that resolves the alert.
+5. **Close button** (optional, `dismissible`): hides the alert.
 
 ## Variants
 
@@ -51,6 +52,10 @@ import { VariantTable } from '../../docs/VariantTable'
 - **Without a close button**: for alerts that stay true until resolved (for example, a blocking error).
 
 <Canvas of={AlertStories.WithoutClose} />
+
+- **With a link**: when there is a clear action that resolves the alert or more information. One link per alert.
+
+<Canvas of={AlertStories.WithLink} />
 
 ## Do and don't
 
@@ -77,6 +82,7 @@ import { VariantTable } from '../../docs/VariantTable'
 - A short title that sums up what happened: **Changes saved**, **Couldn't send the form**.
 - The description gives the cause or the next step, in one or two sentences.
 - Don't blame people: "Couldn't save", not "You made an error".
+- The link text says where it goes: **Renew subscription**, not "Click here".
 - Localise `dismissLabel` (default "Dismiss").
 
 ## Accessibility

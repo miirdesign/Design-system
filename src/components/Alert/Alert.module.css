@@ -76,6 +76,13 @@
   font-weight: 400;
 }
 
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 .close {
   flex-shrink: 0;
   margin-block: calc(-1 * var(--space-1));

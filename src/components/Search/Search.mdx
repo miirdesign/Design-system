@@ -1,0 +1,65 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SearchStories from './Search.stories'
+import { Search } from './Search'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en Search.en.mdx: mantén las dos iguales. */}
+
+<Meta of={SearchStories} />
+
+<Title />
+
+<Subtitle>Un campo para buscar o filtrar contenido, con icono de lupa y botón para borrar. Basado en Search de Carbon.</Subtitle>
+
+<Canvas of={SearchStories.Filled} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para buscar en un catálogo, una lista o la ayuda.
+- Para filtrar una lista larga mientras se escribe.
+
+### Cuándo no usarlo
+
+- **Para datos de un formulario** (nombre, email…): usa `Input`.
+- **Para elegir entre pocas opciones conocidas**: usa `Select`, `Radio` o `Chip`.
+
+## Anatomía
+
+1. **Etiqueta** (`label`, opcional): si no se muestra, pasa `aria-label`.
+2. **Icono de lupa**: decorativo.
+3. **Campo** (`type="search"`) con placeholder.
+4. **Botón de borrar**: solo aparece cuando hay texto.
+
+## Estados
+
+- **Vacío**: muestra el placeholder y no hay botón de borrar.
+- **Con texto**: aparece el botón de borrar. Pulsarlo, o pulsar Esc en el campo, vacía la búsqueda, devuelve el foco al campo y llama a `onClear`; `onChange` también recibe el valor vacío.
+- **Foco**: borde y anillo de foco.
+- **Deshabilitado** (`disabled`): sin botón de borrar.
+
+<Canvas of={SearchStories.Default} />
+<Canvas of={SearchStories.Disabled} />
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un placeholder que dice qué se puede buscar.">
+    <Search aria-label="Buscar productos" placeholder="Buscar productos o ingredientes" clearLabel="Borrar búsqueda" />
+  </Do>
+  <Dont caption="Un placeholder que repite el icono y no ayuda.">
+    <Search aria-label="Buscar" placeholder="Buscar…" clearLabel="Borrar búsqueda" />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- El placeholder dice qué se busca: **Buscar productos**, **Buscar en la ayuda**.
+- Traduce `clearLabel` (por defecto «Clear search») y el `placeholder` (por defecto «Search»).
+
+## Accesibilidad
+
+- Por defecto el componente se envuelve en `role="search"`, un punto de referencia al que se salta con el lector de pantalla, y le da el mismo nombre que el campo para distinguir varios buscadores en la página. Desactívalo con `landmark={false}` si ya está dentro de otro `role="search"`.
+- El campo es un `input type="search"` nativo con nombre accesible (`label` o `aria-label`).
+- El botón de borrar es un `IconButton` con `aria-label` igual a `clearLabel` y un área táctil de 48px.
+- Esc borra el texto, como en los buscadores nativos.
