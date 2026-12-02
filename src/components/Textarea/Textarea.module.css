@@ -44,7 +44,7 @@
 
 .field:focus-visible {
   border-color: var(--color-focus-ring);
-  box-shadow: var(--shadow-focus-ring);
+  box-shadow: var(--shadow-focus-border);
 }
 
 .field[aria-invalid='true'] {

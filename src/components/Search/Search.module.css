@@ -42,7 +42,7 @@
 
 .root:focus-within {
   border-color: var(--color-focus-ring);
-  box-shadow: var(--shadow-focus-ring);
+  box-shadow: var(--shadow-focus-border);
 }
 
 .root[data-disabled] {

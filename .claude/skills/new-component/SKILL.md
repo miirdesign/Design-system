@@ -47,7 +47,7 @@ No raw colors or sizes, all Figma variants covered, typecheck and lint pass.
 ## Conventions (learned in wave 1)
 
 - **Disabled state:** background `--color-bg-disabled`, border `--color-border-disabled`, text `--color-text-disabled`, icons `--color-icon-disabled`.
-- **Focus:** `:focus-visible` with `--shadow-focus-ring`. Never remove the outline without replacing it.
+- **Focus:** blue, 2px. `:focus-visible` with `--shadow-focus-ring` (2px ring outside, `--color-focus-ring`). Fields with a border (Input, Select, Textarea, Search, FileUploader) instead set `border-color: var(--color-focus-ring)` plus `--shadow-focus-border` so the border becomes 2px. Never remove the outline without replacing it.
 - **Native first:** use the real element (`button`, `input`, `select`, `textarea`, `a`). Do not set ARIA that the native element already implies (e.g. no `aria-checked` on a native checkbox).
 - **Tests:** accessibility checks run in strict mode, so a violation fails the story test. Do not disable an axe rule to pass; report it. Run only your component: `CHROMIUM_PATH=/usr/bin/google-chrome pnpm exec vitest run src/components/<Name>` (omit CHROMIUM_PATH where Playwright's browser is installed).
 - **Reuse:** you may import existing components (`../Button`, `../IconButton`, ...) but never edit them.

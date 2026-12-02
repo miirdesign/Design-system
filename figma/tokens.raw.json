@@ -41,7 +41,7 @@
     "primary/hover": { "light": "->lila/700", "dark": "->lila/400" },
     "primary/active": { "light": "->lila/800", "dark": "->lila/300" },
     "primary/tint": { "light": "->lila/50", "dark": "->lila/900" },
-    "focus/ring": { "light": "->lila/600", "dark": "->lila/500" },
+    "focus/ring": { "light": "->info/600", "dark": "->info/400" },
     "success/fg": { "light": "->success/600", "dark": "->success/400" },
     "success/bg": { "light": "->success/50", "dark": "->success/900" },
     "success/text": { "light": "->success/800", "dark": "->success/200" },
@@ -122,8 +122,7 @@
     "shadow/lg": [{ "x": 0, "y": 12, "blur": 32, "spread": 0, "color": "rgba(20, 16, 31, 0.18)" }]
   },
   "focusRing": {
-    "figma": "focus/ring effect style: 2px white inner + 4px lila/600 outer (spread values 2 and 4)",
-    "innerSpread": 2,
-    "outerSpread": 4
+    "figma": "focus/ring effect style: one 2px ring (spread 2) in focus/ring (blue). Fields use their own 2px border instead.",
+    "width": 2
   }
 }

@@ -45,7 +45,7 @@
 
 .dropzone:focus-within {
   border-color: var(--color-focus-ring);
-  box-shadow: var(--shadow-focus-ring);
+  box-shadow: var(--shadow-focus-border);
 }
 
 .dropzone[data-dragover] {
