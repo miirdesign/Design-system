@@ -1,0 +1,45 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './EmptyState.stories'
+
+{/* Guía en español. La versión en inglés está en EmptyState.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Explica por qué no hay nada que mostrar y cómo seguir. Basado en los empty states de Carbon y Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Cuando una búsqueda no da resultados, una lista aún está vacía o algo no está disponible.
+
+### Cuándo no usarlo
+
+- **Para errores del sistema**: usa `Alert`.
+- **Mientras carga**: usa `Skeleton` o `Loader`.
+
+## Anatomía
+
+1. **Ilustración**: icono de 32px en un círculo de 64px.
+2. **Título** en Heading H5.
+3. **Descripción** en Body S.
+4. **Acciones** opcionales: una o dos, la principal primero.
+
+## Comportamiento
+
+- Centrado y con 32px de margen interior; ocupa el ancho del contenedor (mín. 328px).
+- Las acciones pasan a otra línea si no caben.
+
+<Canvas of={Stories.CustomIcon} />
+
+## Contenido
+
+- El título dice qué pasa («No hay resultados»), la descripción qué hacer («Prueba con otras palabras»).
+
+## Accesibilidad
+
+- El título es un encabezado (`h2` por defecto, ajústalo con `headingLevel`).
+- El icono es decorativo y está oculto para los lectores de pantalla.

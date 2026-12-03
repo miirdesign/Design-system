@@ -1,0 +1,38 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Loader.stories'
+
+{/* English guidelines. The Spanish version (main) is Loader.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Shows that something is loading when the wait is short and unknown. Based on Carbon Loading and the Material progress indicator.</Subtitle>
+
+<Canvas of={Stories.Spinner} />
+<Controls />
+
+## When to use
+
+- For short waits (a few seconds at most) with no percentage: submitting a form, loading a small list.
+
+### When not to use
+
+- **When you know how much is left**: use `ProgressBar`.
+- **To load a screen with a known structure**: use `Skeleton`, which avoids layout jumps.
+- **Inside a button**: use `Button` with `loading`.
+
+## Variants
+
+- **Spinner** and **Dots**, in three sizes: S (16px), M (24px) and L (40px).
+
+<Canvas of={Stories.Sizes} />
+
+## Behaviour
+
+- With reduced motion it does not spin: it fades slowly.
+
+## Accessibility
+
+- It is a `status` with hidden text ("Loading" by default; localise it with `label`).
+- If something else already announces the loading, pass `label={null}` and it is hidden from screen readers.

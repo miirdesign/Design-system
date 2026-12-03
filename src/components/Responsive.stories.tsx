@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
-import { Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, ProgressBar, Radio, RadioGroup, RangeSlider, Search, SegmentedControl, Select, Slider, Tab, TabList, TabPanel, Tabs, TextLink, Textarea, Toast, Toggle, Tooltip, TopAppBar } from '.'
+import { Accordion, AccordionItem, Breadcrumb, Card, Divider, EmptyState, FormField, Loader, SkeletonCard, Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, ProgressBar, Radio, RadioGroup, RangeSlider, Search, SegmentedControl, Select, Slider, Tab, TabList, TabPanel, Tabs, TextLink, Textarea, Toast, Toggle, Tooltip, TopAppBar } from '.'
 
 const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
 const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
@@ -314,6 +314,26 @@ export const Toasts: Story = {
     <>
       <Toast closeLabel="Cerrar" onClose={() => {}} actionLabel="Deshacer" onAction={() => {}}>{LONG}</Toast>
       <Toast status="danger">{WORD}</Toast>
+    </>
+  ),
+  play: check,
+}
+
+export const ContentAndStructure: Story = {
+  render: () => (
+    <>
+      <Divider label={WORD} />
+      <Loader label="Cargando" />
+      <SkeletonCard label="Cargando" />
+      <Card title={WORD} description={LONG} />
+      <EmptyState title={WORD} description={LONG} />
+      <Accordion>
+        <AccordionItem title={WORD} defaultOpen>{LONG}</AccordionItem>
+      </Accordion>
+      <Breadcrumb aria-label="Ruta" items={[{ label: 'Inicio', href: '#' }, { label: WORD, href: '#' }, { label: LONG }]} />
+      <FormField label={WORD} helper={LONG}>
+        <input type="date" style={{ minWidth: 0, maxWidth: '100%' }} />
+      </FormField>
     </>
   ),
   play: check,

@@ -1,0 +1,41 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Breadcrumb.stories'
+
+{/* Guía en español. La versión en inglés está en Breadcrumb.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Muestra dónde está la página dentro de la jerarquía y enlaza a los niveles superiores. Basado en las migas de pan de Carbon y Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- En estructuras con más de dos niveles, sobre todo en tablet y escritorio.
+
+### Cuándo no usarlo
+
+- **En apps móviles con barra superior**: el botón Atrás de `TopAppBar` cumple esa función.
+- **En flujos por pasos**: usa `Stepper`.
+
+## Anatomía
+
+1. **Enlaces** de los niveles superiores (Link S).
+2. **Separador**: flecha de 16px.
+3. **Página actual** en Body S Bold, sin enlace.
+
+## Comportamiento
+
+- Con más de 5 niveles (`maxItems`), los intermedios se agrupan en «…»; al pulsarlo se muestran todos.
+- Si no cabe, pasa a la línea siguiente.
+
+<Canvas of={Stories.Collapsed} />
+
+## Accesibilidad
+
+- Es un `nav` con nombre (`aria-label`, tradúcelo) y una lista ordenada.
+- La página actual lleva `aria-current="page"`.
+- Los enlaces y el botón «…» tienen un área táctil de 48px; el separador es decorativo.

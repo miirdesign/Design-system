@@ -1,0 +1,44 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Accordion.stories'
+
+{/* English guidelines. The Spanish version (main) is Accordion.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Sections that open and close to show content on demand. Based on Carbon and Atlassian accordions.</Subtitle>
+
+<Canvas of={Stories.Item} />
+<Controls />
+
+## When to use
+
+- For long content people do not need in full: FAQs, details, advanced settings.
+
+### When not to use
+
+- **For content almost everyone needs**: show it open.
+- **To switch between same-level views**: use `Tabs`.
+
+## Anatomy
+
+1. **Header**: title in Body M Bold and a 20px chevron; 56px tall.
+2. **Content** in Body S (or Body M with `largeBody`).
+3. 1px **bottom border**.
+
+## States
+
+- **Collapsed**, **expanded**, **hover** and **focus** (2px blue ring inside the header).
+
+<Canvas of={Stories.Group} />
+
+## Behaviour
+
+- Each section opens and closes on its own. To keep only one open, give them the same `name`.
+- Fills its container, with a 328px minimum.
+
+## Accessibility
+
+- Uses native `<details>` and `<summary>`: Enter and Space toggle, screen readers announce whether it is expanded, and the browser's find-in-page opens the section with the match.
+- The header is at least 48px tall.

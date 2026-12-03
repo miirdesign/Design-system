@@ -1,0 +1,71 @@
+/* Figma: Breadcrumb. Link/S items, 16px chevrons, space-2 gaps, current page in Body/S/Bold. 48px rows. */
+.root {
+  min-width: 0;
+  font-family: var(--font-family-body);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--size-touch-target);
+}
+
+.separator {
+  flex-shrink: 0;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-icon-secondary);
+}
+
+.link,
+.current {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.current {
+  color: var(--color-text-primary);
+}
+
+.ellipsis {
+  position: relative;
+  margin: 0;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-accent);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ellipsis::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--size-touch-target));
+  height: max(100%, var(--size-touch-target));
+  transform: translate(-50%, -50%);
+}
+
+.ellipsis:hover {
+  text-decoration: underline;
+}
+
+.ellipsis:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}

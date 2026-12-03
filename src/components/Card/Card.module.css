@@ -1,0 +1,54 @@
+/* Figma: Card. 328 block (min 328), radius-lg, 1px border/default, 160px media, space-4 body with space-3 gaps. */
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: min(var(--layout-content-min), 100%);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  overflow: hidden;
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--space-8) * 3 + var(--space-4));
+  background: var(--color-bg-subtle);
+  color: var(--color-icon-secondary);
+  overflow: hidden;
+}
+
+.media > img,
+.media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.title,
+.description {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: var(--color-text-secondary);
+}
+
+.action {
+  max-width: 100%;
+}
