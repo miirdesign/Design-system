@@ -1,0 +1,71 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ProgressBarStories from './ProgressBar.stories'
+import { ProgressBar } from './ProgressBar'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is ProgressBar.mdx: keep both in sync. */}
+
+<Meta of={ProgressBarStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Shows how far a task has got, such as an upload or a download. Based on Carbon's Progress bar.</Subtitle>
+
+<Canvas of={ProgressBarStories.Default} />
+<Controls />
+
+## When to use
+
+- For tasks longer than a few seconds where progress is known (`value`).
+- Without `value`, for tasks whose end is unknown (indeterminate).
+
+### When not to use
+
+- **For short waits** (under 1 second): show nothing or use a loader.
+- **For form steps**: use a stepper.
+
+## Anatomy
+
+1. **Label** (`label`): what is happening.
+2. **Value** (`showValue`): the percentage.
+3. **Track** and **fill**: 8px tall.
+4. **Helper text** (`helperText`, optional): detail or error.
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'default', example: <ProgressBar label="Uploading" value={60} />, use: 'While the task progresses.' },
+    { name: 'success', example: <ProgressBar label="Uploaded" value={100} status="success" />, use: 'When it finishes well.' },
+    { name: 'danger', example: <ProgressBar label="Error" value={60} status="danger" helperText="Upload failed." />, use: 'When it fails; explain the error below.' },
+  ]}
+/>
+
+## Behaviour
+
+- Fills the container width, with a 328px minimum.
+- The indeterminate bar slides in a loop; with "reduce motion" it stays still and dimmed.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="A label that says what is happening and a useful detail.">
+    <ProgressBar label="Uploading photos" value={2} max={5} helperText="2 of 5 files" />
+  </Do>
+  <Dont lang="en" caption="A bar without a label: nobody knows what is loading.">
+    <ProgressBar aria-label="Progress" value={40} showValue={false} />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Labels in the -ing form: **Uploading file**, **Downloading**.
+- On error, say what failed and what to do: **Upload failed. Try again.**
+
+## Accessibility
+
+- Uses `role="progressbar"` with `aria-valuenow`, `aria-valuemax` and the percentage in `aria-valuetext`.
+- The visible label gives the name; `helperText` is the description.
+- Status does not rely on colour alone: add text such as "Complete" or the error.

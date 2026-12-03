@@ -1,0 +1,55 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ToastStories from './Toast.stories'
+
+{/* English guidelines. The Spanish version (main) is Toast.mdx: keep both in sync. */}
+
+<Meta of={ToastStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Short, temporary message about something the user just did. Based on Material's snackbar and Carbon's toast.</Subtitle>
+
+<Canvas of={ToastStories.WithAction} />
+<Controls />
+
+## When to use
+
+- To confirm an action without interrupting: **File deleted**, **Changes saved**.
+- To offer undo right after the action.
+
+### When not to use
+
+- **For errors that need fixing or information that must not be missed**: use `Alert` or `Banner`.
+- **To ask for a decision**: use `Modal` or `BottomSheet`.
+
+## Anatomy
+
+1. **Status icon** (20px).
+2. **Message**: Body S.
+3. Optional **action**: bold text, e.g. "Undo".
+4. **Close**: 20px icon with a 48px touch target.
+
+## States
+
+- **Default** (information), **Success** and **Danger**. The background is inverse (dark in light mode, light in dark mode) so it stands out from the screen.
+
+<Canvas of={ToastStories.Danger} />
+
+## Behaviour
+
+- Fills its container, with a 328px minimum.
+- Put it inside `ToastRegion`: a fixed area at the bottom, above the navigation, that respects the safe area.
+- With `duration` it closes itself. The timer pauses while the pointer is over it or focus is inside.
+- If it has an action, do not set `duration`: people need time to press it.
+
+## Content
+
+- One short sentence in the past tense: "File deleted", not "The file has been deleted successfully".
+- The action is a verb: "Undo", "Retry", "View".
+
+## Accessibility
+
+- Default and Success use `role="status"` (announced without interrupting); Danger uses `role="alert"`.
+- Mount `ToastRegion` once and keep it on the page so screen readers announce new toasts.
+- Auto-close pauses on pointer and focus (WCAG 2.2.2).
+- Status does not rely on colour alone: each one has its own icon.

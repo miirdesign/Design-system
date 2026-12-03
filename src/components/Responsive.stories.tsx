@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
-import { Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, Radio, RadioGroup, RangeSlider, Search, Select, Slider, TextLink, Textarea, Toggle, Tooltip, TopAppBar } from '.'
+import { Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, ProgressBar, Radio, RadioGroup, RangeSlider, Search, SegmentedControl, Select, Slider, Tab, TabList, TabPanel, Tabs, TextLink, Textarea, Toast, Toggle, Tooltip, TopAppBar } from '.'
 
 const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
 const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
@@ -266,6 +266,54 @@ export const Sliders: Story = {
       <Slider label={LONG} defaultValue={40} startIcon={Plus} endIcon={Plus} />
       <Slider aria-label="Discreto" step={10} ticks />
       <RangeSlider label={WORD} defaultValue={[10, 90]} />
+    </>
+  ),
+  play: check,
+}
+
+export const Progress: Story = {
+  render: () => (
+    <>
+      <ProgressBar label={LONG} value={40} showValue helperText={WORD} />
+      <ProgressBar label="Cargando" />
+    </>
+  ),
+  play: check,
+}
+
+export const SegmentedControls: Story = {
+  render: () => (
+    <SegmentedControl
+      aria-label="Vista"
+      options={[
+        { value: 'a', label: 'Día' },
+        { value: 'b', label: 'Semana' },
+        { value: 'c', label: WORD },
+      ]}
+    />
+  ),
+  play: check,
+}
+
+export const TabBars: Story = {
+  render: () => (
+    <Tabs defaultValue="1">
+      <TabList aria-label="Secciones">
+        {['1', '2', '3', '4', '5'].map((v) => (
+          <Tab key={v} value={v}>{`Sección ${v}`}</Tab>
+        ))}
+      </TabList>
+      <TabPanel value="1">{LONG}</TabPanel>
+    </Tabs>
+  ),
+  play: check,
+}
+
+export const Toasts: Story = {
+  render: () => (
+    <>
+      <Toast closeLabel="Cerrar" onClose={() => {}} actionLabel="Deshacer" onAction={() => {}}>{LONG}</Toast>
+      <Toast status="danger">{WORD}</Toast>
     </>
   ),
   play: check,

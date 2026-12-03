@@ -19,10 +19,19 @@ export function expectNoHorizontalOverflow(wrapper: HTMLElement) {
     if (!hasHitArea && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === 'visible' && el.clientWidth > 0 && el.tagName !== 'svg') {
       offenders.push(`${el.tagName}.${el.className} scrollWidth ${el.scrollWidth} > clientWidth ${el.clientWidth}`)
     }
+    // Content of a box that clips or scrolls sideways (a scrolling tab bar, a progress track) is not overflow.
+    if (insideClip(el, wrapper)) continue
     if (r.right > box.right + 0.5 || r.left < box.left - 0.5) {
       offenders.push(`${el.tagName}.${el.className} [${Math.round(r.left)}..${Math.round(r.right)}] outside [${Math.round(box.left)}..${Math.round(box.right)}]`)
     }
   }
   expect(offenders, offenders.join('\n')).toEqual([])
   expect(wrapper.scrollWidth, 'wrapper scrolls horizontally').toBeLessThanOrEqual(Math.ceil(box.width))
+}
+
+function insideClip(el: HTMLElement, wrapper: HTMLElement) {
+  for (let p = el.parentElement; p && p !== wrapper; p = p.parentElement) {
+    if (getComputedStyle(p).overflowX !== 'visible') return true
+  }
+  return false
 }

@@ -1,0 +1,52 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TabsStories from './Tabs.stories'
+
+{/* English guidelines. The Spanish version (main) is Tabs.mdx: keep both in sync. */}
+
+<Meta of={TabsStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Switches between views of related content at the same level. Based on Material and Carbon tabs (WAI-ARIA Tabs pattern).</Subtitle>
+
+<Canvas of={TabsStories.Default} />
+<Controls />
+
+## When to use
+
+- To split same-level content on one screen: **All / Documents / Images**.
+
+### When not to use
+
+- **To change how the same content is shown** (list or grid): use `SegmentedControl`.
+- **For the app's main navigation**: use `BottomNavigation`.
+- **For ordered steps**: use `Stepper`.
+
+## Anatomy
+
+1. **Bar** (`TabList`): full width, with a 1px bottom border.
+2. **Tab** (`Tab`): 48px tall, Body M text.
+3. **Indicator**: 2px primary line under the selected tab.
+4. **Panel** (`TabPanel`): the content of the selected tab.
+
+## States
+
+- **Default**, **hover**, **selected** (bold primary text and indicator), **focus** (2px blue ring inside) and **disabled**.
+
+## Behaviour
+
+- The bar is full-bleed. When the tabs do not fit, it scrolls sideways.
+- Changes apply at once: moving focus with the arrows also selects the tab.
+- Works on its own (`defaultValue`) or controlled (`value` and `onValueChange`).
+
+## Content
+
+- One or two words per tab, no verbs.
+- 2 to 5 tabs on mobile; if you need more, review the information architecture.
+
+## Accessibility
+
+- Follows the WAI-ARIA Tabs pattern: `tablist`, `tab` with `aria-selected` and `aria-controls`, and `tabpanel` with `aria-labelledby`.
+- Tab moves into the selected tab and then to the panel. Left and right arrows change tab (wrapping), Home and End go to the first and last, and disabled tabs are skipped.
+- Name the bar with `aria-label`.
+- Selection does not rely on colour alone: the text turns bold and the indicator appears.
