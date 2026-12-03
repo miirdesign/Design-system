@@ -1,0 +1,80 @@
+/* Figma: Modal. 328 on mobile (min 328), up to 440 on wider screens; space-5 padding, space-4 gaps, radius-lg, shadow-lg. */
+.root {
+  box-sizing: border-box;
+  width: calc(100vw - var(--space-4) * 2);
+  max-width: calc(var(--space-8) * 9 + var(--space-2));
+  max-height: calc(100dvh - var(--space-4) * 2);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-default);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  overflow: hidden;
+}
+
+.root::backdrop {
+  background: var(--color-overlay-scrim);
+}
+
+.root[open] {
+  display: flex;
+  animation: enter var(--motion-duration-base) var(--motion-easing-enter);
+}
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-height: 100%;
+  padding: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The close button's 48px hit area must not push the title down. */
+.header > :last-child {
+  margin-block: calc(var(--space-1) * -1);
+}
+
+.body {
+  min-height: 0;
+  overflow-y: auto;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[open] {
+    animation: none;
+  }
+}

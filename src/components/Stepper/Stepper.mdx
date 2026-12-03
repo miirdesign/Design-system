@@ -1,0 +1,43 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Stepper.stories'
+
+{/* Guía en español. La versión en inglés está en Stepper.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Muestra el avance en una tarea dividida en pasos. Basado en los indicadores de progreso de Material y Carbon.</Subtitle>
+
+<Canvas of={Stories.Mobile} />
+<Controls />
+
+## Cuándo usarlo
+
+- En procesos de 3 a 5 pasos en orden: alta, compra, configuración.
+
+### Cuándo no usarlo
+
+- **Para navegar entre secciones libres**: usa `Tabs`.
+- **Para una carga**: usa `ProgressBar`.
+
+## Variantes
+
+- **Mobile** (por defecto): contador, nombre del paso actual, barra segmentada y el paso siguiente.
+- **Desktop**: todos los pasos en fila, con círculos de 32px unidos por conectores de 2px. Necesita sitio para los nombres: en pantallas estrechas usa Mobile.
+
+<Canvas of={Stories.Desktop} />
+
+## Estados del paso
+
+- **Completado** (círculo primario con marca), **actual** (borde primario y negrita) y **pendiente** (borde gris, texto secundario).
+
+## Contenido
+
+- Nombres de paso cortos, uno o dos sustantivos: «Datos», «Revisión», «Confirmación».
+
+## Accesibilidad
+
+- El paso actual lleva `aria-current="step"`.
+- En Desktop, los pasos completados añaden un texto oculto («completado», tradúcelo con `completeLabel`).
+- En Mobile el contador está en texto; la barra es decorativa. Traduce `counterLabel` y `nextLabel`.

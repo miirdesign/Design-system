@@ -1,0 +1,98 @@
+/* Figma: Sidebar + Sidebar Item. 260 wide, space-4 padding, space-1 gaps, 1px border; 48px items, radius-md. */
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: min(calc(var(--space-8) * 5 + var(--space-5) - var(--space-1)), 100%);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  overflow-y: auto;
+}
+
+.header {
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.section + .section,
+.header + .section {
+  margin-top: var(--space-2);
+}
+
+.sectionTitle {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.item:hover:not([aria-disabled='true']) {
+  background: var(--color-bg-hover);
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 calc(var(--space-1) / 2) var(--color-focus-ring);
+}
+
+.current {
+  background: var(--color-bg-selected);
+}
+
+.item[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--color-icon-primary);
+}
+
+.item[aria-disabled='true'] .icon {
+  color: var(--color-icon-disabled);
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,44 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Modal.stories'
+
+{/* Guía en español. La versión en inglés está en Modal.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Pide una decisión o muestra información crítica por encima de la página. Basado en los modales de Carbon y Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para confirmar una acción importante o destructiva: «¿Eliminar el elemento?».
+- Para una tarea corta que no debe perder el contexto de la página.
+
+### Cuándo no usarlo
+
+- **Para avisos que no necesitan respuesta**: usa `Toast` o `Alert`.
+- **Para acciones de un elemento en móvil**: usa `BottomSheet`.
+- **Para formularios largos**: usa una pantalla o `Drawer`.
+
+## Anatomía
+
+1. **Título** en Heading H4 y botón de cerrar.
+2. **Mensaje** en Body M.
+3. **Botones**: el secundario primero y la acción principal al final (`Button` danger si destruye algo).
+
+## Comportamiento
+
+- Centrado, con 16px de margen en móvil y 440px como máximo. Si el mensaje no cabe, se desplaza.
+- Se cierra con Cerrar, Escape y, si `closeOnBackdrop` está activo, pulsando fuera. En confirmaciones, desactívalo para que un toque accidental no lo cierre.
+
+## Contenido
+
+- El título es la pregunta; el mensaje, la consecuencia. El botón repite el verbo: «Eliminar», no «Aceptar».
+
+## Accesibilidad
+
+- `<dialog>` con `showModal()`: atrapa el foco, deja la página inerte y devuelve el foco al botón que lo abrió.
+- El título lo nombra; si el mensaje es texto, también lo describe (`aria-describedby`).

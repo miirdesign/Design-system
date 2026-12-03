@@ -1,0 +1,47 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Calendar.stories'
+
+{/* English guidelines. The Spanish version (main) is Calendar.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Month grid to pick a date. Based on Material and Carbon date pickers (WAI-ARIA date picker pattern).</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- To pick a near date when seeing the month helps: bookings, deadlines.
+
+### When not to use
+
+- **For distant or known dates** (birth date): a date field is faster; use `FormField` with `<input type="date">`.
+
+## Anatomy
+
+1. **Header**: month and year, with previous and next month buttons.
+2. **Weekdays** in Caption Medium.
+3. **Days**: 40px circles.
+
+## Day states
+
+- **Default**, **hover**, **today** (primary border), **selected** (primary fill), **outside the month** (secondary text), **disabled** and **focus**.
+
+<Canvas of={Stories.WithLimits} />
+
+## Behaviour
+
+- Always 6 weeks, so the height does not change between months.
+- 328px minimum block; each cell is a seventh of the width (44px at 328) and 48px tall.
+- Month and day names follow `locale`; weeks start on Monday (`weekStartsOn`).
+- Limit dates with `min`, `max` or `isDateDisabled`.
+
+## Accessibility
+
+- It is a `grid`: Tab moves into the focused day. Arrows move a day or a week, Home and End go to the start and end of the week, and Page Up and Page Down change month.
+- Each day is named by its full date; today has `aria-current="date"` and the selected one `aria-selected`.
+- The month is announced when it changes (`aria-live`).
+- Cells are 44px wide at 328px: seven 48px columns do not fit the smallest screen. They are 48px tall.

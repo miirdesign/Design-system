@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
-import { Accordion, AccordionItem, Breadcrumb, Card, Divider, EmptyState, FormField, Loader, SkeletonCard, Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, ProgressBar, Radio, RadioGroup, RangeSlider, Search, SegmentedControl, Select, Slider, Tab, TabList, TabPanel, Tabs, TextLink, Textarea, Toast, Toggle, Tooltip, TopAppBar } from '.'
+import { Accordion, AccordionItem, Breadcrumb, Calendar, Card, Pagination, Stepper, Table, Divider, EmptyState, FormField, Loader, SkeletonCard, Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, ProgressBar, Radio, RadioGroup, RangeSlider, Search, SegmentedControl, Select, Slider, Tab, TabList, TabPanel, Tabs, TextLink, Textarea, Toast, Toggle, Tooltip, TopAppBar } from '.'
 
 const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
 const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
@@ -334,6 +334,23 @@ export const ContentAndStructure: Story = {
       <FormField label={WORD} helper={LONG}>
         <input type="date" style={{ minWidth: 0, maxWidth: '100%' }} />
       </FormField>
+    </>
+  ),
+  play: check,
+}
+
+export const DataAndNavigation: Story = {
+  render: () => (
+    <>
+      <Pagination page={5} totalPages={10} onPageChange={() => {}} />
+      <Stepper steps={['Datos', WORD, 'Confirmación']} current={1} />
+      <Table
+        caption={WORD}
+        columns={[{ key: 'a', header: 'Columna A' }, { key: 'b', header: 'Columna B' }]}
+        rows={[{ id: '1', a: LONG, b: WORD }]}
+        getRowId={(r) => r.id}
+      />
+      <Calendar today={new Date(2026, 10, 22)} />
     </>
   ),
   play: check,

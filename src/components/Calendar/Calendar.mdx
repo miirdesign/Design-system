@@ -1,0 +1,47 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Calendar.stories'
+
+{/* Guía en español. La versión en inglés está en Calendar.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Cuadrícula mensual para elegir una fecha. Basado en los selectores de fecha de Material y Carbon (patrón date picker de WAI-ARIA).</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para elegir una fecha cercana cuando ver el mes ayuda: reservas, plazos.
+
+### Cuándo no usarlo
+
+- **Para fechas lejanas o conocidas** (nacimiento): un campo de fecha es más rápido; usa `FormField` con `<input type="date">`.
+
+## Anatomía
+
+1. **Cabecera**: mes y año, con botones de mes anterior y siguiente.
+2. **Días de la semana** en Caption Medium.
+3. **Días**: círculos de 40px.
+
+## Estados del día
+
+- **Normal**, **hover**, **hoy** (borde primario), **seleccionado** (relleno primario), **fuera del mes** (texto secundario), **deshabilitado** y **foco**.
+
+<Canvas of={Stories.WithLimits} />
+
+## Comportamiento
+
+- Siempre 6 semanas, para que el alto no cambie entre meses.
+- Bloque de 328px como mínimo; cada celda mide un séptimo del ancho (44px a 328) y 48px de alto.
+- Nombres de mes y día según `locale`; la semana empieza en lunes (`weekStartsOn`).
+- Limita las fechas con `min`, `max` o `isDateDisabled`.
+
+## Accesibilidad
+
+- Es un `grid`: Tab entra en el día enfocado. Las flechas mueven un día o una semana, Inicio y Fin van al principio y al final de la semana, y RePág y AvPág cambian de mes.
+- Cada día tiene su fecha completa como nombre; hoy lleva `aria-current="date"` y el seleccionado `aria-selected`.
+- El mes se anuncia al cambiar (`aria-live`).
+- Las celdas miden 44px de ancho en 328px: siete columnas de 48px no caben en la pantalla mínima. El alto sí es de 48px.

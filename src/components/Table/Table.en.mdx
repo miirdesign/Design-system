@@ -1,0 +1,43 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Table.stories'
+
+{/* English guidelines. The Spanish version (main) is Table.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Shows structured data in rows and columns. Based on Carbon data table and Atlassian dynamic table.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- For data compared by column: documents, users, orders.
+
+### When not to use
+
+- **On mobile with little data per item**: use `ListItem` or `Card`.
+- **For layout**: a table is for data only.
+
+## Anatomy
+
+1. **Title** (`caption`), visible or hidden.
+2. **Header** with a subtle background, Body S Bold text and an optional sort button.
+3. 48px **rows** with a bottom border; selected ones in lilac.
+
+## Behaviour
+
+- Fills its container. When the columns do not fit, the table scrolls sideways inside its frame.
+- The table does not sort: it reports `onSortChange` and you pass the sorted rows.
+- Align numbers to the end (`align: 'end'`).
+
+<Canvas of={Stories.Narrow} />
+
+## Accessibility
+
+- Native `<table>` with `caption` and `th scope="col"`.
+- Sortable columns have `aria-sort` and a button in the header.
+- The scrolling frame is a named region that takes focus, so it can be scrolled with the keyboard.
+- `selectedRowIds` only changes the colour: add a `Checkbox` column so the selection is announced.

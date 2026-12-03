@@ -1,0 +1,44 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Modal.stories'
+
+{/* English guidelines. The Spanish version (main) is Modal.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Asks for a decision or shows critical information above the page. Based on Carbon and Atlassian modals.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- To confirm an important or destructive action: "Delete item?".
+- For a short task that should keep the page context.
+
+### When not to use
+
+- **For notices that need no answer**: use `Toast` or `Alert`.
+- **For an item's actions on mobile**: use `BottomSheet`.
+- **For long forms**: use a screen or a `Drawer`.
+
+## Anatomy
+
+1. **Title** in Heading H4 and a close button.
+2. **Message** in Body M.
+3. **Buttons**: the secondary first and the main action last (a danger `Button` when it destroys something).
+
+## Behaviour
+
+- Centred, with 16px margins on mobile and 440px at most. The message scrolls when it does not fit.
+- Closes with Close, Escape and, when `closeOnBackdrop` is on, a tap outside. Turn that off for confirmations so a stray tap does not dismiss them.
+
+## Content
+
+- The title is the question; the message, the consequence. The button repeats the verb: "Delete", not "OK".
+
+## Accessibility
+
+- `<dialog>` with `showModal()`: it traps focus, makes the page inert and returns focus to the button that opened it.
+- The title names it; when the message is text it also describes it (`aria-describedby`).

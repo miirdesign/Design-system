@@ -1,0 +1,42 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Pagination.stories'
+
+{/* English guidelines. The Spanish version (main) is Pagination.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Moves between the pages of a long list or table. Based on Carbon and Atlassian pagination.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- For lists or tables with many results where people need to know which page they are on.
+
+### When not to use
+
+- **For content read continuously on mobile**: use progressive loading ("Show more").
+- **For process steps**: use `Stepper`.
+
+## Anatomy
+
+1. **Previous** and **next**: 20px arrows.
+2. **Pages**: 40px boxes with a border; the current one in primary.
+3. **Ellipsis** when pages are hidden.
+
+## Behaviour
+
+- At most 5 page slots (1 2 3 … 10), so the whole row fits in 328px.
+- Previous and next are disabled at the ends.
+- Boxes sit 8px apart so each keeps its own 48px touch target.
+
+<Canvas of={Stories.Middle} />
+
+## Accessibility
+
+- It is a named `nav` (`aria-label`, localise it). The current page has `aria-current="page"`.
+- Every button has a full name ("Page 2"): localise it with `pageLabel`, `previousLabel` and `nextLabel`.
+- The ellipsis is decorative.

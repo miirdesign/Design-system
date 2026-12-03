@@ -1,0 +1,131 @@
+/* Figma: Stepper + Step. Mobile: counter, current step, 4px segmented progress, next step (328 block).
+   Desktop: 32px circles joined by 2px connectors. */
+.root {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+.mobile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: min(var(--layout-content-min), 100%);
+}
+
+.counter,
+.next {
+  color: var(--color-text-secondary);
+}
+
+.currentName,
+.next,
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.segment {
+  flex: 1 1 0;
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-border-input);
+}
+
+.done {
+  background: var(--color-primary-default);
+}
+
+.desktop {
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Connector before every step but the first: primary when the previous step is done. */
+.step + .step::before {
+  content: '';
+  flex: 1 1 var(--space-5);
+  min-width: var(--space-2);
+  order: -1;
+  height: calc(var(--space-1) / 2);
+  margin-inline-end: var(--space-1);
+  background: var(--color-border-default);
+}
+
+.step:not(:first-child) {
+  flex: 1 1 0;
+}
+
+.complete + .step::before {
+  background: var(--color-primary-default);
+}
+
+.circle {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: calc(var(--space-1) / 2) solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-default);
+  color: var(--color-text-secondary);
+}
+
+.circle svg {
+  width: calc(var(--space-4) + var(--space-1) / 2);
+  height: calc(var(--space-4) + var(--space-1) / 2);
+}
+
+.complete .circle {
+  border-color: var(--color-primary-default);
+  background: var(--color-primary-default);
+  color: var(--color-text-on-primary);
+}
+
+.current .circle {
+  border-color: var(--color-primary-default);
+  color: var(--color-primary-default);
+}
+
+.upcoming .circle {
+  border-width: 1px;
+}
+
+.upcoming .label {
+  color: var(--color-text-secondary);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

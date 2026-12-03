@@ -1,0 +1,41 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Sidebar.stories'
+
+{/* Guía en español. La versión en inglés está en Sidebar.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Navegación vertical entre las secciones de una app en tablet y escritorio. Basado en la side nav de Carbon y la navegación lateral de Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- En apps con muchas secciones, en pantallas de tablet o mayores.
+
+### Cuándo no usarlo
+
+- **En móvil**: usa `BottomNavigation`, o un `Drawer` con la misma lista.
+- **Con 2 a 5 secciones en web**: basta con `Navbar`.
+
+## Anatomía
+
+1. **Cabecera** opcional: la persona usuaria, el espacio de trabajo…
+2. **Secciones** (`SidebarSection`) con título en Caption Medium.
+3. **Elementos** (`SidebarItem`): 48px de alto, icono de 20px; el actual con fondo lila y negrita.
+
+## Estados
+
+- **Normal**, **hover**, **actual**, **foco** y **deshabilitado**.
+
+## Comportamiento
+
+- 260px de ancho y todo el alto disponible; si no cabe, se desplaza.
+
+## Accesibilidad
+
+- Es un `nav` con nombre (`aria-label`, tradúcelo). Cada sección es una lista nombrada por su título.
+- La sección actual lleva `aria-current="page"`; las deshabilitadas, `aria-disabled`.
