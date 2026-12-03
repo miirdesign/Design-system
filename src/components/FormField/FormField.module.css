@@ -1,0 +1,59 @@
+/* Figma: Form field and Field Group. 328 block (min 328); Body/S/Medium label, Caption helper. */
+.root,
+.group {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: min(var(--layout-content-min), 100%);
+  font-family: var(--font-family-body);
+}
+
+.root {
+  gap: var(--space-1);
+}
+
+.group {
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label,
+.legend {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.legend {
+  /* A legend does not take the fieldset's gap; this keeps the same rhythm. */
+  margin-bottom: var(--space-3);
+}
+
+.required {
+  color: var(--color-danger-text);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.root[data-invalid] .message {
+  color: var(--color-danger-text);
+}
+
+.errorIcon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-icon-danger);
+}

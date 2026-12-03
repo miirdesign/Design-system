@@ -1,0 +1,68 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as BannerStories from './Banner.stories'
+import { Banner } from './Banner'
+import { TextLink } from '../TextLink'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Banner.en.mdx: mantén las dos iguales. */}
+
+<Meta of={BannerStories} />
+
+<Title />
+
+<Subtitle>Un aviso a todo el ancho, pegado a la parte superior de la página, para algo que afecta a todo el producto. Basado en Banner de Atlassian.</Subtitle>
+
+<Canvas of={BannerStories.Info} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para avisos globales: mantenimiento programado, una cuenta suspendida, un pago pendiente.
+- Para un anuncio importante del producto (`brand`).
+
+### Cuándo no usarlo
+
+- **Para un mensaje de una sección o del resultado de una acción**: usa `Alert`.
+- **Para una confirmación breve que desaparece sola**: usa `Toast`.
+- Muestra **un solo banner a la vez**.
+
+## Anatomía
+
+1. **Icono**: indica el estado; es decorativo.
+2. **Mensaje** (`children`): una frase.
+3. **Acción** (`action`, opcional): un `TextLink` de tamaño S.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'info', example: <Banner status="info">Mantenimiento el domingo.</Banner>, use: 'Información que afecta a todo el producto.' },
+    { name: 'warning', example: <Banner status="warning">Tu tarjeta caduca pronto.</Banner>, use: 'Algo dará problemas si no se actúa.' },
+    { name: 'danger', example: <Banner status="danger">Cuenta suspendida.</Banner>, use: 'Algo bloquea el uso del producto.' },
+    { name: 'brand', example: <Banner status="brand">Nueva función disponible.</Banner>, use: 'Anuncios y novedades.' },
+  ]}
+/>
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un mensaje de una frase y una acción que lo resuelve.">
+    <Banner status="danger" action={<TextLink size="S" href="#">Pagar ahora</TextLink>}>Tu cuenta está suspendida.</Banner>
+  </Do>
+  <Dont caption="Un banner para algo que solo afecta a una sección: usa Alert.">
+    <Banner status="info">Has guardado el formulario.</Banner>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Una frase corta que dice qué pasa y, si aplica, cuándo.
+- El enlace dice adónde lleva: **Pagar ahora**, **Más información**.
+
+## Accesibilidad
+
+- `danger` y `warning` usan `role="alert"`; `info` y `brand`, `role="status"`.
+- El estado no depende solo del color: lo explican el icono y el texto.
+- En `brand`, el enlace toma el color del texto del banner para mantener el contraste.
+- El banner ocupa al menos 48px de alto y el texto se parte en varias líneas en pantallas estrechas.

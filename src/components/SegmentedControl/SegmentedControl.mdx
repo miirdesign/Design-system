@@ -1,0 +1,64 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SegmentedControlStories from './SegmentedControl.stories'
+import { SegmentedControl } from './SegmentedControl'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en SegmentedControl.en.mdx: mantén las dos iguales. */}
+
+<Meta of={SegmentedControlStories} />
+
+<Title />
+
+<Subtitle>Elige una opción entre 2 y 5 para cambiar una vista o un modo. Basado en Content switcher de Carbon y el control segmentado de iOS.</Subtitle>
+
+<Canvas of={SegmentedControlStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para cambiar cómo se ve el mismo contenido: **Día / Semana / Mes**, **Lista / Cuadrícula**.
+
+### Cuándo no usarlo
+
+- **Para navegar entre secciones con contenido distinto**: usa `Tabs`.
+- **Para opciones de un formulario que se envía**: usa `Radio`.
+- **Con más de cinco opciones**: usa `Select`.
+
+## Anatomía
+
+1. **Contenedor**: fondo sutil, borde y 4px de padding.
+2. **Segmentos**: todos del mismo ancho; el seleccionado lleva fondo lila, borde primario y texto en negrita.
+
+## Estados
+
+- **Normal**, **hover**, **seleccionado**, **foco** (borde azul de 2px) y **deshabilitado** (una opción o todo el control).
+
+<Canvas of={SegmentedControlStories.DisabledOption} />
+
+## Comportamiento
+
+- Ocupa el ancho del contenedor, con 328px como mínimo; los segmentos se reparten el espacio.
+- El cambio se aplica al momento, sin botón de confirmar.
+- Funciona solo (`defaultValue`, por defecto la primera opción) o controlado (`value` y `onValueChange`).
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Opciones cortas y del mismo tipo.">
+    <SegmentedControl aria-label="Vista" options={[{ value: 'l', label: 'Lista' }, { value: 'g', label: 'Cuadrícula' }]} />
+  </Do>
+  <Dont caption="Textos largos: se cortan y no se entienden.">
+    <SegmentedControl aria-label="Orden" options={[{ value: 'a', label: 'Más recientes primero' }, { value: 'b', label: 'Más antiguos primero' }]} />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Una o dos palabras por opción, con la misma forma: todos sustantivos o todos adjetivos.
+
+## Accesibilidad
+
+- Es un `radiogroup` con radios nativos: Tab entra y sale del grupo y las flechas cambian la opción.
+- Dale nombre con `aria-label` o `aria-labelledby`.
+- La selección no depende solo del color: el texto pasa a negrita y el segmento tiene borde.
+- Cada segmento tiene un área táctil de 48px.

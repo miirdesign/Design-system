@@ -1,0 +1,55 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ToastStories from './Toast.stories'
+
+{/* Guía en español. La versión en inglés está en Toast.en.mdx: mantén las dos iguales. */}
+
+<Meta of={ToastStories} />
+
+<Title />
+
+<Subtitle>Mensaje breve y temporal sobre algo que la persona acaba de hacer. Basado en el snackbar de Material y el toast de Carbon.</Subtitle>
+
+<Canvas of={ToastStories.WithAction} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para confirmar una acción sin interrumpir: **Archivo eliminado**, **Cambios guardados**.
+- Para ofrecer deshacer justo después de la acción.
+
+### Cuándo no usarlo
+
+- **Para errores que hay que resolver o información que no se puede perder**: usa `Alert` o `Banner`.
+- **Para pedir una decisión**: usa `Modal` o `BottomSheet`.
+
+## Anatomía
+
+1. **Icono de estado** (20px).
+2. **Mensaje**: Body S.
+3. **Acción** opcional: texto en negrita, por ejemplo «Deshacer».
+4. **Cerrar**: icono de 20px con área táctil de 48px.
+
+## Estados
+
+- **Default** (información), **Success** y **Danger**. El fondo es inverso (oscuro en modo claro, claro en modo oscuro) para que destaque sobre la pantalla.
+
+<Canvas of={ToastStories.Danger} />
+
+## Comportamiento
+
+- Ocupa el ancho del contenedor, con 328px como mínimo.
+- Ponlo dentro de `ToastRegion`: una zona fija abajo, por encima de la navegación, que respeta el área segura.
+- Con `duration` se cierra solo. El tiempo se pausa mientras el puntero está encima o el foco dentro.
+- Si tiene acción, no le pongas `duration`: la persona necesita tiempo para pulsarla.
+
+## Contenido
+
+- Una frase corta en pasado: «Archivo eliminado», no «El archivo ha sido eliminado correctamente».
+- La acción, un verbo: «Deshacer», «Reintentar», «Ver».
+
+## Accesibilidad
+
+- Default y Success usan `role="status"` (se anuncian sin interrumpir); Danger usa `role="alert"`.
+- Monta `ToastRegion` una vez y déjala siempre en la página para que los lectores de pantalla anuncien los avisos nuevos.
+- El cierre automático se pausa con el puntero y el foco (WCAG 2.2.2).
+- El estado no depende solo del color: cada uno tiene su icono.

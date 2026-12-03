@@ -1,0 +1,37 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Skeleton.stories'
+
+{/* Guía en español. La versión en inglés está en Skeleton.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Forma gris que ocupa el lugar del contenido mientras carga. Basado en los skeleton states de Carbon.</Subtitle>
+
+<Canvas of={Stories.Shapes} />
+<Controls />
+
+## Cuándo usarlo
+
+- Al cargar una pantalla o una tarjeta cuya estructura ya conoces, para evitar saltos.
+
+### Cuándo no usarlo
+
+- **Para acciones cortas**: usa `Loader`.
+- **Si la estructura cambia mucho**: un esqueleto que no se parece al resultado confunde.
+
+## Variantes
+
+- **Text** (línea de 14px), **Circle** (avatar de 40px) y **Rectangle** (bloque de 120px). Ajusta el tamaño con `width` y `height`.
+- **SkeletonCard**: avatar, dos líneas y un bloque, para tarjetas.
+
+<Canvas of={Stories.Card} />
+
+## Comportamiento
+
+- Late suavemente; con movimiento reducido se queda quieto.
+
+## Accesibilidad
+
+- Cada forma está oculta para los lectores de pantalla. Pon `aria-busy="true"` en la zona que carga, o usa `SkeletonCard`, que es un `status` con nombre.

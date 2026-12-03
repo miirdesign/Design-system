@@ -4,7 +4,8 @@
   align-items: stretch;
   gap: var(--space-1);
   width: 100%;
-  min-width: 0;
+  /* Figma: 328 px by default and minimum (--layout-content-min), never wider than its container. */
+  min-width: min(var(--layout-content-min), 100%);
   font-family: var(--font-family-body);
 }
 
@@ -51,7 +52,7 @@
 .select:focus-visible {
   outline: 0;
   border-color: var(--color-focus-ring);
-  box-shadow: var(--shadow-focus-ring);
+  box-shadow: var(--shadow-focus-border);
 }
 
 .root[data-invalid] .select {

@@ -1,0 +1,41 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Divider.stories'
+
+{/* Guía en español. La versión en inglés está en Divider.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Línea fina que separa grupos de contenido. Basado en los divisores de Material y Carbon.</Subtitle>
+
+<Canvas of={Stories.Horizontal} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para separar grupos de una lista, un menú o un formulario cuando el espacio en blanco no basta.
+- Con etiqueta, para separar alternativas: «o».
+
+### Cuándo no usarlo
+
+- **Entre todos los elementos de una lista**: `ListItem` ya tiene su separador.
+- **Para decorar**: si no separa grupos, sobra.
+
+## Anatomía
+
+1. **Línea** de 1px en `border/default`.
+2. **Etiqueta** opcional en Caption Medium, centrada entre dos líneas.
+
+## Variantes
+
+- **Horizontal**: ocupa el ancho del contenedor.
+- **Vertical**: ocupa el alto de la fila, con 48px como mínimo.
+- **Con etiqueta**: solo en horizontal.
+
+<Canvas of={Stories.WithLabel} />
+
+## Accesibilidad
+
+- Por defecto es un `separator`, con `aria-orientation`; la etiqueta le da nombre.
+- Con `decorative` se oculta a los lectores de pantalla: úsalo cuando la estructura ya separa los grupos.

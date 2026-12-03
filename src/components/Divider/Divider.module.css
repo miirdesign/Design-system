@@ -1,0 +1,40 @@
+/* Figma: Divider. 1px line in border/default; the label variant is Caption/Medium with space-3 gaps. */
+.root {
+  flex-shrink: 0;
+}
+
+.horizontal {
+  width: 100%;
+  min-width: 0;
+  height: 1px;
+  background: var(--color-border-default);
+}
+
+.vertical {
+  align-self: stretch;
+  width: 1px;
+  min-height: var(--size-touch-target);
+  background: var(--color-border-default);
+}
+
+.withLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: auto;
+  background: none;
+}
+
+.line {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--color-border-default);
+}
+
+.label {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+  text-align: center;
+}

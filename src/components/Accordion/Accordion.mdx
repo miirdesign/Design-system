@@ -1,0 +1,44 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Accordion.stories'
+
+{/* Guía en español. La versión en inglés está en Accordion.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Secciones que se abren y se cierran para mostrar contenido bajo demanda. Basado en los acordeones de Carbon y Atlassian.</Subtitle>
+
+<Canvas of={Stories.Item} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para contenido largo que la persona no necesita ver entero: preguntas frecuentes, detalles, ajustes avanzados.
+
+### Cuándo no usarlo
+
+- **Para contenido que casi todos necesitan**: muéstralo abierto.
+- **Para cambiar entre vistas del mismo nivel**: usa `Tabs`.
+
+## Anatomía
+
+1. **Cabecera**: título en Body M Bold y flecha de 20px; 56px de alto.
+2. **Contenido** en Body S (o Body M con `largeBody`).
+3. **Borde inferior** de 1px.
+
+## Estados
+
+- **Cerrado**, **abierto**, **hover** y **foco** (anillo azul de 2px dentro de la cabecera).
+
+<Canvas of={Stories.Group} />
+
+## Comportamiento
+
+- Cada sección se abre y cierra por separado. Para que solo haya una abierta, dales el mismo `name`.
+- Ocupa el ancho del contenedor, con 328px como mínimo.
+
+## Accesibilidad
+
+- Usa `<details>` y `<summary>` nativos: Intro y Espacio abren y cierran, los lectores de pantalla anuncian si está abierto, y la búsqueda del navegador abre la sección que contiene el texto.
+- La cabecera mide al menos 48px de alto.

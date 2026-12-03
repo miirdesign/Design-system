@@ -1,0 +1,46 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Card.stories'
+
+{/* English guidelines. The Spanish version (main) is Card.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Groups content and actions about one subject. Based on Material and Carbon cards.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- To show items people compare or browse: documents, projects, articles.
+
+### When not to use
+
+- **For long lists of simple items**: use `ListItem`.
+- **For a single block of text**: it needs no frame.
+
+## Anatomy
+
+1. Optional **image**, 160px tall.
+2. Optional **eyebrow**, usually a `Badge`.
+3. **Title** in Heading H5.
+4. **Description** in Body S, two lines at most.
+5. Optional **action**, usually a secondary S `Button`.
+
+## Behaviour
+
+- Fills its container, with a 328px minimum.
+- The image is cropped to fill its area (`object-fit: cover`).
+
+<Canvas of={Stories.TextOnly} />
+
+## Content
+
+- A short, specific title; the description adds to it, it does not repeat it.
+
+## Accessibility
+
+- It is an `article`. Set `headingLevel` so the title fits the page outline.
+- Give the image a useful `alt`, or `alt=""` when it is decorative.

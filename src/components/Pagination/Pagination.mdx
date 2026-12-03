@@ -1,0 +1,42 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Pagination.stories'
+
+{/* Guía en español. La versión en inglés está en Pagination.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Permite moverse entre las páginas de una lista o tabla larga. Basado en la paginación de Carbon y Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para listas o tablas con muchos resultados en las que la persona necesita saber en qué página está.
+
+### Cuándo no usarlo
+
+- **Para contenido que se lee de corrido en móvil**: usa carga progresiva («Ver más»).
+- **Para pasos de un proceso**: usa `Stepper`.
+
+## Anatomía
+
+1. **Anterior** y **siguiente**: flechas de 20px.
+2. **Páginas**: cajas de 40px con borde; la actual, en primario.
+3. **Puntos suspensivos** cuando se ocultan páginas.
+
+## Comportamiento
+
+- Como mucho 5 casillas de página (1 2 3 … 10), así la fila entera cabe en 328px.
+- Anterior y siguiente se desactivan en los extremos.
+- Las cajas están separadas 8px para que cada una tenga su área táctil de 48px.
+
+<Canvas of={Stories.Middle} />
+
+## Accesibilidad
+
+- Es un `nav` con nombre (`aria-label`, tradúcelo). La página actual lleva `aria-current="page"`.
+- Cada botón tiene un nombre completo («Página 2»): tradúcelo con `pageLabel`, `previousLabel` y `nextLabel`.
+- Los puntos suspensivos son decorativos.

@@ -1,0 +1,43 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Table.stories'
+
+{/* Guía en español. La versión en inglés está en Table.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Muestra datos estructurados en filas y columnas. Basado en la data table de Carbon y la dynamic table de Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para datos que se comparan por columnas: documentos, usuarios, pedidos.
+
+### Cuándo no usarlo
+
+- **En móvil con pocos datos por elemento**: usa `ListItem` o `Card`.
+- **Para maquetar**: una tabla es solo para datos.
+
+## Anatomía
+
+1. **Título** (`caption`), visible u oculto.
+2. **Cabecera** con fondo sutil, texto Body S Bold y botón de orden opcional.
+3. **Filas** de 48px con borde inferior; seleccionadas en lila.
+
+## Comportamiento
+
+- Ocupa el ancho del contenedor. Si las columnas no caben, la tabla se desplaza en horizontal dentro de su marco.
+- La tabla no ordena: avisa con `onSortChange` y tú pasas las filas ordenadas.
+- Alinea los números a la derecha (`align: 'end'`).
+
+<Canvas of={Stories.Narrow} />
+
+## Accesibilidad
+
+- `<table>` nativa con `caption` y `th scope="col"`.
+- Las columnas ordenables llevan `aria-sort` y un botón en la cabecera.
+- El marco con scroll es una región con nombre que recibe el foco, para poder desplazarla con el teclado.
+- `selectedRowIds` solo cambia el color: añade una columna de `Checkbox` para que la selección se anuncie.

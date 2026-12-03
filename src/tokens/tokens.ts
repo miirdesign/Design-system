@@ -22,12 +22,18 @@ export const primitives = {
   "neutral800": "#1c1c1c",
   "neutral900": "#121212",
   "ink50": "#f7f5fb",
+  "ink75": "#f1edf9",
+  "ink80": "#efeff2",
   "ink100": "#d9d4e6",
+  "ink150": "#dddae3",
   "ink200": "#e8e2f7",
   "ink400": "#8c85a3",
   "ink500": "#7b7590",
   "ink600": "#3a3253",
+  "ink650": "#3a3548",
   "ink700": "#2a2140",
+  "ink750": "#241d36",
+  "ink775": "#26222f",
   "ink800": "#1e1830",
   "ink850": "#1a1429",
   "ink900": "#14101f",
@@ -53,7 +59,13 @@ export const primitives = {
   "info400": "#6db4f5",
   "info600": "#0b63b5",
   "info800": "#0a4f91",
-  "info900": "#112a44"
+  "info900": "#112a44",
+  "purple300": "#c9a6f0",
+  "purple700": "#5b2d91",
+  "blue400": "#4da3ff",
+  "blue500": "#1a73e8",
+  "alphaInk90050": "#14101f80",
+  "alphaBlack65": "#000000a6"
 } as const
 
 export const colors = {
@@ -79,7 +91,7 @@ export const colors = {
     "primaryHover": "#5b30b0",
     "primaryActive": "#4a2599",
     "primaryTint": "#f3eefd",
-    "focusRing": "#6d3fc7",
+    "focusRing": "#1a73e8",
     "successFg": "#1b7a43",
     "successBg": "#e6f6ec",
     "successText": "#14633a",
@@ -130,7 +142,7 @@ export const colors = {
     "primaryHover": "#c5aef8",
     "primaryActive": "#d3c0fa",
     "primaryTint": "#2a2147",
-    "focusRing": "#b596f5",
+    "focusRing": "#4da3ff",
     "successFg": "#5fd08a",
     "successBg": "#12301f",
     "successText": "#8ee0ac",
@@ -200,6 +212,7 @@ export const motion = {
 } as const
 
 export const layout = {
+  "breakpointXs": 360,
   "breakpointSm": 640,
   "breakpointMd": 768,
   "breakpointLg": 1024,
@@ -209,11 +222,13 @@ export const layout = {
   "gridMarginTablet": 32,
   "gridMarginDesktop": 64,
   "gridGutterMobile": 16,
+  "gridGutterTablet": 24,
   "gridGutterDesktop": 24,
   "gridColumnsMobile": 4,
   "gridColumnsTablet": 8,
   "gridColumnsDesktop": 12,
-  "containerMax": 1280
+  "containerMax": 1280,
+  "contentMin": 328
 } as const
 
 export const typography = {

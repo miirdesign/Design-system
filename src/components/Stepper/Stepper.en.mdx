@@ -1,0 +1,43 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Stepper.stories'
+
+{/* English guidelines. The Spanish version (main) is Stepper.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Shows progress through a task split into steps. Based on Material and Carbon progress indicators.</Subtitle>
+
+<Canvas of={Stories.Mobile} />
+<Controls />
+
+## When to use
+
+- In processes of 3 to 5 ordered steps: sign-up, checkout, setup.
+
+### When not to use
+
+- **To move between free sections**: use `Tabs`.
+- **For loading**: use `ProgressBar`.
+
+## Variants
+
+- **Mobile** (default): counter, current step name, segmented bar and the next step.
+- **Desktop**: every step in a row, with 32px circles joined by 2px connectors. It needs room for the names: on narrow screens use Mobile.
+
+<Canvas of={Stories.Desktop} />
+
+## Step states
+
+- **Complete** (primary circle with a check), **current** (primary border and bold) and **upcoming** (grey border, secondary text).
+
+## Content
+
+- Short step names, one or two nouns: "Details", "Review", "Confirmation".
+
+## Accessibility
+
+- The current step has `aria-current="step"`.
+- On Desktop, complete steps add hidden text ("complete", localise it with `completeLabel`).
+- On Mobile the counter is text; the bar is decorative. Localise `counterLabel` and `nextLabel`.

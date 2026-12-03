@@ -1,0 +1,70 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ProgressBarStories from './ProgressBar.stories'
+import { ProgressBar } from './ProgressBar'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en ProgressBar.en.mdx: mantén las dos iguales. */}
+
+<Meta of={ProgressBarStories} />
+
+<Title />
+
+<Subtitle>Muestra cuánto ha avanzado una tarea, como una subida o una descarga. Basado en Progress bar de Carbon.</Subtitle>
+
+<Canvas of={ProgressBarStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para tareas de más de unos segundos en las que se conoce el avance (`value`).
+- Sin `value`, para tareas cuyo final no se conoce (indeterminada).
+
+### Cuándo no usarlo
+
+- **Para esperas cortas** (menos de 1 segundo): no muestres nada o usa un loader.
+- **Para pasos de un formulario**: usa un stepper.
+
+## Anatomía
+
+1. **Etiqueta** (`label`): qué está pasando.
+2. **Valor** (`showValue`): el porcentaje.
+3. **Pista** y **relleno**: 8px de alto.
+4. **Texto de ayuda** (`helperText`, opcional): detalle o error.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'default', example: <ProgressBar label="Subiendo" value={60} />, use: 'Mientras la tarea avanza.' },
+    { name: 'success', example: <ProgressBar label="Subido" value={100} status="success" />, use: 'Cuando termina bien.' },
+    { name: 'danger', example: <ProgressBar label="Error" value={60} status="danger" helperText="No se ha podido subir." />, use: 'Cuando falla; explica el error debajo.' },
+  ]}
+/>
+
+## Comportamiento
+
+- Ocupa el ancho del contenedor, con 328px como mínimo.
+- La barra indeterminada se desliza en bucle; con «reducir movimiento» se queda quieta y atenuada.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Una etiqueta que dice qué pasa y un detalle útil.">
+    <ProgressBar label="Subiendo fotos" value={2} max={5} helperText="2 de 5 archivos" />
+  </Do>
+  <Dont caption="Una barra sin etiqueta: no se sabe qué está cargando.">
+    <ProgressBar aria-label="Progreso" value={40} showValue={false} />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Etiquetas en gerundio: **Subiendo archivo**, **Descargando**.
+- En error, di qué ha fallado y qué hacer: **No se ha podido subir. Inténtalo de nuevo.**
+
+## Accesibilidad
+
+- Usa `role="progressbar"` con `aria-valuenow`, `aria-valuemax` y el porcentaje en `aria-valuetext`.
+- La etiqueta visible da el nombre; `helperText` es la descripción.
+- El estado no depende solo del color: acompáñalo de un texto como «Completado» o el error.

@@ -1,0 +1,41 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Breadcrumb.stories'
+
+{/* English guidelines. The Spanish version (main) is Breadcrumb.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Shows where the page sits in the hierarchy and links to the levels above. Based on Carbon and Atlassian breadcrumbs.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- In structures deeper than two levels, mostly on tablet and desktop.
+
+### When not to use
+
+- **In mobile apps with a top bar**: the `TopAppBar` back button does that job.
+- **In step-by-step flows**: use `Stepper`.
+
+## Anatomy
+
+1. **Links** to the levels above (Link S).
+2. **Separator**: 16px chevron.
+3. **Current page** in Body S Bold, not a link.
+
+## Behaviour
+
+- Above 5 levels (`maxItems`), the middle ones collapse into "…"; pressing it shows them all.
+- When it does not fit, it wraps onto the next line.
+
+<Canvas of={Stories.Collapsed} />
+
+## Accessibility
+
+- It is a named `nav` (`aria-label`, localise it) with an ordered list.
+- The current page has `aria-current="page"`.
+- Links and the "…" button have a 48px touch target; the separator is decorative.

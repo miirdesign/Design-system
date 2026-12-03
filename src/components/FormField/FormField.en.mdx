@@ -1,0 +1,46 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './FormField.stories'
+
+{/* English guidelines. The Spanish version (main) is FormField.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Label, helper and error around a control that has none of its own. Based on Atlassian Form field.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- For controls without their own label: a custom picker, a native `<input type="date">`, a third-party control.
+- `FieldGroup`, to group checkboxes or radios under one question.
+
+### When not to use
+
+- **With Input, Select or Textarea**: they already include label, helper and error.
+
+## Anatomy
+
+1. **Label** in Body S Medium, with a red asterisk when required.
+2. **Control** (the child).
+3. **Helper** in Caption; in error, the message with an icon.
+
+## States
+
+- **Default** and **error**.
+
+<Canvas of={Stories.Error} />
+
+<Canvas of={Stories.Group} />
+
+## Behaviour
+
+- Fills its container, with a 328px minimum.
+
+## Accessibility
+
+- Connects the label to the control (`id`) and passes `aria-describedby`, `aria-invalid` and `aria-required` to it.
+- The asterisk is visual; screen readers announce `aria-required`.
+- `FieldGroup` is a `fieldset` with a `legend`, and the helper describes it.

@@ -1,0 +1,56 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as DrawerStories from './Drawer.stories'
+
+{/* English guidelines. The Spanish version (main) is Drawer.mdx: keep both in sync. */}
+
+<Meta of={DrawerStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A panel that slides in from the side over the page, for filters, details or short forms. Based on Atlassian's Drawer.</Subtitle>
+
+<Canvas of={DrawerStories.OpenAndClose} />
+<Controls />
+
+## When to use
+
+- For list filters without leaving the list.
+- To view or edit an item's details while keeping the context.
+
+### When not to use
+
+- **To ask for an immediate decision** (confirm, delete): use `Modal`.
+- **On mobile, for actions from the bottom**: use `Bottom Sheet`.
+- **For long tasks**: use a page.
+
+## Anatomy
+
+1. **Header**: title (`title`) and close button.
+2. **Body** (`children`): scrolls when the content does not fit.
+3. **Footer** (`actions`, optional): buttons on the right, usually a secondary and a primary one.
+4. **Backdrop** (`overlay/scrim`): dims the page.
+
+## Variants
+
+- `side="right"` (default) or `side="left"`.
+- It is 400px wide and full height. On mobile it leaves a 40px strip of the backdrop visible (320px on a 360px screen), like the Device=Mobile variant in Figma.
+
+<Canvas of={DrawerStories.Left} />
+
+## Behaviour
+
+- It is controlled: you set `open` and close it in `onClose`.
+- `onClose` is called by the close button, Escape and a click on the backdrop. If closing could lose data, pass `closeOnBackdrop={false}`.
+- It slides in; there is no animation when people ask for reduced motion.
+
+## Content
+
+- A short title that says what is inside: **Filters**, **Order details**.
+- Localise `closeLabel` (default "Close").
+
+## Accessibility
+
+- It uses the native `<dialog>` with `showModal()`: the rest of the page becomes inert and focus cannot leave the panel.
+- `aria-labelledby` points at the title, an `h2`.
+- When it closes, focus returns to the element that opened it.
+- The close button has a 48px touch target.

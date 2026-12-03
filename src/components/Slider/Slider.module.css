@@ -1,0 +1,254 @@
+/* Figma: Slider. 328px by default (min 328), 4px track, 20px thumb, 48px touch height. */
+.root {
+  --thumb: var(--size-icon-md);
+  --rail: var(--space-1);
+  --fill: var(--color-primary-default);
+  --rail-bg: var(--color-border-input);
+  --thumb-bg: var(--color-bg-default);
+  --thumb-border: var(--color-primary-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: min(var(--layout-content-min), 100%);
+  font-family: var(--font-family-body);
+}
+
+.header,
+.minMax {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  min-width: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.value,
+.minMax {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--size-icon-lg);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  color: var(--color-icon-secondary);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* The track area: rail, ticks and inputs are stacked here. */
+.track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Positions use the thumb centre: it travels from thumb/2 to width - thumb/2. */
+.rail {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--rail);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--rail-bg);
+  transform: translateY(-50%);
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--start));
+  width: calc((100% - var(--thumb)) * (var(--end) - var(--start)));
+  background: var(--fill);
+}
+
+/* Single slider: the fill starts at the left edge of the rail. */
+.fromStart::before {
+  left: 0;
+  width: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--end));
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
+  width: calc(var(--space-1) / 2);
+  height: calc(var(--space-1) / 2);
+  border-radius: var(--radius-full);
+  background: var(--color-icon-secondary);
+  transform: translate(-50%, -50%);
+}
+
+.tickOn {
+  background: var(--color-text-on-primary);
+}
+
+/* Native range input, 48px tall for touch, drawn without its own track. */
+.input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-touch-target);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--size-touch-target) - var(--thumb)) / 2);
+  border: 2px solid var(--thumb-border);
+  border-radius: var(--radius-full);
+  background: var(--thumb-bg);
+  transition:
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
+  appearance: none;
+}
+
+.input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid var(--thumb-border);
+  border-radius: var(--radius-full);
+  background: var(--thumb-bg);
+  transition:
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Hover: soft halo. Dragging: bigger thumb (24px) and 40px halo, like Figma. */
+.input:hover:not(:disabled)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 calc(var(--space-1) + var(--space-1) / 2) var(--color-primary-tint);
+}
+
+.input:hover:not(:disabled)::-moz-range-thumb {
+  box-shadow: 0 0 0 calc(var(--space-1) + var(--space-1) / 2) var(--color-primary-tint);
+}
+
+.dragging::-webkit-slider-thumb {
+  box-shadow: 0 0 0 calc(var(--space-2)) var(--color-primary-tint);
+  transform: scale(1.2);
+}
+
+.dragging::-moz-range-thumb {
+  box-shadow: 0 0 0 calc(var(--space-2)) var(--color-primary-tint);
+  transform: scale(1.2);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* Range: the inputs overlap, so only the thumbs take pointer events. */
+.rangeInput {
+  pointer-events: none;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.rangeInput::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+/* Value bubble above the thumb while dragging (Figma: Value label). */
+.bubble {
+  position: absolute;
+  bottom: calc(100% + var(--space-3));
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Disabled */
+.disabled {
+  --fill: var(--color-text-disabled);
+  --rail-bg: var(--color-border-disabled);
+  --thumb-bg: var(--color-bg-disabled);
+  --thumb-border: var(--color-border-disabled);
+}
+
+.disabled .label,
+.disabled .value,
+.disabled .minMax {
+  color: var(--color-text-disabled);
+}
+
+.disabled .icon {
+  color: var(--color-icon-disabled);
+}
+
+.disabled .input {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input::-webkit-slider-thumb {
+    transition: none;
+  }
+  .input::-moz-range-thumb {
+    transition: none;
+  }
+}

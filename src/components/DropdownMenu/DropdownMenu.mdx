@@ -1,0 +1,45 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './DropdownMenu.stories'
+
+{/* Guía en español. La versión en inglés está en DropdownMenu.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Lista de acciones u opciones que se abre desde un botón. Basado en los menús de Material y Atlassian (patrón menu button de WAI-ARIA).</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para acciones secundarias que no caben en pantalla: el botón «⋮» de una fila o tarjeta.
+- Para elegir una opción que cambia la vista al momento, como el orden (con `selected`).
+
+### Cuándo no usarlo
+
+- **Para un campo de formulario**: usa `Select`.
+- **En móvil con muchas acciones**: usa `BottomSheet`.
+
+## Anatomía
+
+1. **Botón** que lo abre.
+2. **Menú**: 240px, borde, sombra y radio de 8px.
+3. **Elementos** (`MenuItem`): 48px de alto, icono opcional de 20px y marca de selección.
+
+## Estados
+
+- **Normal**, **hover**, **seleccionado** (fondo lila y marca), **foco** y **deshabilitado**.
+
+<Canvas of={Stories.Selectable} />
+
+## Comportamiento
+
+- Al elegir un elemento se cierra y el foco vuelve al botón. También se cierra con Escape, Tab o pulsando fuera.
+
+## Accesibilidad
+
+- El botón lleva `aria-haspopup="menu"` y `aria-expanded`. El menú es un `menu` nombrado por el botón.
+- Flecha abajo o arriba en el botón abre el menú en el primer o el último elemento. Dentro, las flechas recorren los elementos (en bucle), Inicio y Fin van a los extremos y una letra salta al elemento que empieza por ella. Los deshabilitados se saltan.
+- Con `selected` los elementos son `menuitemradio` con `aria-checked`.

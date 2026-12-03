@@ -40,8 +40,8 @@
   box-shadow: var(--shadow-focus-ring);
 }
 
-/* Touch target: sm and md are drawn smaller than 44px, only the clickable area grows to the
-   WCAG 2.5.5 minimum (--size-touch-min = 44px). lg is already 48px.
+/* Touch target: sm and md are drawn smaller than 48px, only the clickable area grows to the
+   project's 48px (--size-touch-target), like the transparent area in Figma. lg is already 48px.
    The pseudo-element is absolute, so it does not affect layout; the focus ring stays on .root. */
 .sm,
 .md {
@@ -54,8 +54,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100%, var(--size-touch-min));
-  height: max(100%, var(--size-touch-min));
+  width: max(100%, var(--size-touch-target));
+  height: max(100%, var(--size-touch-target));
   transform: translate(-50%, -50%);
 }
 

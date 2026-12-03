@@ -16,6 +16,8 @@ export interface AlertProps extends Omit<ComponentPropsWithoutRef<'div'>, 'title
   title?: ReactNode
   /** Description text. */
   children?: ReactNode
+  /** Link below the description (Figma: Link), usually a `TextLink` with `size="S"` to the details or the fix. */
+  action?: ReactNode
   /** Shows a close button. */
   dismissible?: boolean
   /** Called when the close button is pressed; the alert then hides itself. */
@@ -63,6 +65,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
       status = 'info',
       title,
       children,
+      action,
       dismissible = false,
       onDismiss,
       dismissLabel = 'Dismiss',
@@ -88,6 +91,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
         <div className={styles.text}>
           {title ? <p className={styles.title}>{title}</p> : null}
           {children ? <div className={styles.description}>{children}</div> : null}
+          {action ? <div className={styles.action}>{action}</div> : null}
         </div>
         {dismissible ? (
           <IconButton

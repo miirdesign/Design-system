@@ -1,0 +1,37 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Skeleton.stories'
+
+{/* English guidelines. The Spanish version (main) is Skeleton.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Grey shape that holds the place of content while it loads. Based on Carbon skeleton states.</Subtitle>
+
+<Canvas of={Stories.Shapes} />
+<Controls />
+
+## When to use
+
+- When loading a screen or card whose structure you already know, to avoid layout jumps.
+
+### When not to use
+
+- **For short actions**: use `Loader`.
+- **When the structure varies a lot**: a skeleton that does not look like the result is confusing.
+
+## Variants
+
+- **Text** (14px line), **Circle** (40px avatar) and **Rectangle** (120px block). Set the size with `width` and `height`.
+- **SkeletonCard**: avatar, two lines and a block, for cards.
+
+<Canvas of={Stories.Card} />
+
+## Behaviour
+
+- It pulses gently; with reduced motion it stays still.
+
+## Accessibility
+
+- Each shape is hidden from screen readers. Set `aria-busy="true"` on the loading region, or use `SkeletonCard`, which is a named `status`.

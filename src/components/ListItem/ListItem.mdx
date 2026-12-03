@@ -1,0 +1,75 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ListItemStories from './ListItem.stories'
+import { List, ListItem } from './ListItem'
+import { UserIcon } from '../../icons'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en ListItem.en.mdx: mantén las dos iguales. */}
+
+<Meta of={ListItemStories} />
+
+<Title />
+
+<Subtitle>Una fila de una lista a todo el ancho: elemento inicial, título, texto de apoyo, valor y elemento final. Basado en las listas de Material.</Subtitle>
+
+<Canvas of={ListItemStories.Settings} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para listas de navegación (ajustes, menús de cuenta) o de contenido (contactos, archivos, mensajes).
+- Para una opción con un control al final, como un `Toggle`.
+
+### Cuándo no usarlo
+
+- **Para comparar datos en columnas**: usa una tabla.
+- **Para contenido con imagen grande y varias acciones**: usa una tarjeta.
+
+## Anatomía
+
+1. **Elemento inicial** (`leading`): un icono o un `Avatar`.
+2. **Título** (`children`).
+3. **Texto de apoyo** (`supportingText`, opcional): una segunda línea.
+4. **Valor** (`meta`, opcional): un dato corto, como un contador.
+5. **Elemento final** (`trailing`): un chevron si la fila navega, o un control.
+6. **Divisor** (`divider`): empieza a la altura del texto y llega al borde.
+
+## Tipos de fila
+
+- **Enlace** (`href`): toda la fila navega.
+- **Botón** (`onClick`): toda la fila hace una acción.
+- **Estática** (sin `href` ni `onClick`): para mostrar datos o llevar un control al final; solo el control es pulsable.
+
+## Estados
+
+- **Normal**, **hover**, **pulsado** (fondo lila), **foco** (anillo azul de 2px por dentro, porque la fila llega al borde de la pantalla) y **deshabilitado**.
+
+## Comportamiento
+
+- Ocupa todo el ancho del contenedor (360px en Figma, se estira a la pantalla).
+- Mide 72px con texto de apoyo y nunca menos de 48px.
+- Los textos largos pasan a la línea siguiente; la fila crece.
+- Envuelve las filas en `List`, que conserva la semántica de lista.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un chevron cuando la fila lleva a otra pantalla.">
+    <List><ListItem leading={<UserIcon />} href="#" trailing={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>}>Cuenta</ListItem></List>
+  </Do>
+  <Dont caption="Un botón dentro de una fila que ya es un enlace: dos destinos en el mismo sitio.">
+    <List><ListItem leading={<UserIcon />} href="#" meta="Editar">Cuenta</ListItem></List>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Títulos cortos que empiezan por lo importante: **Notificaciones**, no **Ajustes de las notificaciones**.
+- El texto de apoyo resume el valor actual: **Sonido y vibración**.
+
+## Accesibilidad
+
+- La fila es un `a` o un `button` nativo, según `href` u `onClick`, así que funciona con teclado y lector de pantalla.
+- `List` usa `role="list"` para que Safari no pierda la semántica al quitar las viñetas.
+- Los iconos son decorativos; si el elemento final es un control, debe tener su propio nombre accesible.
+- La fila mide al menos 48px de alto.

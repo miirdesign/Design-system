@@ -1,0 +1,86 @@
+/* Figma: Progress bar. 328px by default (min 328), 8px track. */
+.root {
+  --progress-fill: var(--color-primary-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: min(var(--layout-content-min), 100%);
+  font-family: var(--font-family-body);
+}
+
+.success {
+  --progress-fill: var(--color-success-fg);
+}
+
+.danger {
+  --progress-fill: var(--color-danger-fg);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  min-width: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.track {
+  position: relative;
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border-default);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--ratio));
+  background: var(--progress-fill);
+  transition: width var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* Indeterminate: a segment that slides along the track. */
+.indeterminate .fill {
+  width: 40%;
+  animation: slide calc(var(--motion-duration-slow) * 4) var(--motion-easing-standard) infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+.helper {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.danger .helper {
+  color: var(--color-danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+  .indeterminate .fill {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}

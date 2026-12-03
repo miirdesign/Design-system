@@ -1,0 +1,83 @@
+/* Figma: Loader. Spinner: border/default track with a primary arc. Dots: three primary dots. */
+.root {
+  --loader-size: var(--size-icon-lg);
+  --loader-stroke: 3px;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: var(--loader-size);
+  height: var(--loader-size);
+  vertical-align: middle;
+}
+
+.sm {
+  --loader-size: var(--size-icon-sm);
+  --loader-stroke: 2px;
+}
+
+.lg {
+  --loader-size: var(--space-7);
+  --loader-stroke: 4px;
+}
+
+.spinner {
+  border: var(--loader-stroke) solid var(--color-border-default);
+  border-top-color: var(--color-primary-default);
+  border-radius: var(--radius-full);
+  animation: spin calc(var(--motion-duration-slow) * 3) linear infinite;
+}
+
+.dot {
+  width: calc(var(--loader-size) / 4);
+  height: calc(var(--loader-size) / 4);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-default);
+  animation: pulse calc(var(--motion-duration-slow) * 4) var(--motion-easing-standard) infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: var(--motion-duration-slow);
+}
+
+.dot:nth-child(3) {
+  animation-delay: calc(var(--motion-duration-slow) * 2);
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Without motion it still reads as "busy": a slow fade instead of spinning. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: pulse calc(var(--motion-duration-slow) * 8) linear infinite;
+  }
+
+  .dot {
+    animation-duration: calc(var(--motion-duration-slow) * 8);
+  }
+}

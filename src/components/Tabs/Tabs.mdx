@@ -1,0 +1,52 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TabsStories from './Tabs.stories'
+
+{/* Guía en español. La versión en inglés está en Tabs.en.mdx: mantén las dos iguales. */}
+
+<Meta of={TabsStories} />
+
+<Title />
+
+<Subtitle>Cambia entre vistas de contenido relacionado del mismo nivel. Basado en las pestañas de Material y Carbon (patrón Tabs de WAI-ARIA).</Subtitle>
+
+<Canvas of={TabsStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para separar contenido del mismo nivel en una pantalla: **Todos / Documentos / Imágenes**.
+
+### Cuándo no usarlo
+
+- **Para cambiar cómo se ve el mismo contenido** (lista o cuadrícula): usa `SegmentedControl`.
+- **Para la navegación principal de la app**: usa `BottomNavigation`.
+- **Para pasos en orden**: usa `Stepper`.
+
+## Anatomía
+
+1. **Barra** (`TabList`): ocupa todo el ancho, con un borde inferior de 1px.
+2. **Pestaña** (`Tab`): 48px de alto, texto Body M.
+3. **Indicador**: línea primaria de 2px bajo la pestaña seleccionada.
+4. **Panel** (`TabPanel`): el contenido de la pestaña seleccionada.
+
+## Estados
+
+- **Normal**, **hover**, **seleccionada** (texto primario en negrita e indicador), **foco** (anillo azul de 2px por dentro) y **deshabilitada**.
+
+## Comportamiento
+
+- La barra va a sangre. Si las pestañas no caben, se desplaza en horizontal.
+- El cambio es inmediato: al mover el foco con las flechas también se selecciona la pestaña.
+- Funciona solo (`defaultValue`) o controlado (`value` y `onValueChange`).
+
+## Contenido
+
+- Una o dos palabras por pestaña, sin verbos.
+- Entre 2 y 5 pestañas en móvil; si hay más, revisa la arquitectura.
+
+## Accesibilidad
+
+- Sigue el patrón Tabs de WAI-ARIA: `tablist`, `tab` con `aria-selected` y `aria-controls`, y `tabpanel` con `aria-labelledby`.
+- Tab entra en la pestaña seleccionada y luego pasa al panel. Las flechas izquierda y derecha cambian de pestaña (en bucle), Inicio y Fin van a la primera y la última, y las deshabilitadas se saltan.
+- Dale nombre a la barra con `aria-label`.
+- La selección no depende solo del color: el texto pasa a negrita y aparece el indicador.

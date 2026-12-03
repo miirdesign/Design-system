@@ -1,0 +1,78 @@
+/* Figma: Pagination + Pagination Item. 40px boxes, radius-md, border/input; selected in primary.
+   Boxes sit 8px apart so each keeps its own 48px touch target: 7 items fit exactly in 328px. */
+.root {
+  min-width: 0;
+  font-family: var(--font-family-body);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+}
+
+button.item {
+  cursor: pointer;
+}
+
+button.item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  transform: translate(-50%, -50%);
+}
+
+button.item:hover:not(:disabled, .current) {
+  background: var(--color-bg-hover);
+}
+
+button.item:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.current {
+  border-color: var(--color-primary-default);
+  background: var(--color-primary-default);
+  color: var(--color-text-on-primary);
+}
+
+.item:disabled {
+  border-color: var(--color-border-disabled);
+  color: var(--color-icon-disabled);
+  cursor: not-allowed;
+}
+
+.ellipsis {
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.arrow svg {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}

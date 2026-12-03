@@ -1,0 +1,75 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ListItemStories from './ListItem.stories'
+import { List, ListItem } from './ListItem'
+import { UserIcon } from '../../icons'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* English guidelines. The Spanish version (main) is ListItem.mdx: keep both in sync. */}
+
+<Meta of={ListItemStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A full-width row of a list: leading element, title, supporting text, value and trailing element. Based on Material lists.</Subtitle>
+
+<Canvas of={ListItemStories.Settings} />
+<Controls />
+
+## When to use
+
+- For navigation lists (settings, account menus) or content lists (contacts, files, messages).
+- For an option with a control at the end, such as a `Toggle`.
+
+### When not to use
+
+- **To compare data in columns**: use a table.
+- **For content with a large image and several actions**: use a card.
+
+## Anatomy
+
+1. **Leading element** (`leading`): an icon or an `Avatar`.
+2. **Title** (`children`).
+3. **Supporting text** (`supportingText`, optional): a second line.
+4. **Value** (`meta`, optional): a short piece of data, such as a count.
+5. **Trailing element** (`trailing`): a chevron if the row navigates, or a control.
+6. **Divider** (`divider`): starts in line with the text and runs to the edge.
+
+## Row types
+
+- **Link** (`href`): the whole row navigates.
+- **Button** (`onClick`): the whole row performs an action.
+- **Static** (no `href` or `onClick`): shows data or holds a trailing control; only the control is pressable.
+
+## States
+
+- **Default**, **hover**, **pressed** (lilac background), **focus** (2px blue ring inside, because the row reaches the screen edge) and **disabled**.
+
+## Behaviour
+
+- Fills the container width (360px in Figma, stretches to the screen).
+- 72px tall with supporting text, never less than 48px.
+- Long text wraps; the row grows.
+- Wrap rows in `List`, which keeps list semantics.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="A chevron when the row leads to another screen.">
+    <List><ListItem leading={<UserIcon />} href="#" trailing={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>}>Account</ListItem></List>
+  </Do>
+  <Dont lang="en" caption="A button inside a row that is already a link: two targets in one place.">
+    <List><ListItem leading={<UserIcon />} href="#" meta="Edit">Account</ListItem></List>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Short titles that lead with what matters: **Notifications**, not **Notification settings**.
+- Supporting text sums up the current value: **Sound and vibration**.
+
+## Accessibility
+
+- The row is a native `a` or `button`, depending on `href` or `onClick`, so it works with keyboard and screen readers.
+- `List` uses `role="list"` so Safari keeps list semantics when bullets are removed.
+- Icons are decorative; if the trailing element is a control, it needs its own accessible name.
+- The row is at least 48px tall.

@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
-import { Alert, Avatar, AvatarGroup, Badge, Button, Checkbox, IconButton, Input, Radio, RadioGroup, Select, TextLink, Textarea, Toggle, Tooltip } from '.'
+import { Accordion, AccordionItem, Breadcrumb, Calendar, Card, Pagination, Stepper, Table, Divider, EmptyState, FormField, Loader, SkeletonCard, Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, ProgressBar, Radio, RadioGroup, RangeSlider, Search, SegmentedControl, Select, Slider, Tab, TabList, TabPanel, Tabs, TextLink, Textarea, Toast, Toggle, Tooltip, TopAppBar } from '.'
 
 const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
 const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
@@ -168,4 +168,190 @@ export const Tooltips: Story = {
     // The tooltip must never be wider than the viewport.
     await expect(r.width).toBeLessThanOrEqual(window.innerWidth)
   },
+}
+
+export const SearchFields: Story = {
+  render: () => (
+    <>
+      <Search label={LONG} defaultValue={WORD} clearLabel="Borrar búsqueda" />
+      <Search aria-label="Buscar" placeholder={LONG} />
+    </>
+  ),
+  play: check,
+}
+
+export const Banners: Story = {
+  render: () => (
+    <>
+      <Banner status="warning" action={<TextLink size="S" href="#">{LONG}</TextLink>}>{LONG}</Banner>
+      <Banner status="brand">{WORD}</Banner>
+    </>
+  ),
+  play: check,
+}
+
+export const FileUploaders: Story = {
+  render: () => (
+    <FileUploader label={LONG} hint={LONG} dropText={LONG} browseText={WORD}>
+      <FileUploaderItem name={`${WORD}.jpg`} status="uploading" progress={40} onRemove={() => {}} />
+      <FileUploaderItem name={`${WORD}.png`} status="error" error={LONG} onRemove={() => {}} />
+    </FileUploader>
+  ),
+  play: check,
+}
+
+/** Block components keep 328px (--layout-content-min) when a flex row squeezes them, and fill a wider container. */
+export const BlockMinWidth: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, width: 600 }}>
+      <div data-testid="squeezed" style={{ display: 'flex', width: 600 }}>
+        <Input label="Campo" />
+        <div style={{ flex: '0 0 400px' }} />
+      </div>
+      <div data-testid="wide" style={{ width: 600 }}>
+        <Alert status="info" title="Título">Descripción</Alert>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement)
+    await expect((c.getByTestId('squeezed').firstElementChild as HTMLElement).getBoundingClientRect().width).toBe(328)
+    await expect((c.getByTestId('wide').firstElementChild as HTMLElement).getBoundingClientRect().width).toBe(600)
+  },
+}
+
+export const Chips: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, minWidth: 0 }}>
+      <Chip defaultSelected>{LONG}</Chip>
+      <Chip type="input" onRemove={() => {}}>{WORD}</Chip>
+      <Chip type="assist" icon={Plus}>{LONG}</Chip>
+    </div>
+  ),
+  play: check,
+}
+
+export const ListItems: Story = {
+  render: () => (
+    <List>
+      <ListItem leading={Plus} supportingText={LONG} meta="99+" trailing={Plus} href="#">{WORD}</ListItem>
+      <ListItem leading={Plus} trailing={<Toggle aria-label="Opción" />}>{LONG}</ListItem>
+    </List>
+  ),
+  play: check,
+}
+
+export const Bars: Story = {
+  render: () => (
+    <>
+      <TopAppBar
+        titleAs="p"
+        title={LONG}
+        navigation={<IconButton variant="ghost" size="md" aria-label="Volver" icon={Plus} />}
+        actions={<><IconButton variant="ghost" size="md" aria-label="Acción 1" icon={Plus} /><IconButton variant="ghost" size="md" aria-label="Acción 2" icon={Plus} /></>}
+      />
+      {/* Inside a section the header is not a second banner landmark. */}
+      <section aria-label="Grande"><TopAppBar titleAs="p" variant="large" title={WORD} /></section>
+      <BottomNavigation aria-label="Principal">
+        {['Inicio', 'Buscar', 'Avisos', 'Perfil', WORD].map((l, i) => <BottomNavigationItem key={l} label={l} icon={Plus} selected={i === 0} onClick={() => {}} />)}
+      </BottomNavigation>
+    </>
+  ),
+  play: check,
+}
+
+export const Sliders: Story = {
+  render: () => (
+    <>
+      <Slider label={LONG} defaultValue={40} startIcon={Plus} endIcon={Plus} />
+      <Slider aria-label="Discreto" step={10} ticks />
+      <RangeSlider label={WORD} defaultValue={[10, 90]} />
+    </>
+  ),
+  play: check,
+}
+
+export const Progress: Story = {
+  render: () => (
+    <>
+      <ProgressBar label={LONG} value={40} showValue helperText={WORD} />
+      <ProgressBar label="Cargando" />
+    </>
+  ),
+  play: check,
+}
+
+export const SegmentedControls: Story = {
+  render: () => (
+    <SegmentedControl
+      aria-label="Vista"
+      options={[
+        { value: 'a', label: 'Día' },
+        { value: 'b', label: 'Semana' },
+        { value: 'c', label: WORD },
+      ]}
+    />
+  ),
+  play: check,
+}
+
+export const TabBars: Story = {
+  render: () => (
+    <Tabs defaultValue="1">
+      <TabList aria-label="Secciones">
+        {['1', '2', '3', '4', '5'].map((v) => (
+          <Tab key={v} value={v}>{`Sección ${v}`}</Tab>
+        ))}
+      </TabList>
+      <TabPanel value="1">{LONG}</TabPanel>
+    </Tabs>
+  ),
+  play: check,
+}
+
+export const Toasts: Story = {
+  render: () => (
+    <>
+      <Toast closeLabel="Cerrar" onClose={() => {}} actionLabel="Deshacer" onAction={() => {}}>{LONG}</Toast>
+      <Toast status="danger">{WORD}</Toast>
+    </>
+  ),
+  play: check,
+}
+
+export const ContentAndStructure: Story = {
+  render: () => (
+    <>
+      <Divider label={WORD} />
+      <Loader label="Cargando" />
+      <SkeletonCard label="Cargando" />
+      <Card title={WORD} description={LONG} />
+      <EmptyState title={WORD} description={LONG} />
+      <Accordion>
+        <AccordionItem title={WORD} defaultOpen>{LONG}</AccordionItem>
+      </Accordion>
+      <Breadcrumb aria-label="Ruta" items={[{ label: 'Inicio', href: '#' }, { label: WORD, href: '#' }, { label: LONG }]} />
+      <FormField label={WORD} helper={LONG}>
+        <input type="date" style={{ minWidth: 0, maxWidth: '100%' }} />
+      </FormField>
+    </>
+  ),
+  play: check,
+}
+
+export const DataAndNavigation: Story = {
+  render: () => (
+    <>
+      <Pagination page={5} totalPages={10} onPageChange={() => {}} />
+      <Stepper steps={['Datos', WORD, 'Confirmación']} current={1} />
+      <Table
+        caption={WORD}
+        columns={[{ key: 'a', header: 'Columna A' }, { key: 'b', header: 'Columna B' }]}
+        rows={[{ id: '1', a: LONG, b: WORD }]}
+        getRowId={(r) => r.id}
+      />
+      <Calendar today={new Date(2026, 10, 22)} />
+    </>
+  ),
+  play: check,
 }

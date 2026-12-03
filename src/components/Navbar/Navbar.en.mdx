@@ -1,0 +1,41 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Navbar.stories'
+
+{/* English guidelines. The Spanish version (main) is Navbar.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Top bar of a web app: brand, main sections and global actions. Based on the Carbon UI shell and Atlassian navigation.</Subtitle>
+
+<Canvas of={Stories.Desktop} />
+<Controls />
+
+## When to use
+
+- In web or tablet apps with several top-level sections.
+
+### When not to use
+
+- **On native-feeling mobile screens**: use `TopAppBar` at the top and `BottomNavigation` at the bottom.
+
+## Anatomy
+
+1. **Brand**: logo and name, usually a link to the home page.
+2. **Links** (`NavbarLink`): the current section in bold primary, with a 2px indicator.
+3. **Actions**: icon buttons and avatar.
+4. **Menu button**, on narrow screens only.
+
+## Behaviour
+
+- From a 768px container width, links sit in the bar. Below that, the menu button opens them in a list under the bar.
+- 64px tall, full-bleed.
+
+<Canvas of={Stories.Mobile} />
+
+## Accessibility
+
+- It is a `header` with a named `nav` (`navLabel`, localise it).
+- The current section has `aria-current="page"`.
+- The menu button uses `aria-expanded` and `aria-controls`. Links and buttons are at least 48px.

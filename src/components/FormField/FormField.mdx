@@ -1,0 +1,46 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './FormField.stories'
+
+{/* Guía en español. La versión en inglés está en FormField.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Etiqueta, ayuda y error alrededor de un control que no los trae. Basado en Form field de Atlassian.</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para controles sin etiqueta propia: un selector a medida, un `<input type="date">` nativo, un control de terceros.
+- `FieldGroup`, para agrupar casillas o radios bajo una pregunta.
+
+### Cuándo no usarlo
+
+- **Con Input, Select o Textarea**: ya incluyen etiqueta, ayuda y error.
+
+## Anatomía
+
+1. **Etiqueta** en Body S Medium, con asterisco rojo si es obligatorio.
+2. **Control** (el hijo).
+3. **Ayuda** en Caption; en error, el mensaje con un icono.
+
+## Estados
+
+- **Normal** y **error**.
+
+<Canvas of={Stories.Error} />
+
+<Canvas of={Stories.Group} />
+
+## Comportamiento
+
+- Ocupa el ancho del contenedor, con 328px como mínimo.
+
+## Accesibilidad
+
+- Conecta la etiqueta con el control (`id`) y le pasa `aria-describedby`, `aria-invalid` y `aria-required`.
+- El asterisco es visual; lo que anuncian los lectores de pantalla es `aria-required`.
+- `FieldGroup` es un `fieldset` con `legend`, y la ayuda lo describe.

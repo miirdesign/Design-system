@@ -1,0 +1,45 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './DropdownMenu.stories'
+
+{/* English guidelines. The Spanish version (main) is DropdownMenu.mdx: keep both in sync. */}
+
+<Meta of={Stories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>List of actions or options that opens from a button. Based on Material and Atlassian menus (WAI-ARIA menu button pattern).</Subtitle>
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+## When to use
+
+- For secondary actions that do not fit on screen: the "⋮" button of a row or card.
+- To pick an option that changes the view at once, such as sorting (with `selected`).
+
+### When not to use
+
+- **For a form field**: use `Select`.
+- **On mobile with many actions**: use `BottomSheet`.
+
+## Anatomy
+
+1. **Button** that opens it.
+2. **Menu**: 240px, border, shadow and 8px radius.
+3. **Items** (`MenuItem`): 48px tall, optional 20px icon and a check mark.
+
+## States
+
+- **Default**, **hover**, **selected** (lilac background and check), **focus** and **disabled**.
+
+<Canvas of={Stories.Selectable} />
+
+## Behaviour
+
+- Choosing an item closes it and returns focus to the button. Escape, Tab or a click outside also close it.
+
+## Accessibility
+
+- The button has `aria-haspopup="menu"` and `aria-expanded`. The menu is a `menu` named by the button.
+- Down or Up arrow on the button opens the menu on the first or last item. Inside, the arrows move through the items (wrapping), Home and End go to the ends and a letter jumps to the item starting with it. Disabled items are skipped.
+- With `selected`, items are `menuitemradio` with `aria-checked`.

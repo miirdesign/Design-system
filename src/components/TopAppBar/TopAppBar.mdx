@@ -1,0 +1,69 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as TopAppBarStories from './TopAppBar.stories'
+import { TopAppBar } from './TopAppBar'
+import { IconButton } from '../IconButton'
+import { ArrowLeftIcon, MoreVerticalIcon, SearchIcon, ShareIcon, EditIcon } from '../../icons'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en TopAppBar.en.mdx: mantén las dos iguales. */}
+
+<Meta of={TopAppBarStories} />
+
+<Title />
+
+<Subtitle>La barra superior de una pantalla móvil, con navegación, título y acciones. Basado en la top app bar de Material.</Subtitle>
+
+<Canvas of={TopAppBarStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- En la parte superior de cada pantalla de la app, para decir dónde está la persona y darle una salida.
+
+### Cuándo no usarlo
+
+- **Para navegar entre secciones principales**: usa la navegación inferior.
+- **Para más de dos acciones**: deja dos y mueve el resto a un menú de «Más opciones».
+
+## Anatomía
+
+1. **Navegación** (`navigation`): un `IconButton` para volver o abrir el menú.
+2. **Título** (`title`).
+3. **Acciones** (`actions`): hasta dos `IconButton`.
+
+## Variantes
+
+- `default`: título a la izquierda. Para la mayoría de pantallas.
+- `center`: título centrado. Para pantallas raíz o con poco contenido en la barra.
+- `large`: título grande debajo de la barra. Para la pantalla principal de una sección.
+
+<Canvas of={TopAppBarStories.Large} />
+
+## Comportamiento
+
+- Ocupa todo el ancho de la pantalla (360px en Figma, se estira).
+- La fila mide 56px; cada botón ocupa un hueco de 48px.
+- Si el título no cabe, se corta con puntos suspensivos (en `large` pasa a otra línea).
+- Si la pantalla se desplaza, fija la barra con `position: sticky` en tu layout.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Un título corto y como mucho dos acciones.">
+    <TopAppBar titleAs="p" title="Ajustes" navigation={<IconButton variant="ghost" size="md" aria-label="Volver" icon={<ArrowLeftIcon />} />} actions={<IconButton variant="ghost" size="md" aria-label="Buscar" icon={<SearchIcon />} />} />
+  </Do>
+  <Dont caption="Más de dos acciones: la barra se llena y el título se corta.">
+    <TopAppBar titleAs="p" title="Ajustes de la cuenta" navigation={<IconButton variant="ghost" size="md" aria-label="Volver" icon={<ArrowLeftIcon />} />} actions={<><IconButton variant="ghost" size="md" aria-label="Buscar" icon={<SearchIcon />} /><IconButton variant="ghost" size="md" aria-label="Compartir" icon={<ShareIcon />} /><IconButton variant="ghost" size="md" aria-label="Editar" icon={<EditIcon />} /><IconButton variant="ghost" size="md" aria-label="Más opciones" icon={<MoreVerticalIcon />} /></>} />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- El título repite el nombre de la opción que llevó a la pantalla: **Notificaciones**.
+- Los botones de icono tienen nombre (`aria-label`): **Volver**, **Buscar**, **Más opciones**.
+
+## Accesibilidad
+
+- La barra es un `header` (landmark `banner` cuando no está dentro de otro landmark).
+- El título es un `h1` por defecto (`titleAs` para cambiarlo); solo debe haber un `h1` por pantalla.
+- Cada botón tiene un área táctil de 48px y nombre accesible.

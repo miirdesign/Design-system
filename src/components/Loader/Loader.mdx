@@ -1,0 +1,38 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Loader.stories'
+
+{/* Guía en español. La versión en inglés está en Loader.en.mdx: mantén las dos iguales. */}
+
+<Meta of={Stories} />
+
+<Title />
+
+<Subtitle>Indica que algo se está cargando cuando el tiempo es corto y desconocido. Basado en Loading de Carbon y el indicador de progreso de Material.</Subtitle>
+
+<Canvas of={Stories.Spinner} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para esperas cortas (menos de unos segundos) sin porcentaje: enviar un formulario, cargar una lista pequeña.
+
+### Cuándo no usarlo
+
+- **Si sabes cuánto falta**: usa `ProgressBar`.
+- **Para cargar una pantalla con estructura conocida**: usa `Skeleton`, que evita saltos.
+- **Dentro de un botón**: usa `Button` con `loading`.
+
+## Variantes
+
+- **Spinner** y **Dots**, en tres tamaños: S (16px), M (24px) y L (40px).
+
+<Canvas of={Stories.Sizes} />
+
+## Comportamiento
+
+- Con movimiento reducido no gira: parpadea despacio.
+
+## Accesibilidad
+
+- Es un `status` con un texto oculto («Cargando» por defecto; tradúcelo con `label`).
+- Si otro elemento ya anuncia la carga, pasa `label={null}` y queda oculto para los lectores de pantalla.

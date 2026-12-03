@@ -1,0 +1,82 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ChipStories from './Chip.stories'
+import { Chip } from './Chip'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is Chip.mdx: keep both in sync. */}
+
+<Meta of={ChipStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>A compact element to filter content, show an entered value or start a quick action. Based on Material chips and Carbon's Tag.</Subtitle>
+
+<Canvas of={ChipStories.Group} />
+<Controls />
+
+## When to use
+
+- To filter a list or results with several options at once (`filter`).
+- To show values the person added and can remove, such as recipients or tags (`input`).
+- To suggest actions related to the content (`assist`).
+
+### When not to use
+
+- **For the main action of the screen**: use `Button`.
+- **To pick one option among a few**: use `Radio` or a segmented control.
+- **To show a status that cannot be pressed**: use `Badge`.
+
+## Anatomy
+
+1. **Container**: 32px tall, with a 48px touch target.
+2. **Icon** (`icon`, optional): in `filter`, a check mark replaces it while selected.
+3. **Label** (`children`): one or two words.
+4. **Remove** (`input` only, with `onRemove`): a button with its own 48px touch target.
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'filter', example: <Chip defaultSelected>Documents</Chip>, use: 'Turning a filter on or off.' },
+    { name: 'input', example: <Chip type="input" onRemove={() => {}}>Option 1</Chip>, use: 'An entered value that can be removed.' },
+    { name: 'assist', example: <Chip type="assist">Share</Chip>, use: 'A quick action related to the content.' },
+  ]}
+/>
+
+## States
+
+- **Default**, **hover**, **focus** (2px blue ring with a 2px gap), **selected** (`filter` only: lilac background, primary border and check mark) and **disabled**.
+
+<Canvas of={ChipStories.Disabled} />
+
+## Behaviour
+
+- `filter` works on its own (`defaultSelected`) or controlled (`selected` and `onSelectedChange`).
+- Chips in a group are 8px apart and wrap to the next line when they do not fit.
+- The label does not wrap: if it is too long, it ends with an ellipsis.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="Labels of one or two words.">
+    <Chip>Images</Chip>
+  </Do>
+  <Dont lang="en" caption="Long phrases get cut and are hard to read.">
+    <Chip>Show only image files</Chip>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Use nouns for filters (**Documents**) and verbs for actions (**Share**).
+- Localise `removeLabel`: the button's accessible name is "Remove" plus the chip text.
+
+## Accessibility
+
+- `filter` and `assist` are native `button`s; `filter` announces its state with `aria-pressed`.
+- Wrap filters in a container with `role="group"` and a name (`aria-label`).
+- In `input`, the chip itself is not pressable; only the remove button is, with its own name ("Remove Option 1").
+- Selection does not rely on colour alone: the check mark shows it.
+- Everything pressable has a 48px touch target.

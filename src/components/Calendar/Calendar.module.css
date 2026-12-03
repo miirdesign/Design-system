@@ -1,0 +1,113 @@
+/* Figma: Calendar + Calendar Day. 328 block (min 328), space-4 / space-2 padding, radius-lg, shadow-md.
+   Days: 40px circles in cells that share the width (44px at 328) and are 48px tall. */
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: min(var(--layout-content-min), 100%);
+  max-width: calc(var(--space-8) * 7 + var(--space-2) * 2);
+  padding: var(--space-4) var(--space-2);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-default);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font: inherit;
+}
+
+.title:first-letter {
+  text-transform: uppercase;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.weekday {
+  height: var(--space-6);
+  padding: 0;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.cell {
+  height: var(--size-touch-target);
+  padding: 0;
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  max-width: 100%;
+  height: var(--space-7);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* The whole cell is the touch target. */
+.day::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--space-7) - var(--size-touch-target)) / 2) 0;
+}
+
+.day:hover:not([aria-disabled='true'], .selected) {
+  background: var(--color-bg-hover);
+}
+
+.day:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 calc(var(--space-1) / 2) var(--color-focus-ring);
+}
+
+.today {
+  box-shadow: inset 0 0 0 calc(var(--space-1) / 2) var(--color-primary-default);
+}
+
+.selected {
+  background: var(--color-primary-default);
+  color: var(--color-text-on-primary);
+}
+
+.selected:focus-visible,
+.today:focus-visible {
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.outside {
+  color: var(--color-text-secondary);
+}
+
+.day[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

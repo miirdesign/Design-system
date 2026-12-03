@@ -35,6 +35,14 @@ export const AcneIcon = (props: IconProps) => (
   <Svg {...props}><circle cx="12" cy="12" r="9" /><path d="M9 10h.01M15 10h.01" strokeWidth="2" /><path d="M10.5 16.5h3" /><circle cx="7.25" cy="13.75" r=".9" /><circle cx="16.75" cy="13.25" r=".9" /><circle cx="17.25" cy="16.25" r=".6" /><circle cx="13.5" cy="6.25" r=".6" /></Svg>
 );
 
+export const ArrowLeftIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></Svg>
+);
+
+export const BellIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 20a2 2 0 0 0 4 0" /></Svg>
+);
+
 export const BodyLotionIcon = (props: IconProps) => (
   <Svg {...props}><rect x="9" y="2.5" width="6" height="3" rx="1" /><path d="M7.5 5.5h9L17.5 8v11a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19V8Z" /><path d="M12 11.5c.9 1 1.4 1.75 1.4 2.4a1.4 1.4 0 0 1-2.8 0c0-.65.5-1.4 1.4-2.4Z" /></Svg>
 );
@@ -55,6 +63,14 @@ export const CleanserFoamIcon = (props: IconProps) => (
   <Svg {...props}><circle cx="9" cy="14" r="5" /><circle cx="16.5" cy="7.5" r="3.5" /><circle cx="17.5" cy="16.5" r="2" /><path d="M7 12.5a2 2 0 0 1 1.5-1.5" /></Svg>
 );
 
+export const ClockIcon = (props: IconProps) => (
+  <Svg {...props}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg>
+);
+
+export const CopyIcon = (props: IconProps) => (
+  <Svg {...props}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></Svg>
+);
+
 export const CottonPadIcon = (props: IconProps) => (
   <Svg {...props}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="5" stroke-dasharray="1.5 2.5" /></Svg>
 );
@@ -69,6 +85,10 @@ export const DarkCirclesIcon = (props: IconProps) => (
 
 export const DropperIcon = (props: IconProps) => (
   <Svg {...props}><path d="m12.5 6.5 5 5" /><path d="M14.5 8.5 17.4 5.6a2.12 2.12 0 0 1 3 3l-2.9 2.9" /><path d="M16 10 8.5 17.5l-2.75.75.75-2.75L14 8" /><path d="M5.25 19.25c.9 1 1.25 1.6 1.25 2a1.25 1.25 0 0 1-2.5 0c0-.4.35-1 1.25-2Z" /></Svg>
+);
+
+export const EditIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M4 20v-3.5L15.5 5a2.1 2.1 0 0 1 3 3L7 19.5H4z" /><path d="M13.5 7l3.5 3.5" /></Svg>
 );
 
 export const EyePatchIcon = (props: IconProps) => (
@@ -103,6 +123,10 @@ export const FavoriteIcon = (props: IconProps) => (
   <Svg {...props}><path d="M12 20s-8-4.8-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.2 12 20 12 20Z" /></Svg>
 );
 
+export const FilterIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M4 5h16l-6 8v5l-4 2v-7z" /></Svg>
+);
+
 export const GlowIcon = (props: IconProps) => (
   <Svg {...props}><path d="M10 3.5c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6Z" /><path d="M18 14c.25 1.6 1 2.35 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.15 2.25-.9 2.5-2.5Z" /></Svg>
 );
@@ -117,6 +141,10 @@ export const HairIcon = (props: IconProps) => (
 
 export const HandCareIcon = (props: IconProps) => (
   <Svg {...props}><path d="M3.5 14H6l3.5 1.5h3a1.5 1.5 0 0 1 0 3H9.5" /><path d="m13.5 17.5 4-1.75a1.5 1.5 0 0 1 1.5 2.6L13 21.25H3.5" /><path d="M14 3s-2.5 2.8-2.5 4.5a2.5 2.5 0 0 0 5 0C16.5 5.8 14 3 14 3Z" /></Svg>
+);
+
+export const HelpIcon = (props: IconProps) => (
+  <Svg {...props}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" /><path d="M12 17h.01" /></Svg>
 );
 
 export const HomeIcon = (props: IconProps) => (
@@ -135,12 +163,40 @@ export const LipsIcon = (props: IconProps) => (
   <Svg {...props}><path d="M2.5 12c3-3.5 5.5-5 7.5-4 1 .5 1.5.5 2 .5s1 0 2-.5c2-1 4.5.5 7.5 4-3 3.5-6 5-9.5 5s-6.5-1.5-9.5-5Z" /><path d="M2.5 12c3 .8 6 1 9.5 0s6.5-.8 9.5 0" /></Svg>
 );
 
+export const LockIcon = (props: IconProps) => (
+  <Svg {...props}><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></Svg>
+);
+
+export const LogoutIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" /><path d="M14 8l4 4-4 4" /><path d="M18 12H9" /></Svg>
+);
+
+export const MailIcon = (props: IconProps) => (
+  <Svg {...props}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></Svg>
+);
+
+export const MapPinIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></Svg>
+);
+
+export const MenuIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></Svg>
+);
+
 export const MirrorIcon = (props: IconProps) => (
   <Svg {...props}><ellipse cx="12" cy="8.5" rx="5.5" ry="6" /><path d="M9.75 7a2.6 2.6 0 0 1 1.75-1.9" /><path d="M12 14.5v1.25" /><rect x="10.75" y="15.75" width="2.5" height="5.5" rx="1.25" /></Svg>
 );
 
 export const MistIcon = (props: IconProps) => (
   <Svg {...props}><rect x="5" y="11" width="8" height="10" rx="2" /><path d="M7 11V8.5h4V11" /><path d="M7.5 8.5V6h4.5v2.5" /><path d="M15.5 6h.01M18 4.5h.01M18 7.5h.01M20.5 6h.01M15.5 9h.01" strokeWidth="2" /></Svg>
+);
+
+export const MoreHorizontalIcon = (props: IconProps) => (
+  <Svg {...props}><circle cx="6" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="18" cy="12" r="1" /></Svg>
+);
+
+export const MoreVerticalIcon = (props: IconProps) => (
+  <Svg {...props}><circle cx="12" cy="6" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="12" cy="18" r="1" /></Svg>
 );
 
 export const NaturalIcon = (props: IconProps) => (
@@ -159,6 +215,10 @@ export const NutritionIcon = (props: IconProps) => (
   <Svg {...props}><path d="M12 7.5c-1.5-1-4-1-5.5.5S4.5 13 6 16.5 9.5 21 12 20c2.5 1 4.5-.5 6-3.5s1-7-.5-8.5-4-1.5-5.5-.5Z" /><path d="M12 7.5c0-2 1-3.5 2.5-4.5" /></Svg>
 );
 
+export const PhoneIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M6.6 3h3l1.5 4-2 1.5a11 11 0 0 0 6.4 6.4l1.5-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.6 5a2 2 0 0 1 2-2z" /></Svg>
+);
+
 export const ProgressIcon = (props: IconProps) => (
   <Svg {...props}><path d="M3.5 20.5h17" /><path d="M6.5 17v-4M11 17V8M15.5 17v-6M20 17V5" /></Svg>
 );
@@ -169,6 +229,10 @@ export const PumpBottleIcon = (props: IconProps) => (
 
 export const RednessIcon = (props: IconProps) => (
   <Svg {...props}><circle cx="12" cy="12" r="9" /><path d="M9 10h.01M15 10h.01" strokeWidth="2" /><path d="M10.5 16h3" /><path d="m6.5 13.75 1-1M8 14.75l1-1M15 13.75l1-1M16.5 14.75l1-1" /></Svg>
+);
+
+export const RefreshIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M20 12a8 8 0 1 1-2.3-5.7" /><path d="M20 4v4h-4" /></Svg>
 );
 
 export const ReminderIcon = (props: IconProps) => (
@@ -187,6 +251,10 @@ export const SearchIcon = (props: IconProps) => (
   <Svg {...props}><circle cx="11" cy="11" r="7" /><path d="m16 16 4.5 4.5" /></Svg>
 );
 
+export const SendIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M21 3L10 14" /><path d="M21 3l-7 18-4-7-7-4z" /></Svg>
+);
+
 export const SerumIcon = (props: IconProps) => (
   <Svg {...props}><path d="M10.5 6V4.25a1.5 1.5 0 0 1 3 0V6" /><rect x="9" y="6" width="6" height="2.5" rx=".75" /><path d="M9.5 8.5 7.6 10.6A3 3 0 0 0 7 12.4V19a2.25 2.25 0 0 0 2.25 2.25h5.5A2.25 2.25 0 0 0 17 19v-6.6a3 3 0 0 0-.6-1.8L14.5 8.5" /><path d="M12 14.5c.9 1 1.4 1.75 1.4 2.4a1.4 1.4 0 0 1-2.8 0c0-.65.5-1.4 1.4-2.4Z" /></Svg>
 );
@@ -197,6 +265,10 @@ export const SettingsIcon = (props: IconProps) => (
 
 export const ShampooIcon = (props: IconProps) => (
   <Svg {...props}><rect x="8.5" y="2.75" width="5" height="3.25" rx="1" /><rect x="6.5" y="6" width="9" height="15" rx="2.5" /><path d="M9.25 12.5h3.5M9.25 15h3.5" /><circle cx="19" cy="8" r="1.75" /><circle cx="19.5" cy="12.75" r="1" /></Svg>
+);
+
+export const ShareIcon = (props: IconProps) => (
+  <Svg {...props}><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.9l7.6-4.5" /><path d="M8.2 13.1l7.6 4.5" /></Svg>
 );
 
 export const SheetMaskIcon = (props: IconProps) => (
@@ -235,12 +307,24 @@ export const SpfShieldIcon = (props: IconProps) => (
   <Svg {...props}><path d="M12 3 5 5.5V11c0 4.5 3 8 7 10 4-2 7-5.5 7-10V5.5Z" /><circle cx="12" cy="11.5" r="1.9" /><path d="M15.40 11.50L16.40 11.50M14.40 13.90L15.11 14.61M12.00 14.90L12.00 15.90M9.60 13.90L8.89 14.61M8.60 11.50L7.60 11.50M9.60 9.10L8.89 8.39M12.00 8.10L12.00 7.10M14.40 9.10L15.11 8.39" /></Svg>
 );
 
+export const StarIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></Svg>
+);
+
 export const SunIcon = (props: IconProps) => (
   <Svg {...props}><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></Svg>
 );
 
+export const TrashIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v6" /><path d="M14 11v6" /></Svg>
+);
+
 export const TubeIcon = (props: IconProps) => (
   <Svg {...props}><path d="M6 3h12" /><path d="M7 3.5 8.2 17h7.6L17 3.5" /><path d="M9.5 17v2.5a1.5 1.5 0 0 0 1.5 1.5h2a1.5 1.5 0 0 0 1.5-1.5V17" /><path d="M10.5 8h3" /></Svg>
+);
+
+export const UploadIcon = (props: IconProps) => (
+  <Svg {...props}><path d="M12 15V4" /><path d="M7 9l5-5 5 5" /><path d="M5 15v4h14v-4" /></Svg>
 );
 
 export const UserIcon = (props: IconProps) => (

@@ -1,0 +1,68 @@
+/* Figma: Top app bar. Full-bleed bar (360 in Figma, stretches to the screen), 56px row. */
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-default);
+  color: var(--color-text-primary);
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: calc(var(--size-touch-target) + var(--space-2));
+  padding: 0 var(--space-1);
+}
+
+/* 48px slots: IconButton md draws 40px and its touch area reaches 48px. */
+.navigation,
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.navigation > *,
+.actions > * {
+  margin: var(--space-1);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Without navigation the title lines up with the screen margin (16px). */
+.title:first-child {
+  padding-left: var(--space-3);
+}
+
+.center .title {
+  text-align: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.large {
+  padding: var(--space-1) var(--space-4) var(--space-4);
+}
+
+.largeTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}

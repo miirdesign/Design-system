@@ -1,0 +1,111 @@
+/* Figma: Dropdown Menu + Menu Item. 240 wide, space-1 padding, radius-md, shadow-md; 48px items, radius-sm. */
+.root {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.menu {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+  width: min(calc(var(--space-8) * 5), calc(100vw - var(--space-4) * 2));
+  padding: var(--space-1);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-default);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-family-body);
+  animation: enter var(--motion-duration-base) var(--motion-easing-enter);
+}
+
+.bottom {
+  top: calc(100% + var(--space-1));
+}
+
+.top {
+  bottom: calc(100% + var(--space-1));
+}
+
+.start {
+  inset-inline-start: 0;
+}
+
+.end {
+  inset-inline-end: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.item:hover:not([aria-disabled='true']) {
+  background: var(--color-bg-hover);
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 calc(var(--space-1) / 2) var(--color-focus-ring);
+}
+
+.selected {
+  background: var(--color-bg-selected);
+}
+
+.item[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.icon,
+.check {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--color-icon-primary);
+}
+
+.item[aria-disabled='true'] .icon {
+  color: var(--color-icon-disabled);
+}
+
+.check {
+  color: var(--color-primary-default);
+}
+
+.icon svg,
+.check svg {
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-1) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}

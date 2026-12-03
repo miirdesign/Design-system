@@ -1,0 +1,50 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as BottomSheetStories from './BottomSheet.stories'
+
+{/* English guidelines. The Spanish version (main) is BottomSheet.mdx: keep both in sync. */}
+
+<Meta of={BottomSheetStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Panel that slides up from the bottom with actions or short content. Based on Material bottom sheets and iOS action sheets.</Subtitle>
+
+<Canvas of={BottomSheetStories.Default} />
+<Controls />
+
+## When to use
+
+- To show an item's actions on mobile: **Share**, **Edit**, **Send**.
+- For short information that does not deserve a new screen.
+
+### When not to use
+
+- **For long forms or filters**: use `Drawer`.
+- **To confirm a destructive action**: use `Modal`.
+- **For a menu on desktop**: use `DropdownMenu`.
+
+## Anatomy
+
+1. **Handle**: shows the panel comes from the bottom (decorative).
+2. **Header**: Heading H5 title and close button.
+3. **Actions** (`BottomSheetAction`): 48px rows with a 24px icon and Body M text.
+4. Optional **Cancel**: full-width secondary button.
+
+## Behaviour
+
+- Full-bleed, stuck to the bottom edge, with a 16px top radius and at most 90% of the screen height. It scrolls when the content does not fit.
+- It is a modal dialog: the rest of the page becomes inert.
+- Closes with the close button, Cancel, Escape and, when `closeOnBackdrop` is on, a tap outside.
+- Respects the device's bottom safe area.
+
+## Content
+
+- A short title that says what the actions are about: "Options", "Share document".
+- Each action starts with a verb. Put the most common one first.
+
+## Accessibility
+
+- Uses `<dialog>` with `showModal()`: it traps focus and, on close, returns it to the button that opened it.
+- The title names the dialog (`aria-labelledby`).
+- Actions are native buttons, 48px tall.
+- The handle is decorative: it cannot be dragged, so there is always a button to close.

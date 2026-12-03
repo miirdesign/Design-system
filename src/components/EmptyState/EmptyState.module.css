@@ -1,0 +1,49 @@
+/* Figma: Empty state. Centred column, space-6 padding, space-4 gaps, 64px bg/subtle circle with a 32px icon. */
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: min(var(--layout-content-min), 100%);
+  padding: var(--space-6);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  text-align: center;
+}
+
+.illustration {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-6) * 2);
+  height: calc(var(--space-6) * 2);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  color: var(--color-icon-primary);
+}
+
+.illustration svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.title,
+.description {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 100%;
+}

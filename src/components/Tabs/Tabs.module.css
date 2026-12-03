@@ -1,0 +1,75 @@
+/* Figma: Tabs + Tab. Full-bleed row (360 in Figma), 48px tabs, 2px indicator. */
+.list {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border-default);
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-height: var(--size-touch-target);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.tab:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+/* Fill-less tab: the focus ring goes inside so the list's overflow does not cut it. */
+.tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 calc(var(--space-1) / 2) var(--color-focus-ring);
+}
+
+.tab:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.selected {
+  color: var(--color-primary-default);
+}
+
+/* Indicator: 2px under the selected tab, over the list's 1px border. */
+.selected::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--space-1) / 2);
+  background: var(--color-primary-default);
+}
+
+.panel:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}
+
+/* Lets the tab bar shrink inside flex and grid parents and scroll instead of widening them. */
+.root {
+  min-width: 0;
+}

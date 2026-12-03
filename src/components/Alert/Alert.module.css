@@ -4,6 +4,8 @@
   gap: var(--space-3);
   box-sizing: border-box;
   width: 100%;
+  /* Figma: 328 px by default and minimum (--layout-content-min), never wider than its container. */
+  min-width: min(var(--layout-content-min), 100%);
   padding: var(--space-4);
   border: 1px solid var(--alert-fg);
   border-radius: var(--radius-md);
@@ -74,6 +76,13 @@
   font-size: var(--font-size-14);
   line-height: var(--line-height-22);
   font-weight: 400;
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .close {

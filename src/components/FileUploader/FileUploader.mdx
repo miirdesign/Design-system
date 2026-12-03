@@ -1,0 +1,71 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as FileUploaderStories from './FileUploader.stories'
+import { FileUploader, FileUploaderItem } from './FileUploader'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en FileUploader.en.mdx: mantén las dos iguales. */}
+
+<Meta of={FileUploaderStories} />
+
+<Title />
+
+<Subtitle>Una zona para elegir archivos o soltarlos, con una fila por archivo que muestra el progreso. Basado en File uploader de Carbon.</Subtitle>
+
+<Canvas of={FileUploaderStories.WithFiles} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para adjuntar fotos o documentos en un formulario.
+
+### Cuándo no usarlo
+
+- **Para cambiar una sola imagen de perfil** puede bastar un `Button` que abra el selector.
+
+## Anatomía
+
+1. **Etiqueta** (`label`): nombra el campo.
+2. **Zona** (toda ella es clicable): icono, texto con la palabra para examinar (`dropText`, `browseText`) y pista con formatos y tamaño (`hint`).
+3. **Filas** (`FileUploaderItem`, como hijos): nombre, estado y botón para quitar.
+
+## Estados de la zona
+
+- **Normal**, **arrastrando encima** (fondo lila y borde de 2px) y **deshabilitada** (`disabled`).
+
+<Canvas of={FileUploaderStories.Disabled} />
+
+## Estados de la fila
+
+- `uploading`: barra de progreso con `progress` (0–100) y el texto `uploadingLabel`.
+- `complete`: check y tamaño del archivo (`size`, en bytes).
+- `error`: borde y mensaje (`error`) en color de peligro.
+
+## Comportamiento
+
+- `onFilesChange` recibe los archivos elegidos en el diálogo o soltados en la zona. El componente no sube nada: tú gestionas la subida y pintas las filas.
+- `accept` y `multiple` son los del `input` nativo.
+- Se puede volver a elegir el mismo archivo después de quitarlo.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="La pista dice formatos y tamaño máximo.">
+    <FileUploader label="Archivos adjuntos" hint="PNG o JPG, hasta 5 MB" dropText="Arrastra archivos aquí o" browseText="examina" />
+  </Do>
+  <Dont caption="Sin pista, la persona descubre los límites con un error.">
+    <FileUploader label="Archivos adjuntos" dropText="Arrastra archivos aquí o" browseText="examina" />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Los errores dicen qué falla y cómo arreglarlo: **El archivo supera los 5 MB**.
+- Traduce `dropText`, `browseText`, `uploadingLabel` y `removeLabel` (vienen en inglés por defecto).
+
+## Accesibilidad
+
+- La zona es la `label` de un `input type="file"` nativo, oculto visualmente pero enfocable: con Tab se llega a él y con Enter o Espacio se abre el selector. El anillo de foco se dibuja en la zona.
+- El nombre accesible del campo es `label` y la descripción es `hint`.
+- La lista de filas usa `aria-live="polite"` para anunciar archivos nuevos, errores y cambios de estado.
+- La barra de progreso tiene `role="progressbar"` con su valor.
+- El botón de quitar incluye el nombre del archivo («Quitar foto.jpg») y tiene un área táctil de 48px.

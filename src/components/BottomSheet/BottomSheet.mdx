@@ -1,0 +1,50 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as BottomSheetStories from './BottomSheet.stories'
+
+{/* Guía en español. La versión en inglés está en BottomSheet.en.mdx: mantén las dos iguales. */}
+
+<Meta of={BottomSheetStories} />
+
+<Title />
+
+<Subtitle>Panel que sube desde abajo con acciones o contenido breve. Basado en las hojas inferiores de Material y las hojas de acciones de iOS.</Subtitle>
+
+<Canvas of={BottomSheetStories.Default} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para mostrar las acciones de un elemento en móvil: **Compartir**, **Editar**, **Enviar**.
+- Para información breve que no merece una pantalla nueva.
+
+### Cuándo no usarlo
+
+- **Para formularios largos o filtros**: usa `Drawer`.
+- **Para confirmar una acción destructiva**: usa `Modal`.
+- **Para un menú en escritorio**: usa `DropdownMenu`.
+
+## Anatomía
+
+1. **Asa**: indica que el panel viene de abajo (decorativa).
+2. **Cabecera**: título Heading H5 y botón de cerrar.
+3. **Acciones** (`BottomSheetAction`): filas de 48px con icono de 24px y texto Body M.
+4. **Cancelar** opcional: botón secundario a todo el ancho.
+
+## Comportamiento
+
+- Va a sangre, pegado al borde inferior, con 16px de radio arriba y como mucho el 90% del alto de la pantalla. Si el contenido no cabe, se desplaza.
+- Es un diálogo modal: el resto de la página queda inerte.
+- Se cierra con el botón de cerrar, con Cancelar, con Escape y, si `closeOnBackdrop` está activo, pulsando fuera.
+- Respeta el área segura inferior del dispositivo.
+
+## Contenido
+
+- Título corto que diga de qué son las acciones: «Opciones», «Compartir documento».
+- Cada acción empieza por un verbo. Pon primero la más habitual.
+
+## Accesibilidad
+
+- Usa `<dialog>` con `showModal()`: atrapa el foco y, al cerrar, lo devuelve al botón que lo abrió.
+- El título le da nombre al diálogo (`aria-labelledby`).
+- Las acciones son botones nativos de 48px de alto.
+- El asa es decorativa: no se puede arrastrar, así que siempre hay un botón para cerrar.
