@@ -1,0 +1,139 @@
+/* Figma: Chip. 32px visible (--size-control-sm), 48px touch target. */
+.root {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+  height: var(--size-control-sm);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  vertical-align: middle;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.withLead {
+  padding-left: var(--space-2);
+}
+
+.removable {
+  padding-right: var(--space-2);
+}
+
+.label {
+  overflow: hidden;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: calc(var(--size-icon-md) - 2px);
+  height: calc(var(--size-icon-md) - 2px);
+  color: var(--color-icon-primary);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Clickable chips (filter, assist) */
+.button {
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.button:focus-visible,
+.remove:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.selected {
+  border-color: var(--color-primary-default);
+  background: var(--color-bg-selected);
+}
+
+.selected .icon {
+  color: var(--color-icon-accent);
+}
+
+.selected.button:hover:not(:disabled) {
+  border-color: var(--color-primary-hover);
+  background: var(--color-bg-selected);
+}
+
+.disabled {
+  border-color: var(--color-border-disabled);
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.disabled .icon {
+  color: var(--color-icon-disabled);
+}
+
+/* Remove button of input chips */
+.remove {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.remove:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.remove:disabled {
+  cursor: not-allowed;
+}
+
+/* Touch target: only the clickable area grows to 48px; the pseudo-element does not affect layout. */
+.button::after,
+.remove::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--size-touch-target));
+  height: max(100%, var(--size-touch-target));
+  transform: translate(-50%, -50%);
+}
+
+/* The remove button sits at the end of the chip: its 48px area grows inwards (over the
+   non-clickable label) so it never sticks out past the chip's edge. */
+.remove::after {
+  right: calc(-1 * (var(--space-2) + 1px));
+  left: auto;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

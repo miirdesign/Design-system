@@ -1,0 +1,79 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as BottomNavigationStories from './BottomNavigation.stories'
+import { BottomNavigation, BottomNavigationItem } from './BottomNavigation'
+import { HomeIcon, SearchIcon, UserIcon, BellIcon, SettingsIcon, StarIcon } from '../../icons'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+
+{/* Guía en español. La versión en inglés está en BottomNavigation.en.mdx: mantén las dos iguales. */}
+
+<Meta of={BottomNavigationStories} />
+
+<Title />
+
+<Subtitle>La barra inferior de una app móvil para moverse entre sus 3 a 5 secciones principales. Basado en la barra de navegación de Material.</Subtitle>
+
+<Canvas of={BottomNavigationStories.FourItems} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para las secciones principales de la app, que la persona usa a menudo y quiere tener a un toque.
+
+### Cuándo no usarlo
+
+- **Con dos secciones o con más de cinco**: usa pestañas o un menú.
+- **Para acciones** (crear, compartir): la barra solo navega.
+
+## Anatomía
+
+1. **Indicador**: la píldora detrás del icono; se rellena en la sección actual.
+2. **Icono** (`icon`).
+3. **Etiqueta** (`label`): en negrita y color de acento en la sección actual.
+4. **Punto de aviso** (`badge`, opcional).
+
+## Variantes
+
+- 3, 4 o 5 destinos (Figma: Items). Todos ocupan el mismo ancho.
+
+<Canvas of={BottomNavigationStories.FiveItems} />
+
+## Comportamiento
+
+- Ocupa todo el ancho de la pantalla (360px en Figma, se estira) y va fija abajo en tu layout.
+- Cada destino mide 72px de alto; la barra, 80px más el área segura del dispositivo (`safeArea`, activa por defecto).
+- Con `href` los destinos son enlaces; con `onClick`, botones.
+- Marca siempre la sección actual con `selected`.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Etiquetas de una palabra y la sección actual marcada.">
+    <BottomNavigation aria-label="Ejemplo correcto" safeArea={false}>
+      <BottomNavigationItem label="Inicio" icon={<HomeIcon />} href="#" selected />
+      <BottomNavigationItem label="Buscar" icon={<SearchIcon />} href="#" />
+      <BottomNavigationItem label="Perfil" icon={<UserIcon />} href="#" />
+    </BottomNavigation>
+  </Do>
+  <Dont caption="Más de cinco destinos: no caben las etiquetas.">
+    <BottomNavigation aria-label="Ejemplo incorrecto" safeArea={false}>
+      <BottomNavigationItem label="Inicio" icon={<HomeIcon />} href="#" selected />
+      <BottomNavigationItem label="Buscar" icon={<SearchIcon />} href="#" />
+      <BottomNavigationItem label="Avisos" icon={<BellIcon />} href="#" />
+      <BottomNavigationItem label="Favoritos" icon={<StarIcon />} href="#" />
+      <BottomNavigationItem label="Perfil" icon={<UserIcon />} href="#" />
+      <BottomNavigationItem label="Ajustes" icon={<SettingsIcon />} href="#" />
+    </BottomNavigation>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Etiquetas de una palabra: **Inicio**, **Buscar**, **Perfil**.
+- Para `badge`, el texto que se lee en voz alta: **mensajes nuevos**.
+
+## Accesibilidad
+
+- Es un landmark `nav` con nombre (`aria-label`) y una lista de enlaces o botones.
+- La sección actual lleva `aria-current="page"`; no depende solo del color (indicador relleno y etiqueta en negrita).
+- El icono es decorativo; el nombre lo da la etiqueta. El punto de aviso se anuncia con el texto de `badge`.
+- Cada destino mide al menos 48px de ancho y 72px de alto.

@@ -1,0 +1,82 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SliderStories from './Slider.stories'
+import { Slider, RangeSlider } from './Slider'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Slider.en.mdx: mantén las dos iguales. */}
+
+<Meta of={SliderStories} />
+
+<Title />
+
+<Subtitle>Elige un valor, o un rango, arrastrando un pulgar por una pista. Usa `input type="range"` nativo. Basado en los sliders de Material y Carbon.</Subtitle>
+
+<Canvas of={SliderStories.Continuous} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para ajustar un valor aproximado en el que importa más la sensación que la cifra exacta: volumen, brillo, opacidad.
+- Para acotar un rango, como un precio mínimo y máximo (`RangeSlider`).
+
+### Cuándo no usarlo
+
+- **Para un valor exacto** (una cantidad, una edad): usa `Input` de tipo número.
+- **Para pocas opciones con nombre**: usa `Radio` o un control segmentado.
+
+## Anatomía
+
+1. **Etiqueta** (`label`) y **valor** (`showValue`).
+2. **Pista**: la parte activa en color primario.
+3. **Pulgar**: 20px, con un área táctil de 48px de alto.
+4. **Mínimo y máximo** (`showMinMax`).
+5. **Iconos** (`startIcon`, `endIcon`, opcionales).
+6. **Burbuja de valor** (`showValueLabel`): aparece al arrastrar.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'Continuo', example: <Slider label="Volumen" defaultValue={60} />, use: 'Valores aproximados en un rango amplio.' },
+    { name: 'Discreto (ticks)', example: <Slider label="Nivel" step={10} ticks defaultValue={40} />, use: 'Pocos pasos que conviene ver (hasta 20).' },
+    { name: 'Rango (RangeSlider)', example: <RangeSlider label="Precio" defaultValue={[20, 80]} thumbLabels={['mínimo', 'máximo']} />, use: 'Acotar un mínimo y un máximo.' },
+  ]}
+/>
+
+## Estados
+
+- **Normal**, **hover** (halo suave), **foco** (anillo azul en el pulgar), **arrastrando** (pulgar de 24px, halo y burbuja con el valor) y **deshabilitado**.
+
+<Canvas of={SliderStories.Disabled} />
+
+## Comportamiento
+
+- Ocupa el ancho del contenedor, con 328px como mínimo.
+- Funciona solo (`defaultValue`) o controlado (`value` y `onValueChange`).
+- En `RangeSlider` los pulgares no se cruzan: el mínimo nunca supera al máximo.
+- Con el teclado: flechas para un paso, Inicio y Fin para los extremos, Re Pág y Av Pág para saltos grandes.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Muestra el valor y la unidad cuando importa la cifra.">
+    <Slider label="Opacidad" defaultValue={80} formatValue={(v) => `${v} %`} />
+  </Do>
+  <Dont caption="Un slider para un dato exacto: cuesta acertar el número.">
+    <Slider label="Edad" min={18} max={99} defaultValue={35} />
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- La etiqueta dice qué se ajusta: **Volumen**, **Precio**.
+- Usa `formatValue` para añadir la unidad; también se usa para lo que lee el lector de pantalla.
+- En `RangeSlider`, traduce `thumbLabels` (por defecto en inglés).
+
+## Accesibilidad
+
+- Cada pulgar es un `input type="range"` nativo: rol `slider`, teclado y valor incluidos.
+- El nombre viene de la etiqueta visible; en `RangeSlider` cada pulgar se llama «Etiqueta, mínimo» y «Etiqueta, máximo».
+- Con `formatValue`, el valor se anuncia con su unidad (`aria-valuetext`).
+- El área táctil mide 48px de alto aunque la pista solo tenga 4px.

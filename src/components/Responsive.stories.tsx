@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { expectNoHorizontalOverflow, NARROW } from '../test-utils/responsive'
-import { Alert, Avatar, AvatarGroup, Badge, Banner, Button, Checkbox, FileUploader, FileUploaderItem, IconButton, Input, Radio, RadioGroup, Search, Select, TextLink, Textarea, Toggle, Tooltip } from '.'
+import { Alert, Avatar, AvatarGroup, Badge, Banner, BottomNavigation, BottomNavigationItem, Button, Checkbox, Chip, FileUploader, FileUploaderItem, IconButton, Input, List, ListItem, Radio, RadioGroup, RangeSlider, Search, Select, Slider, TextLink, Textarea, Toggle, Tooltip, TopAppBar } from '.'
 
 const LONG = 'Una etiqueta bastante larga que no cabe en una sola línea en pantallas estrechas'
 const WORD = 'Supercalifragilisticoespialidosoextraordinariamentelargo'
@@ -218,4 +218,55 @@ export const BlockMinWidth: Story = {
     await expect((c.getByTestId('squeezed').firstElementChild as HTMLElement).getBoundingClientRect().width).toBe(328)
     await expect((c.getByTestId('wide').firstElementChild as HTMLElement).getBoundingClientRect().width).toBe(600)
   },
+}
+
+export const Chips: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, minWidth: 0 }}>
+      <Chip defaultSelected>{LONG}</Chip>
+      <Chip type="input" onRemove={() => {}}>{WORD}</Chip>
+      <Chip type="assist" icon={Plus}>{LONG}</Chip>
+    </div>
+  ),
+  play: check,
+}
+
+export const ListItems: Story = {
+  render: () => (
+    <List>
+      <ListItem leading={Plus} supportingText={LONG} meta="99+" trailing={Plus} href="#">{WORD}</ListItem>
+      <ListItem leading={Plus} trailing={<Toggle aria-label="Opción" />}>{LONG}</ListItem>
+    </List>
+  ),
+  play: check,
+}
+
+export const Bars: Story = {
+  render: () => (
+    <>
+      <TopAppBar
+        titleAs="p"
+        title={LONG}
+        navigation={<IconButton variant="ghost" size="md" aria-label="Volver" icon={Plus} />}
+        actions={<><IconButton variant="ghost" size="md" aria-label="Acción 1" icon={Plus} /><IconButton variant="ghost" size="md" aria-label="Acción 2" icon={Plus} /></>}
+      />
+      {/* Inside a section the header is not a second banner landmark. */}
+      <section aria-label="Grande"><TopAppBar titleAs="p" variant="large" title={WORD} /></section>
+      <BottomNavigation aria-label="Principal">
+        {['Inicio', 'Buscar', 'Avisos', 'Perfil', WORD].map((l, i) => <BottomNavigationItem key={l} label={l} icon={Plus} selected={i === 0} onClick={() => {}} />)}
+      </BottomNavigation>
+    </>
+  ),
+  play: check,
+}
+
+export const Sliders: Story = {
+  render: () => (
+    <>
+      <Slider label={LONG} defaultValue={40} startIcon={Plus} endIcon={Plus} />
+      <Slider aria-label="Discreto" step={10} ticks />
+      <RangeSlider label={WORD} defaultValue={[10, 90]} />
+    </>
+  ),
+  play: check,
 }

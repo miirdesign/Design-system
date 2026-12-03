@@ -1,0 +1,81 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ChipStories from './Chip.stories'
+import { Chip } from './Chip'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* Guía en español. La versión en inglés está en Chip.en.mdx: mantén las dos iguales. */}
+
+<Meta of={ChipStories} />
+
+<Title />
+
+<Subtitle>Un elemento compacto para filtrar contenido, mostrar un valor introducido o lanzar una acción rápida. Basado en los chips de Material y en Tag de Carbon.</Subtitle>
+
+<Canvas of={ChipStories.Group} />
+<Controls />
+
+## Cuándo usarlo
+
+- Para filtrar una lista o unos resultados con varias opciones a la vez (`filter`).
+- Para mostrar valores que la persona ha añadido y puede quitar, como destinatarios o etiquetas (`input`).
+- Para sugerir acciones relacionadas con el contenido (`assist`).
+
+### Cuándo no usarlo
+
+- **Para la acción principal de la pantalla**: usa `Button`.
+- **Para elegir una sola opción entre pocas**: usa `Radio` o un control segmentado.
+- **Para mostrar un estado que no se puede pulsar**: usa `Badge`.
+
+## Anatomía
+
+1. **Contenedor**: 32px de alto, con un área táctil de 48px.
+2. **Icono** (`icon`, opcional): en `filter` lo sustituye una marca de verificación mientras está seleccionado.
+3. **Etiqueta** (`children`): una o dos palabras.
+4. **Quitar** (solo `input`, con `onRemove`): botón con su propia área táctil de 48px.
+
+## Variantes
+
+<VariantTable
+  rows={[
+    { name: 'filter', example: <Chip defaultSelected>Documentos</Chip>, use: 'Activar o desactivar un filtro.' },
+    { name: 'input', example: <Chip type="input" removeLabel="Quitar" onRemove={() => {}}>Opción 1</Chip>, use: 'Un valor introducido que se puede quitar.' },
+    { name: 'assist', example: <Chip type="assist">Compartir</Chip>, use: 'Una acción rápida relacionada con el contenido.' },
+  ]}
+/>
+
+## Estados
+
+- **Normal**, **hover**, **foco** (anillo azul de 2px con 2px de separación), **seleccionado** (solo `filter`: fondo lila, borde primario y marca) y **deshabilitado**.
+
+<Canvas of={ChipStories.Disabled} />
+
+## Comportamiento
+
+- `filter` funciona solo (`defaultSelected`) o controlado (`selected` y `onSelectedChange`).
+- Los chips de un grupo se separan 8px y pasan a la línea siguiente cuando no caben.
+- La etiqueta no se parte: si es demasiado larga, se corta con puntos suspensivos.
+
+## Sí y no
+
+<DoDont>
+  <Do caption="Etiquetas de una o dos palabras.">
+    <Chip>Imágenes</Chip>
+  </Do>
+  <Dont caption="Frases largas: se cortan y cuesta leerlas.">
+    <Chip>Mostrar solo los archivos de imagen</Chip>
+  </Dont>
+</DoDont>
+
+## Contenido
+
+- Usa sustantivos para los filtros (**Documentos**) y verbos para las acciones (**Compartir**).
+- Traduce `removeLabel`: el nombre accesible del botón es «Quitar» más el texto del chip.
+
+## Accesibilidad
+
+- `filter` y `assist` son `button` nativos; `filter` anuncia su estado con `aria-pressed`.
+- Agrupa los filtros en un contenedor con `role="group"` y un nombre (`aria-label`).
+- En `input`, el chip no es pulsable; solo lo es el botón de quitar, con nombre propio («Quitar Opción 1»).
+- La selección no depende solo del color: la marca de verificación la indica.
+- Todo lo pulsable tiene un área táctil de 48px.

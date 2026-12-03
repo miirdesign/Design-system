@@ -1,0 +1,83 @@
+import { Meta, Title, Subtitle, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SliderStories from './Slider.stories'
+import { Slider, RangeSlider } from './Slider'
+import { DoDont, Do, Dont } from '../../docs/DoDont'
+import { VariantTable } from '../../docs/VariantTable'
+
+{/* English guidelines. The Spanish version (main) is Slider.mdx: keep both in sync. */}
+
+<Meta of={SliderStories} name="Docs (EN)" />
+
+<Title />
+
+<Subtitle>Picks a value, or a range, by dragging a thumb along a track. Uses a native `input type="range"`. Based on Material and Carbon sliders.</Subtitle>
+
+<Canvas of={SliderStories.Continuous} />
+<Controls />
+
+## When to use
+
+- To adjust an approximate value where the feel matters more than the exact number: volume, brightness, opacity.
+- To narrow a range, such as a minimum and maximum price (`RangeSlider`).
+
+### When not to use
+
+- **For an exact value** (a quantity, an age): use a number `Input`.
+- **For a few named options**: use `Radio` or a segmented control.
+
+## Anatomy
+
+1. **Label** (`label`) and **value** (`showValue`).
+2. **Track**: the active part in the primary colour.
+3. **Thumb**: 20px, with a 48px-tall touch target.
+4. **Min and max** (`showMinMax`).
+5. **Icons** (`startIcon`, `endIcon`, optional).
+6. **Value bubble** (`showValueLabel`): shows while dragging.
+
+## Variants
+
+<VariantTable
+  lang="en"
+  rows={[
+    { name: 'Continuous', example: <Slider label="Volume" defaultValue={60} />, use: 'Approximate values over a wide range.' },
+    { name: 'Discrete (ticks)', example: <Slider label="Level" step={10} ticks defaultValue={40} />, use: 'A few steps worth showing (up to 20).' },
+    { name: 'Range (RangeSlider)', example: <RangeSlider label="Price" defaultValue={[20, 80]} />, use: 'Narrowing a minimum and a maximum.' },
+  ]}
+/>
+
+## States
+
+- **Default**, **hover** (soft halo), **focus** (blue ring on the thumb), **dragging** (24px thumb, halo and value bubble) and **disabled**.
+
+<Canvas of={SliderStories.Disabled} />
+
+## Behaviour
+
+- Fills the container width, with a 328px minimum.
+- Works on its own (`defaultValue`) or controlled (`value` and `onValueChange`).
+- In `RangeSlider` the thumbs do not cross: the minimum never passes the maximum.
+- Keyboard: arrows move one step, Home and End go to the ends, Page Up and Page Down make big jumps.
+
+## Do and don't
+
+<DoDont>
+  <Do lang="en" caption="Show the value and unit when the number matters.">
+    <Slider label="Opacity" defaultValue={80} formatValue={(v) => `${v} %`} />
+  </Do>
+  <Dont lang="en" caption="A slider for an exact figure: hitting the number is hard.">
+    <Slider label="Age" min={18} max={99} defaultValue={35} />
+  </Dont>
+</DoDont>
+
+## Content
+
+- The label says what is adjusted: **Volume**, **Price**.
+- Use `formatValue` to add the unit; it is also what screen readers read.
+- In `RangeSlider`, localise `thumbLabels` (English by default).
+
+## Accessibility
+
+- Each thumb is a native `input type="range"`: `slider` role, keyboard and value included.
+- The name comes from the visible label; in `RangeSlider` the thumbs are named "Label, minimum" and "Label, maximum".
+- With `formatValue`, the value is announced with its unit (`aria-valuetext`).
+- The touch target is 48px tall even though the track is only 4px.
