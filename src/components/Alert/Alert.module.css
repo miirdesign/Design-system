@@ -4,6 +4,8 @@
   gap: var(--space-3);
   box-sizing: border-box;
   width: 100%;
+  /* Figma: 328 px by default and minimum (--layout-content-min), never wider than its container. */
+  min-width: min(var(--layout-content-min), 100%);
   padding: var(--space-4);
   border: 1px solid var(--alert-fg);
   border-radius: var(--radius-md);

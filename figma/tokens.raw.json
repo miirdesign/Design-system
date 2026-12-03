@@ -85,7 +85,8 @@
     "grid/margin/mobile": 16, "grid/margin/tablet": 32, "grid/margin/desktop": 64,
     "grid/gutter/mobile": 16, "grid/gutter/tablet": 24, "grid/gutter/desktop": 24,
     "grid/columns/mobile": 4, "grid/columns/tablet": 8, "grid/columns/desktop": 12,
-    "container/max": 1280
+    "container/max": 1280,
+    "content/min": 328
   },
   "typography": {
     "font-size/12": 12, "font-size/14": 14, "font-size/16": 16, "font-size/18": 18, "font-size/20": 20,

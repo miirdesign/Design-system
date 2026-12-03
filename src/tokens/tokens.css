@@ -158,6 +158,7 @@
   --layout-grid-columns-tablet: 8;
   --layout-grid-columns-desktop: 12;
   --layout-container-max: 1280px;
+  --layout-content-min: 328px;
   --font-size-12: 12px;
   --font-size-14: 14px;
   --font-size-16: 16px;

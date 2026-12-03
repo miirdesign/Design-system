@@ -8,3 +8,15 @@ Documentation of components and tokens, kept in sync with Figma.
 
 - **Tokens**: `src/tokens/`, generated from Figma variables.
 - **Components**: `src/components/<Name>/` with component, stories and tests.
+
+## Móvil primero
+
+- **Área táctil de 48 px.** Todo lo que se puede pulsar mide al menos 48 × 48 px (`--size-touch-target`). Si el elemento visible es más pequeño (Button S y M, IconButton, TextLink, casillas), el área crece sin cambiar el aspecto, igual que el área transparente de Figma.
+- **Ancho de 328 px.** Los componentes de bloque (Input, Select, Textarea, Search, Alert, FileUploader) ocupan el ancho de su contenedor, con 328 px como mínimo (`--layout-content-min`: pantalla de 360 menos 16 px de margen a cada lado). Si el contenedor es más estrecho, se ajustan a él y no se desbordan.
+- **Barras a sangre.** Banner ocupa todo el ancho de la pantalla.
+
+## Mobile first (EN)
+
+- **48px touch target.** Everything clickable is at least 48 × 48px (`--size-touch-target`). When the visible element is smaller (Button S and M, IconButton, TextLink, checkboxes), only the hit area grows, like the transparent area in Figma.
+- **328px width.** Block components (Input, Select, Textarea, Search, Alert, FileUploader) fill their container, with a 328px minimum (`--layout-content-min`: a 360 screen minus 16px margins). In a narrower container they shrink to fit and never overflow.
+- **Full-bleed bars.** Banner spans the full screen width.

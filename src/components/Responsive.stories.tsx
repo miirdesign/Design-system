@@ -199,3 +199,23 @@ export const FileUploaders: Story = {
   ),
   play: check,
 }
+
+/** Block components keep 328px (--layout-content-min) when a flex row squeezes them, and fill a wider container. */
+export const BlockMinWidth: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, width: 600 }}>
+      <div data-testid="squeezed" style={{ display: 'flex', width: 600 }}>
+        <Input label="Campo" />
+        <div style={{ flex: '0 0 400px' }} />
+      </div>
+      <div data-testid="wide" style={{ width: 600 }}>
+        <Alert status="info" title="Título">Descripción</Alert>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement)
+    await expect((c.getByTestId('squeezed').firstElementChild as HTMLElement).getBoundingClientRect().width).toBe(328)
+    await expect((c.getByTestId('wide').firstElementChild as HTMLElement).getBoundingClientRect().width).toBe(600)
+  },
+}

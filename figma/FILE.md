@@ -14,7 +14,9 @@ Every component has a `Mode` property (Light / Dark).
 
 Variables: `Primitives` holds raw values (hidden from pickers); `Color` is the semantic layer (Light / Dark) and only contains aliases to Primitives. Layout grid styles: Grid/Mobile (360), Grid/Tablet (768), Grid/Desktop (1280), bound to the Layout variables.
 
-Known issue: in the Dark variants of Button, Icon Button and Text Link the label/icon layers are not wired to their component properties, so overrides on those properties do not show in Dark instances.
+Touch area: every clickable component is at least 48 px tall. Small controls (Button, Icon Button, Text Link, Checkbox, Radio, Toggle, Chip, Segmented control, Breadcrumb, Calendar Day, Pagination Item) keep their look in a `Container` frame centred inside a transparent 48 px variant, so `get_design_context` reports the outer 48 px box: build the visual from `Container` and give the touch area with the hit-area rule in code. When you move layers inside a component, re-set `componentPropertyReferences`: Figma drops them on reparent.
+
+Widths (mobile first): block components (Input, Select, Textarea, Search, Form field, Alert, Accordion, Progress bar, Toast, File uploader, Slider, Segmented control, Card, Empty state, Modal, Skeleton Card) are 328 px by default with a 328 px minimum and Fill content; full-bleed bars (Top app bar, Bottom navigation, Banner, Tabs, List item, Bottom Sheet) are 360 px and stretch to the screen.
 
 ## Extracting tokens
 

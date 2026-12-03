@@ -227,7 +227,8 @@ export const layout = {
   "gridColumnsMobile": 4,
   "gridColumnsTablet": 8,
   "gridColumnsDesktop": 12,
-  "containerMax": 1280
+  "containerMax": 1280,
+  "contentMin": 328
 } as const
 
 export const typography = {

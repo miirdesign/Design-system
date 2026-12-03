@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import { expectTouchTarget as expectHit, TOUCH_MIN } from '../../test-utils/hit-area'
+import { expectTouchTarget as expectHit } from '../../test-utils/hit-area'
 import { Button } from './Button'
 
 const PlusIcon = (
@@ -63,17 +63,17 @@ export const Danger: Story = { args: { variant: 'danger', children: 'Eliminar' }
 export const Small: Story = {
   decorators: [withRoom],
   args: { size: 'sm' },
-  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button')),
 }
 export const Medium: Story = {
   decorators: [withRoom],
   args: { size: 'md' },
-  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button')),
 }
 export const Large: Story = {
   decorators: [withRoom],
   args: { size: 'lg' },
-  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button')),
 }
 
 export const Disabled: Story = {
@@ -103,7 +103,7 @@ export const DisabledDanger: Story = { args: { variant: 'danger', disabled: true
 export const Loading: Story = {
   decorators: [withRoom],
   args: { loading: true },
-  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button'), TOUCH_MIN),
+  play: async ({ canvasElement }) => expectHit(within(canvasElement).getByRole('button')),
 }
 export const LoadingSecondary: Story = { args: { variant: 'secondary', loading: true } }
 
